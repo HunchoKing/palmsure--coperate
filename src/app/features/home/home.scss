@@ -187,45 +187,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   }
 }
 
-// --- 3. IMPACT (hidden while SHOW_STATS = false) ---------------------------
-.impact-section {
-  background-color: var(--background-color);
-
-  .impact-pill {
-    background: linear-gradient(135deg, var(--navy) 0%, #082247 100%);
-    border-radius: var(--radius-lg, 20px);
-    padding: clamp(2rem, 1rem + 4vw, 3.5rem);
-    display: grid;
-    gap: var(--space-6);
-    box-shadow: var(--shadow-lg, 0 20px 40px rgba(0, 0, 0, 0.12));
-
-    h2 {
-      font-size: var(--text-h2);
-      color: var(--white);
-      line-height: 1.1;
-      margin: 0;
-      span { color: var(--sun); font-style: italic; }
-    }
-  }
-
-  .impact-pill-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-    gap: var(--space-6);
-  }
-
-  .stat-value {
-    display: flex;
-    align-items: baseline;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-  .stat-number { font-size: clamp(2.5rem, 2rem + 2vw, 3.8rem); font-weight: 800; color: var(--white); line-height: 1; font-variant-numeric: tabular-nums; }
-  .stat-suffix { font-size: 1.8rem; font-weight: 800; color: var(--sun); margin-left: 2px; }
-  .stat-label { font-size: var(--text-sm); font-weight: 600; color: rgba(255, 255, 255, 0.75); text-transform: uppercase; letter-spacing: 0.08em; }
-}
-
 // --- 4. WHY CHOOSE US -----------------------------------------------------
 .features-section {
   background-color: var(--white);
@@ -378,5 +339,4 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 @media (min-width: v.$bp-lg) {
   .hero-section .hero-container { grid-template-columns: 1.25fr 0.75fr; }
-  .impact-section .impact-pill { grid-template-columns: auto 1fr; align-items: center; }
 }

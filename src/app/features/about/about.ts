@@ -2,8 +2,7 @@ import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, C
 import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
-import { runMotion, revealOnScroll, parallax, countUp } from '../../core/motion';
-import { SHOW_STATS } from '../../core/site';
+import { runMotion, revealOnScroll, parallax } from '../../core/motion';
 
 @Component({
   selector: 'app-about',
@@ -20,7 +19,6 @@ export class About implements OnInit, AfterViewInit, OnDestroy {
   private el = inject(ElementRef<HTMLElement>);
   private cleanup?: () => void;
 
-  readonly showStats = SHOW_STATS;
 
   ngOnInit(): void {
     this.titleService.setTitle('Our Story | Palmsure Insurance Brokers');
@@ -36,10 +34,6 @@ export class About implements OnInit, AfterViewInit, OnDestroy {
       parallax('.parallax-bg', '.founder-card', reduced, 10);
       revealOnScroll('.vision-card', '.mission-vision-section', reduced);
       revealOnScroll('.team-member-card', '.team-section', reduced);
-      if (this.showStats) {
-        revealOnScroll('.impact-pill', '.impact-section', reduced);
-        countUp(root, reduced);
-      }
     });
   }
 

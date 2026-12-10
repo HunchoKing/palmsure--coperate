@@ -6,8 +6,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { Testimonials } from './components/testimonials/testimonials';
-import { runMotion, revealOnScroll, parallax, countUp } from '../../core/motion';
-import { SHOW_STATS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER } from '../../core/site';
+import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER } from '../../core/site';
 
 interface InsuranceService {
   id: string;
@@ -38,7 +38,6 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   private el = inject(ElementRef<HTMLElement>);
   private cleanup?: () => void;
 
-  readonly showStats = SHOW_STATS;
   readonly phoneDisplay = PHONE_DISPLAY;
   readonly phoneTel = PHONE_TEL;
   readonly whatsappUrl = WHATSAPP_URL;
@@ -105,10 +104,6 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       revealOnScroll('.feature-card', '.features-section', reduced);
       revealOnScroll('.solution-image-card', '.solutions-section', reduced);
       parallax('.cta-parallax-bg img', '.cta-section', reduced, 12);
-      if (this.showStats) {
-        revealOnScroll('.impact-pill', '.impact-section', reduced);
-        countUp(root, reduced);
-      }
     });
   }
 

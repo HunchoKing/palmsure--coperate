@@ -4,12 +4,6 @@
  * these values once Ronnie has confirmed them.
  */
 
-/**
- * The stats block (1500+ Active Policies, 99% Claims Success, 7+ Years) on
- * Home and About stays hidden until Ronnie confirms the numbers.
- */
-export const SHOW_STATS = false;
-
 /** Google rating badge in Testimonials: hidden until the reviews link is added. */
 export const GOOGLE_REVIEWS_URL = '';
 
