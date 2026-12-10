@@ -1,46 +1,39 @@
-<section class="testimonials-section section-padding">
-  <div class="container testimonials-container">
+<section class="testimonials-section section-padding on-dark" aria-labelledby="testimonials-title">
+  <div class="container">
 
     <div class="testimonials-header">
-      <h2 class="section-title">The Palmsure Experience,<br><span>Unfiltered.</span></h2>
+      <h2 id="testimonials-title" class="section-title">The Palmsure Experience, <span>Unfiltered.</span></h2>
       <p class="subtitle">Real stories from the people and businesses we protect every day.</p>
-
-      <div class="slider-controls">
-        <button class="nav-btn" (click)="nextReview()" aria-label="Next Review">
-          <span class="material-symbols-outlined">arrow_forward</span>
-        </button>
-      </div>
     </div>
 
-    <!-- 3D Card Stack Viewport -->
-    <div class="slider-viewport" (click)="nextReview()">
-      <div
-        *ngFor="let review of reviews; let i = index"
-        class="review-card"
-        [ngClass]="{'active': i === activeIndex, 'inactive': i !== activeIndex}">
+    <ul class="review-grid">
+      @for (review of reviews; track review.name) {
+        <li class="review-card">
+          <figure>
+            <svg class="quote-mark" viewBox="0 0 48 36" width="40" height="30" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M0 36V22.2C0 9.9 6.3 2.5 18.8 0l2 4.4C13.6 6.5 10 10.6 9.6 16.7H19V36H0Zm27.4 0V22.2C27.4 9.9 33.7 2.5 46.2 0l1.8 4.4c-7.2 2.1-10.8 6.2-11.2 12.3H46V36H27.4Z"/>
+            </svg>
+            <blockquote class="review-text" [attr.lang]="review.lang || null">
+              <p>{{ review.text }}</p>
+            </blockquote>
+            <figcaption class="reviewer-info">
+              <span class="avatar" aria-hidden="true">{{ review.name.charAt(0) }}</span>
+              <span class="meta">
+                <strong>{{ review.name }}</strong>
+                <span>{{ review.role }}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      }
+    </ul>
 
-        <!-- Card Header with Emojis -->
-        <div class="card-emoji-header">
-          <span class="star-rating">{{ review.ratingEmoji || '⭐⭐⭐⭐⭐' }}</span>
-          <span class="badge-emoji">{{ review.badgeEmoji || '✨' }}</span>
-        </div>
-
-        <span class="material-symbols-outlined quote-icon">format_quote</span>
-        <p class="review-text">"{{ review.text }}"</p>
-
-        <div class="reviewer-info">
-          <div class="avatar">
-            <img *ngIf="review.image" [src]="review.image" [alt]="review.name" class="avatar-img" />
-            <span *ngIf="!review.image" class="material-symbols-outlined">person</span>
-          </div>
-          <div class="meta">
-            <h4>{{ review.name }}</h4>
-            <span>{{ review.role }}</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
+    <!-- Google rating slot: hidden until GOOGLE_REVIEWS_URL in core/site.ts is filled in -->
+    @if (googleReviewsUrl) {
+      <p class="google-rating">
+        <a [href]="googleReviewsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Read our reviews on Google</a>
+      </p>
+    }
 
   </div>
 </section>

@@ -1,9 +1,8 @@
-import { Component, AfterViewInit, PLATFORM_ID, OnInit, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Title, Meta } from '@angular/platform-browser';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { runMotion, revealOnScroll } from '../../core/motion';
 import { EmailService } from '../../core/services/email.service';
 
 @Component({
@@ -14,7 +13,9 @@ import { EmailService } from '../../core/services/email.service';
   styleUrls: ['./contact.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class Contact implements OnInit, AfterViewInit {
+export class Contact implements OnInit, AfterViewInit, OnDestroy {
+  private el = inject(ElementRef<HTMLElement>);
+  private cleanup?: () => void;
   private platformId = inject(PLATFORM_ID);
   private titleService = inject(Title);
   private metaService = inject(Meta);
@@ -39,12 +40,16 @@ export class Contact implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      gsap.registerPlugin(ScrollTrigger);
-      setTimeout(() => {
-        this.initGSAPAnimations();
-      }, 200);
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
+    // H1 is never hidden. Panels fade up once; nothing moves under reduced motion.
+    this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
+      revealOnScroll('.info-panel, .form-panel', '.main-content-section', reduced, 'top 90%');
+      revealOnScroll('.map-section', '.map-section', reduced);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.cleanup?.();
   }
 
   selectMap(map: 'cape-town' | 'mthatha'): void {
@@ -67,37 +72,5 @@ export class Contact implements OnInit, AfterViewInit {
         alert('Connection error. Please call 021 699 8370.');
       }
     });
-  }
-
-  private initGSAPAnimations(): void {
-    // 1. Hero Reveal
-    gsap.fromTo('.hero-content > *',
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out', delay: 0.1 }
-    );
-
-    // 2. Hero Lottie Parallax
-    gsap.to('.hero-animation', {
-      yPercent: 15, ease: 'none',
-      scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.5 }
-    });
-
-    // 3. Info Panel Slide in
-    gsap.fromTo('.info-panel',
-      { x: -50, opacity: 0 },
-      { scrollTrigger: { trigger: '.main-content-section', start: 'top 80%', once: true }, x: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }
-    );
-
-    // 4. Form Panel Slide in
-    gsap.fromTo('.form-panel',
-      { x: 50, opacity: 0 },
-      { scrollTrigger: { trigger: '.main-content-section', start: 'top 80%', once: true }, x: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.2 }
-    );
-
-    // 5. Map Reveal
-    gsap.fromTo('.map-section',
-      { y: 50, opacity: 0 },
-      { scrollTrigger: { trigger: '.map-section', start: 'top 85%', once: true }, y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }
-    );
   }
 }

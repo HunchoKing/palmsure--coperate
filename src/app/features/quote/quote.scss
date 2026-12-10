@@ -109,12 +109,8 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="number"]
   padding: 1.5rem 2rem; background-color: #fbfbfb; border-top: 1px solid v.$border-color;
   display: flex; align-items: center;
 
-  .btn {
-    padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s;
-    &.btn-primary { background-color: v.$secondary-color; color: v.$white; &:hover { background-color: color.adjust(v.$secondary-color, $lightness: -5%); } }
-    &.btn-secondary { background-color: #e0e0e0; color: v.$text-color; &:hover { background-color: #d0d0d0; } }
-    &:disabled { background-color: v.$gray-light; color: #aaa; cursor: not-allowed; }
-  }
+  // Buttons use the global .btn styles; only the disabled state is set here.
+  .btn:disabled { background-color: v.$gray-light; border-color: v.$gray-light; color: #5b6b80; cursor: not-allowed; }
 }
 
 // --- Success ---
@@ -125,8 +121,5 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="number"]
   h3 { color: v.$primary-color; font-size: 2rem; margin-bottom: 1rem; }
   p { max-width: 500px; margin: 0 auto 2rem auto; line-height: 1.6; color: v.$text-color-light; }
 
-  .btn-secondary {
-    display: inline-block; padding: 0.9rem 2rem; background: v.$primary-color; color: white; text-decoration: none; border-radius: 6px;
-    &:hover { background: color.adjust(v.$primary-color, $lightness: 10%); }
-  }
+
 }

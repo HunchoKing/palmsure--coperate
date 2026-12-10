@@ -1,52 +1,59 @@
-<main class="about-page">
+<main id="main-content" class="about-page">
 
   <!-- 1. HERO SECTION -->
   <section class="hero-section">
     <div class="container hero-container">
       <div class="hero-content">
         <h1>Our Story</h1>
-        <p class="subtitle">Founded in 2016 by Ranganayi Nyamhute, Palmsure Insurance Brokers has evolved from a specialized niche provider into a comprehensive insurance powerhouse.</p>
+        <p class="subtitle">Founded in 2016 by Ranganayi Nyamhute, Palmsure Insurance Brokers has evolved from a specialised niche provider into a comprehensive insurance powerhouse.</p>
       </div>
-      <div class="hero-animation">
+      <div class="hero-animation" aria-hidden="true">
         <dotlottie-player src="https://lottie.host/83d0ea01-d780-4cb0-9df4-06b4d811c92a/6PVxe0Tftc.lottie" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></dotlottie-player>
       </div>
     </div>
   </section>
 
-  <!-- 2. GLASSMORPHIC IMPACT PILL -->
-  <section class="impact-section section-padding">
-    <div class="container">
-      <div class="impact-pill">
-        <div class="impact-pill-title">
-          <h2>Palmsure<br><span>Impact.</span></h2>
-        </div>
-        <div class="impact-pill-stats">
-          <div class="stat-item">
-            <div class="stat-value"><span class="stat-number counter" data-target="1500">1500</span><span class="stat-suffix">+</span></div>
-            <span class="stat-label">Active Policies</span>
+  <!-- 2. IMPACT STATS: hidden until Ronnie confirms the numbers (SHOW_STATS in core/site.ts) -->
+  @if (showStats) {
+    <!-- 2. GLASSMORPHIC IMPACT PILL -->
+    <section class="impact-section section-padding">
+      <div class="container">
+        <div class="impact-pill">
+          <div class="impact-pill-title">
+            <h2>Palmsure<br><span>Impact.</span></h2>
           </div>
-          <div class="stat-item">
-            <div class="stat-value"><span class="stat-number counter" data-target="99">99</span><span class="stat-suffix">%</span></div>
-            <span class="stat-label">Claims Success</span>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value"><span class="stat-number counter" data-target="7">7</span><span class="stat-suffix">+</span></div>
-            <span class="stat-label">Years Excellence</span>
+          <div class="impact-pill-stats">
+            <div class="stat-item">
+              <div class="stat-value"><span class="stat-number counter" data-target="1500">1500</span><span class="stat-suffix">+</span></div>
+              <span class="stat-label">Active Policies</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value"><span class="stat-number counter" data-target="99">99</span><span class="stat-suffix">%</span></div>
+              <span class="stat-label">Claims Success</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value"><span class="stat-number counter" data-target="7">7</span><span class="stat-suffix">+</span></div>
+              <span class="stat-label">Years Excellence</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  }
 
   <!-- 3. FOUNDER SECTION -->
   <section class="founder-section section-padding">
     <div class="container">
       <div class="founder-card">
-        <div class="founder-bg parallax-bg" style="background-image: url('assets/images/founder.jpg');"></div>
-        <div class="founder-overlay"></div>
+        <picture class="founder-bg parallax-bg">
+          <source srcset="assets/images/opt/founder-800.avif" type="image/avif">
+          <source srcset="assets/images/opt/founder-800.webp" type="image/webp">
+          <img src="assets/images/opt/founder-800.jpg" alt="Ranganayi Nyamhute, Founder and CEO of Palmsure" width="800" height="601" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="founder-overlay" aria-hidden="true"></div>
         <div class="founder-content">
           <span class="founder-role">Founder & CEO</span>
-          <h3 class="founder-name">Ranganayi Nyamhute</h3>
+          <h2 class="founder-name">Ranganayi Nyamhute</h2>
           <p class="founder-bio">Leading Palmsure with a vision for unparalleled client-centric insurance solutions. Our goal has always been to build trust through transparency and unwavering support for our communities.</p>
         </div>
       </div>
@@ -56,14 +63,14 @@
   <!-- 4. MISSION & VISION -->
   <section class="mission-vision-section">
     <div class="vision-card mission-block">
-      <div class="icon-circle"><span class="material-symbols-outlined">flag</span></div>
+      <div class="icon-circle"><span class="material-symbols-outlined" aria-hidden="true">flag</span></div>
       <h2>Our Mission</h2>
       <p>To be the most trusted and innovative insurance partner, empowering individuals and businesses to safeguard their future with tailored solutions and unparalleled service.</p>
     </div>
     <div class="vision-card vision-block">
-      <div class="icon-circle"><span class="material-symbols-outlined">visibility</span></div>
+      <div class="icon-circle"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></div>
       <h2>Our Vision</h2>
-      <p>To be a leader in the insurance industry, recognized for our integrity, client-centric approach, and unwavering commitment to empowering communities.</p>
+      <p>To be a leader in the insurance industry, recognised for our integrity, client-centric approach, and unwavering commitment to empowering communities.</p>
     </div>
   </section>
 
@@ -74,19 +81,19 @@
       <p class="section-subtitle">Our fully compliant and registered representatives, dedicated to your peace of mind.</p>
       <div class="team-grid">
         <div class="team-member-card">
-          <div class="team-member-icon-wrapper"><span class="material-symbols-outlined">person</span></div>
+          <div class="team-member-icon-wrapper"><span class="material-symbols-outlined" aria-hidden="true">person</span></div>
           <p class="member-name">Ronnie Nyamhute</p>
           <p class="member-role">Representative</p>
           <a href="mailto:ronnie@palmsure.co.za" class="member-email">ronnie@palmsure.co.za</a>
         </div>
         <div class="team-member-card">
-          <div class="team-member-icon-wrapper"><span class="material-symbols-outlined">face_3</span></div>
+          <div class="team-member-icon-wrapper"><span class="material-symbols-outlined" aria-hidden="true">face_3</span></div>
           <p class="member-name">Valerie Mmolotsi</p>
           <p class="member-role">Representative</p>
           <a href="mailto:valerie@palmsure.co.za" class="member-email">valerie@palmsure.co.za</a>
         </div>
         <div class="team-member-card">
-          <div class="team-member-icon-wrapper"><span class="material-symbols-outlined">face_6</span></div>
+          <div class="team-member-icon-wrapper"><span class="material-symbols-outlined" aria-hidden="true">face_6</span></div>
           <p class="member-name">Zwai Stenge</p>
           <p class="member-role">Representative</p>
           <a href="mailto:zwai@palmsure.co.za" class="member-email">zwai@palmsure.co.za</a>
@@ -98,7 +105,7 @@
   <!-- 6. INFINITE TRUST MARQUEE -->
   <section class="trust-strip">
     <div class="container">
-      <p class="trust-label">Associations & Partners</p>
+      <h2 class="trust-label">Associations &amp; Partners</h2>
     </div>
     <div class="marquee-wrapper">
       <div class="marquee-track">
@@ -112,13 +119,13 @@
         <img src="assets/images/felix-body-works-logo.png" alt="Felix Body Works" loading="lazy">
 
         <!-- Set 2 (Duplicated for continuous infinite scroll) -->
-        <img src="assets/images/ctu-logo.png" alt="CTU" loading="lazy">
-        <img src="assets/images/vum-logo.png" alt="VUM" loading="lazy">
-        <img src="assets/images/sa-taxi-logo.png" alt="SA Taxi" loading="lazy">
-        <img src="assets/images/1st-for-women-logo.png" alt="1st for Women" loading="lazy">
-        <img src="assets/images/auto-and-general-logo.png" alt="Auto & General" loading="lazy">
-        <img src="assets/images/momentum-logo.png" alt="Momentum" loading="lazy">
-        <img src="assets/images/felix-body-works-logo.png" alt="Felix Body Works" loading="lazy">
+        <img src="assets/images/ctu-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
+        <img src="assets/images/vum-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
+        <img src="assets/images/sa-taxi-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
+        <img src="assets/images/1st-for-women-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
+        <img src="assets/images/auto-and-general-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
+        <img src="assets/images/momentum-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
+        <img src="assets/images/felix-body-works-logo.png" alt="" class="logo-copy" aria-hidden="true" loading="lazy">
       </div>
     </div>
   </section>

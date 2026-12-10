@@ -31,7 +31,7 @@ import { ToastService } from '../../core/services/toast.service';
     .close-btn:hover { color: white; }
 
     /* Theme Colors */
-    .success { background-color: #1A5A4A; } /* Palmsure Green */
+    .success { background-color: #1E6FB8; } /* Palmsure ocean blue (old green retired) */
     .error { background-color: #d32f2f; }
     .info { background-color: #0288d1; }
 

@@ -1,51 +1,37 @@
-<header class="site-header" [class.scrolled]="isScrolled" [class.menu-open]="isMobileMenuOpen">
+<header class="site-header" [class.scrolled]="isScrolled">
   <div class="header-container">
 
-    <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()" (mouseenter)="hoverLogo()" (mouseleave)="resetLogo()">
-      <div class="logo-mark" #palmIcon>
-        <img src="assets/images/palm-logo.svg" alt="Palmsure Logo" class="palm-img">
-      </div>
-      <div class="brand-text-group">
-        <span class="brand-text">Palmsure</span>
-        <span class="brand-tagline">Insurance Brokers</span>
-      </div>
+    <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()">
+      <img src="assets/brand/logo-header.svg" alt="Palmsure Insurance Brokers" width="104" height="44" class="logo-img">
     </a>
 
-    <div class="nav-wrapper" [class.is-open]="isMobileMenuOpen" [class.nav-hidden]="isScrolled">
-      <div class="nav-overlay" (click)="closeMobileMenu()"></div>
+    <!-- Desktop + mobile navigation (one list; it becomes a drawer below 992px) -->
+    <div class="nav-wrapper" [class.is-open]="isMobileMenuOpen">
+      <div class="nav-overlay" (click)="closeMobileMenu()" aria-hidden="true"></div>
 
-      <nav class="main-nav" id="mobile-navigation" aria-label="Main navigation">
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
         <div class="mobile-header-row">
-          <!-- Replaced "Menu" text with the Logo -->
-          <div class="mobile-brand">
-            <img src="assets/images/palm-logo.svg" alt="Palmsure Logo" class="mobile-palm-img">
-            <span class="mobile-brand-text">Palmsure</span>
-          </div>
+          <img src="assets/brand/logo-header.svg" alt="" width="85" height="36" class="mobile-logo">
           <button class="close-btn" (click)="closeMobileMenu()" aria-label="Close menu" type="button">
-            <span class="material-symbols-outlined">close</span>
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <ul #navContainer>
-          <div class="gliding-highlight" [ngStyle]="selectorStyle"></div>
-
-          <li #navItem routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            <a routerLink="/" (click)="closeMobileMenu()">Home</a>
-          </li>
-          <li #navItem routerLinkActive="active">
-            <a routerLink="/about" (click)="closeMobileMenu()">About Us</a>
-          </li>
-          <li #navItem routerLinkActive="active">
-            <a routerLink="/services" (click)="closeMobileMenu()">Our Solutions</a>
-          </li>
-          <li #navItem routerLinkActive="active">
-            <a routerLink="/contact" (click)="closeMobileMenu()">Contact</a>
-          </li>
+        <ul class="nav-list">
+          <li><a routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Home</a></li>
+          <li><a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">About Us</a></li>
+          <li><a routerLink="/services" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">Our Solutions</a></li>
+          <li><a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()">Contact</a></li>
 
           <li class="mobile-only">
             <div class="mobile-actions">
-              <a routerLink="/quote" class="btn btn-primary" (click)="closeMobileMenu()">Get a Quote</a>
-              <a href="https://berrysure.co.za/client/login" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" (click)="closeMobileMenu()">Client Portal</a>
+              <a routerLink="/quote" class="btn btn-primary" (click)="closeMobileMenu()">Get a quote</a>
+              <a [href]="phoneTel" class="btn btn-secondary" (click)="closeMobileMenu()">
+                <span class="material-symbols-outlined" aria-hidden="true">call</span> {{ phoneDisplay }}
+              </a>
+              <a href="https://berrysure.co.za/client/login" target="_blank" rel="noopener noreferrer" class="link-login" (click)="closeMobileMenu()">
+                <span class="material-symbols-outlined" aria-hidden="true">person</span> Client Portal
+              </a>
             </div>
           </li>
         </ul>
@@ -53,13 +39,15 @@
     </div>
 
     <div class="desktop-actions">
-      <a href="https://berrysure.co.za/client/login" target="_blank" rel="noopener noreferrer" class="link-login" [class.nav-hidden]="isScrolled">
-        <span class="material-symbols-outlined">person</span> Client Portal
+      <a href="https://berrysure.co.za/client/login" target="_blank" rel="noopener noreferrer" class="link-login">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span> Client Portal
       </a>
-      <a routerLink="/quote" class="btn btn-primary cta-btn">Get Started</a>
+      <a routerLink="/quote" class="btn btn-primary cta-btn">Get a quote</a>
     </div>
 
-    <button class="hamburger-menu" [class.is-open]="isMobileMenuOpen" (click)="toggleMobileMenu()" aria-label="Toggle menu" type="button">
+    <button class="hamburger-menu" [class.is-open]="isMobileMenuOpen" (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="isMobileMenuOpen" aria-controls="main-navigation"
+            [attr.aria-label]="isMobileMenuOpen ? 'Close menu' : 'Open menu'" type="button">
       <span class="bar top"></span>
       <span class="bar middle"></span>
       <span class="bar bottom"></span>

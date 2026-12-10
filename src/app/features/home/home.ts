@@ -1,97 +1,118 @@
-import { Component, AfterViewInit, ElementRef, PLATFORM_ID, OnInit, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// FIX: Corrected relative path based on your folder structure
 import { Testimonials } from './components/testimonials/testimonials';
+import { runMotion, revealOnScroll, parallax, countUp } from '../../core/motion';
+import { SHOW_STATS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER } from '../../core/site';
 
 interface InsuranceService {
   id: string;
   title: string;
+  /** base name in assets/images/opt (without -800/-1600 and extension) */
   image: string;
+  /** real width of the large file (one source photo is only 1200px wide) */
+  largeW: number;
+  /** height of the 800px file, so the browser can reserve space */
+  h: number;
   description: string;
 }
+
+interface InsurerLogo { name: string; file: string; w: number; h: number; }
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, Testimonials],
+  imports: [RouterModule, Testimonials],
   templateUrl: './home.html',
   styleUrls: ['./home.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class Home implements OnInit, AfterViewInit {
+export class Home implements OnInit, AfterViewInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private titleService = inject(Title);
   private metaService = inject(Meta);
-  private el = inject(ElementRef);
+  private el = inject(ElementRef<HTMLElement>);
+  private cleanup?: () => void;
 
-  services: InsuranceService[] = [
+  readonly showStats = SHOW_STATS;
+  readonly phoneDisplay = PHONE_DISPLAY;
+  readonly phoneTel = PHONE_TEL;
+  readonly whatsappUrl = WHATSAPP_URL;
+  readonly fsp = FSP_NUMBER;
+
+  // Same insurers as before, plus CTU (already in the assets folder). Native sizes, no upscaling.
+  readonly insurers: InsurerLogo[] = [
+    { name: 'VUM', file: 'vum-logo', w: 188, h: 73 },
+    { name: 'Momentum', file: 'momentum-logo', w: 198, h: 27 },
+    { name: 'SA Taxi', file: 'sa-taxi-logo', w: 165, h: 77 },
+    { name: 'Auto & General', file: 'auto-and-general-logo', w: 172, h: 35 },
+    { name: '1st for Women', file: '1st-for-women-logo', w: 162, h: 84 },
+    { name: 'CTU', file: 'ctu-logo', w: 200, h: 70 }
+  ];
+
+  readonly services: InsuranceService[] = [
     {
       id: 'personal',
       title: 'Personal Insurance',
-      image: 'assets/images/service-personal.jpg',
+      image: 'service-personal', largeW: 1200, h: 616,
       description: 'Comprehensive coverage tailored for individuals and families.'
     },
     {
       id: 'property',
       title: 'Property Insurance',
-      image: 'assets/images/service-property.jpg',
+      image: 'service-property', largeW: 1600, h: 533,
       description: 'Comprehensive coverage against fire, theft, and natural disasters for your home.'
     },
     {
       id: 'vehicle',
       title: 'Vehicle Insurance',
-      image: 'assets/images/service-vehicle.jpg',
+      image: 'service-vehicle', largeW: 1600, h: 482,
       description: 'Protection for private cars, e-hailing (Uber/Bolt), taxis, and commercial fleets.'
     },
     {
       id: 'business',
       title: 'Business Insurance',
-      image: 'assets/images/service-business.jpg',
+      image: 'service-business', largeW: 1600, h: 533,
       description: 'Risk management, liability, and bespoke coverage for your enterprise.'
     }
   ];
 
   ngOnInit(): void {
     this.titleService.setTitle('Palmsure Insurance Brokers | Cape Town & Mthatha');
-    this.metaService.updateTag({ name: 'description', content: 'Palmsure provides reliable Personal, Business, and Vehicle insurance. We compare top underwriters and handle your policy administration.' });
+    // "handle your policy administration" removed per brief (Phase B, item 8).
+    this.metaService.updateTag({ name: 'description', content: 'Palmsure provides reliable Personal, Business, and Vehicle insurance. We compare top underwriters to find cover that fits.' });
   }
 
   ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      gsap.registerPlugin(ScrollTrigger);
-      setTimeout(() => {
-        this.initGSAPAnimations();
-        this.initCounterAnimations();
-      }, 200);
-    }
-  }
+    if (!isPlatformBrowser(this.platformId)) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const root = this.el.nativeElement as HTMLElement;
 
-  private initGSAPAnimations(): void {
-    gsap.fromTo('.hero-content > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out', delay: 0.2 });
-    gsap.to('.hero-animation', { yPercent: 15, ease: 'none', scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.5 } });
-    gsap.fromTo('.impact-pill', { y: 40, opacity: 0 }, { scrollTrigger: { trigger: '.impact-section', start: 'top 85%', once: true }, y: 0, opacity: 1, duration: 1, ease: 'power3.out' });
-    gsap.fromTo('.feature-card', { y: 40, opacity: 0 }, { scrollTrigger: { trigger: '.features-section', start: 'top 85%', once: true }, y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power2.out' });
-    gsap.fromTo('.solution-image-card', { y: 50, opacity: 0 }, { scrollTrigger: { trigger: '.solutions-section', start: 'top 80%', once: true }, y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: 'power2.out' });
-    gsap.to('.cta-parallax-bg', { yPercent: 20, ease: 'none', scrollTrigger: { trigger: '.cta-section', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
-  }
-
-  private initCounterAnimations(): void {
-    const counters = this.el.nativeElement.querySelectorAll('.counter');
-    counters.forEach((counter: HTMLElement) => {
-      const targetValue = parseInt(counter.getAttribute('data-target') || '0', 10);
-      const proxy = { val: 0 };
-      gsap.to(proxy, {
-        val: targetValue,
-        duration: 2.5,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: counter, start: 'top 95%', once: true },
-        onUpdate: () => { counter.innerText = Math.ceil(proxy.val).toString(); }
-      });
+    this.cleanup = runMotion(root, (reduced) => {
+      // Hero: the H1 is the LCP element, so it is never hidden. Only the
+      // badge, subtitle and buttons slide in, and only transform + opacity.
+      // (Selectors are scoped to this page by runMotion.)
+      if (!reduced) {
+        gsap.from('.hero-content > :not(h1)', {
+          y: 16, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out'
+        });
+      }
+      parallax('.hero-animation', '.hero-section', reduced, 10);
+      revealOnScroll('.feature-card', '.features-section', reduced);
+      revealOnScroll('.solution-image-card', '.solutions-section', reduced);
+      parallax('.cta-parallax-bg img', '.cta-section', reduced, 12);
+      if (this.showStats) {
+        revealOnScroll('.impact-pill', '.impact-section', reduced);
+        countUp(root, reduced);
+      }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.cleanup?.();
   }
 }

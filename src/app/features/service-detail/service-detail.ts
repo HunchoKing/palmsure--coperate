@@ -1,12 +1,9 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, OnDestroy, PLATFORM_ID, ElementRef, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// IMPORT YOUR TESTIMONIALS COMPONENT HERE:
-// import { TestimonialsComponent } from '../../components/testimonials/testimonials.component';
+import { Subscription } from 'rxjs';
+import { runMotion, revealOnScroll, parallax } from '../../core/motion';
 
 interface KeyFeature {
   text: string;
@@ -18,21 +15,31 @@ interface Service {
   title: string;
   description: string;
   keyFeatures: KeyFeature[];
-  imageUrl: string;
+  /** base name in assets/images/opt */
+  image: string;
+  /** size of the large file */
+  largeW: number;
+  largeH: number;
+  /** height of the 800px file */
+  h: number;
 }
 
 @Component({
   selector: 'app-service-detail',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule
-    // Add TestimonialsComponent here once imported above
-  ],
+  imports: [RouterModule],
   templateUrl: './service-detail.html',
   styleUrls: ['./service-detail.scss']
 })
-export class ServiceDetail implements OnInit {
+export class ServiceDetail implements OnInit, OnDestroy {
+  private platformId = inject(PLATFORM_ID);
+  private route = inject(ActivatedRoute);
+  private titleService = inject(Title);
+  private metaService = inject(Meta);
+  private el = inject(ElementRef<HTMLElement>);
+  private sub?: Subscription;
+  private cleanup?: () => void;
+
   service: Service | undefined;
 
   private allServices: Service[] = [
@@ -44,9 +51,9 @@ export class ServiceDetail implements OnInit {
         { text: 'Negotiated Cover for Fire, Theft & Natural Disasters', icon: 'local_fire_department' },
         { text: 'Comprehensive Personal Liability Protection', icon: 'gavel' },
         { text: 'Flexible, Market-Compared Policy Structures', icon: 'tune' },
-        { text: 'Specialized All-Risk Cover for High-Value Assets', icon: 'diamond' }
+        { text: 'Specialised All-Risk Cover for High-Value Assets', icon: 'diamond' }
       ],
-      imageUrl: 'assets/images/service-property.jpg'
+      image: 'service-property', largeW: 1600, largeH: 1067, h: 533
     },
     {
       id: 'vehicle',
@@ -58,7 +65,7 @@ export class ServiceDetail implements OnInit {
         { text: 'Tailored Cover for Personal & Commercial Vehicles', icon: 'local_shipping' },
         { text: 'Dedicated Claims Advocacy & Expedited Resolutions', icon: 'bolt' }
       ],
-      imageUrl: 'assets/images/service-vehicle.jpg'
+      image: 'service-vehicle', largeW: 1600, largeH: 965, h: 482
     },
     {
       id: 'business',
@@ -66,48 +73,51 @@ export class ServiceDetail implements OnInit {
       description: 'Focus on running your business while we navigate the commercial market. We negotiate custom risk portfolios to protect your assets, liabilities, and bottom line.',
       keyFeatures: [
         { text: 'Tailored Commercial Property & Asset Cover', icon: 'domain' },
-        { text: 'Specialized Public & Employer Liability', icon: 'groups' },
+        { text: 'Specialised Public & Employer Liability', icon: 'groups' },
         { text: 'Strategic Business Interruption Solutions', icon: 'hourglass_disabled' },
         { text: 'Industry-Specific Risk Portfolios', icon: 'category' }
       ],
-      imageUrl: 'assets/images/service-business.jpg'
+      image: 'service-business', largeW: 1600, largeH: 1067, h: 533
     },
     {
       id: 'personal',
       title: 'Personal Insurance',
-      description: 'We analyze your unique lifestyle to source and structure the perfect personal risk portfolio, expertly negotiated to protect your loved ones.',
+      description: 'We analyse your unique lifestyle to source and structure the perfect personal risk portfolio, expertly negotiated to protect your loved ones.',
       keyFeatures: [
         { text: 'Market-Leading Life & Disability Cover', icon: 'health_and_safety' },
         { text: 'Tailored Income Protection Plans', icon: 'account_balance_wallet' },
-        { text: 'Specialized Critical Illness Cover', icon: 'emergency' },
+        { text: 'Specialised Critical Illness Cover', icon: 'emergency' },
         { text: 'Strategic Retirement & Savings Solutions', icon: 'savings' }
       ],
-      imageUrl: 'assets/images/service-personal.jpg'
+      image: 'service-personal', largeW: 1200, largeH: 924, h: 616
     }
   ];
 
-  constructor(
-    @Inject(PLATFORM_ID) private platformId: Object,
-    private route: ActivatedRoute,
-    private titleService: Title,
-    private metaService: Meta
-  ) {}
-
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
+    this.sub = this.route.paramMap.subscribe(params => {
       const serviceId = params.get('id');
-      if (serviceId) {
-        this.service = this.allServices.find(s => s.id === serviceId);
+      this.service = this.allServices.find(s => s.id === serviceId);
+      if (!this.service) return;
 
-        if (this.service) {
-          this.updateSEO(this.service);
+      this.updateSEO(this.service);
 
-          if (isPlatformBrowser(this.platformId)) {
-            setTimeout(() => this.initGSAPAnimations(), 150);
-          }
-        }
+      if (isPlatformBrowser(this.platformId)) {
+        // Moving from one service to another re-uses this component:
+        // undo the old animations, then set up new ones after the view updates.
+        this.cleanup?.();
+        setTimeout(() => this.initMotion(), 0);
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.sub?.unsubscribe();
+    this.cleanup?.();
+  }
+
+  /** Path to an optimised image, e.g. img(s, '800', 'webp'). */
+  img(service: Service, size: '800' | '1600', ext: 'avif' | 'webp' | 'jpg'): string {
+    return `assets/images/opt/${service.image}-${size}.${ext}`;
   }
 
   private updateSEO(service: Service) {
@@ -115,40 +125,12 @@ export class ServiceDetail implements OnInit {
     this.metaService.updateTag({ name: 'description', content: service.description });
   }
 
-  private initGSAPAnimations(): void {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // 1. Hero Text Reveal
-    gsap.fromTo('.hero-content-wrapper > *',
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out' }
-    );
-
-    // 2. Hero Background Parallax
-    gsap.to('.hero-parallax-bg', {
-      yPercent: 30,
-      ease: 'none',
-      scrollTrigger: { trigger: '.service-hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
-    });
-
-    // 3. Feature Items Stagger
-    gsap.fromTo('.feature-item',
-      { x: -30, opacity: 0 },
-      { scrollTrigger: { trigger: '.features', start: 'top 80%', once: true }, x: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: 'power2.out' }
-    );
-
-    // 4. Detail Side-Image Parallax
-    gsap.to('.service-parallax-img', {
-      yPercent: 15,
-      ease: 'none',
-      scrollTrigger: { trigger: '.service-image-container', start: 'top bottom', end: 'bottom top', scrub: 0.5 }
-    });
-
-    // 5. CTA Bridge Parallax
-    gsap.to('.cta-parallax-bg', {
-      yPercent: 25,
-      ease: 'none',
-      scrollTrigger: { trigger: '.cta-section', start: 'top bottom', end: 'bottom top', scrub: 0.5 }
+  private initMotion(): void {
+    // The H1 is the LCP element: it is never hidden or delayed.
+    this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
+      parallax('.hero-parallax-bg img', '.service-hero', reduced, 12);
+      revealOnScroll('.feature-item', '.features', reduced);
+      parallax('.cta-parallax-bg img', '.cta-section', reduced, 12);
     });
   }
 }

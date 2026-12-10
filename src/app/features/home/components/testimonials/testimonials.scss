@@ -1,174 +1,101 @@
-@use '../../../../../assets/scss/variables' as v;
+// Testimonials: navy section, three white quote cards in an auto-fit grid.
+// (Replaces the click-through card stack, which hid two reviews and could clip long text on phones.)
 
-.section-padding { padding: 6rem 0; }
+ul { list-style: none; margin: 0; padding: 0; }
 
 .testimonials-section {
-  background-color: v.$primary-color;
-  color: v.$white;
-  overflow: hidden;
-}
-
-.testimonials-container {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 4rem;
-  align-items: center;
+  background-color: var(--navy);
+  color: var(--white);
 }
 
 .testimonials-header {
+  text-align: center;
+  margin-bottom: var(--space-7);
+
   .section-title {
-    font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-    color: v.$white;
-    span { color: v.$secondary-color; font-style: italic; }
+    color: var(--white);
+    margin-bottom: var(--space-4);
+    span { color: var(--sun); font-style: italic; }
   }
+
   .subtitle {
-    font-size: 1.15rem;
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 2.5rem;
+    font-size: var(--text-lg);
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 auto;
+    max-width: 48ch;
     line-height: 1.6;
-    max-width: 400px;
   }
 }
 
-.slider-controls {
-  .nav-btn {
-    background-color: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    color: v.$white;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-
-    &:hover {
-      background-color: v.$secondary-color;
-      border-color: v.$secondary-color;
-      transform: translateX(5px);
-    }
-  }
-}
-
-/* 3D Stack Logic */
-.slider-viewport {
-  position: relative;
-  height: 440px;
-  width: 100%;
-  perspective: 1000px;
-  cursor: pointer;
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
 }
 
 .review-card {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 90%;
-  background-color: v.$white;
-  color: v.$text-color;
-  border-radius: 1.5rem;
-  padding: 2.5rem 3rem 3rem 3rem;
-  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-  user-select: none;
+  background-color: var(--white);
+  color: var(--navy);
+  border-radius: var(--radius);
+  padding: var(--space-6);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  border-top: 4px solid var(--sun);
 
-  .card-emoji-header {
+  figure {
+    margin: 0;
+    height: 100%;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-
-    .star-rating {
-      font-size: 1.1rem;
-      letter-spacing: 2px;
-    }
-
-    .badge-emoji {
-      font-size: 1.4rem;
-      background: rgba(0, 0, 0, 0.04);
-      padding: 0.25rem 0.6rem;
-      border-radius: 50px;
-      line-height: 1;
-    }
+    flex-direction: column;
   }
+}
 
-  .quote-icon {
-    font-size: 3rem;
-    color: rgba(v.$secondary-color, 0.3);
-    margin-bottom: 0.5rem;
-    display: block;
-  }
+.quote-mark {
+  color: var(--ocean);
+  margin-bottom: var(--space-4);
+}
 
-  .review-text {
-    font-size: 1.2rem;
+.review-text {
+  margin: 0 0 var(--space-6);
+  flex: 1;
+
+  p {
+    margin: 0;
+    font-size: var(--text-base);
     line-height: 1.65;
-    margin-bottom: 2rem;
     font-weight: 500;
-    color: v.$primary-color;
+    color: var(--navy);
   }
+}
 
-  .reviewer-info {
-    display: flex;
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--sky);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: inline-flex;
     align-items: center;
-    gap: 1.25rem;
-
-    .avatar {
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      background-color: v.$secondary-color;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-
-      .avatar-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .material-symbols-outlined { color: v.$white; font-size: 1.8rem; }
-    }
-    .meta {
-      h4 { margin: 0 0 0.25rem 0; font-size: 1.15rem; font-weight: 800; color: v.$primary-color; }
-      span { font-size: 0.85rem; color: v.$text-color-light; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-    }
+    justify-content: center;
   }
 
-  /* Active front card */
-  &.active {
-    transform: translateX(0) scale(1) translateZ(0);
-    opacity: 1;
-    z-index: 2;
-  }
+  .meta {
+    display: flex;
+    flex-direction: column;
 
-  /* Inactive back card */
-  &.inactive {
-    transform: translateX(40px) scale(0.85) translateZ(-100px);
-    opacity: 0.5;
-    z-index: 1;
-    pointer-events: none;
+    strong { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    span { font-size: var(--text-sm); color: var(--text-color-light); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
   }
 }
 
-// --- Responsive ---
-@media (max-width: 992px) {
-  .testimonials-container { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
-  .testimonials-header .subtitle { margin: 0 auto 2rem auto; }
-  .slider-controls { justify-content: center; display: flex; }
-  .slider-viewport { height: 400px; }
-  .review-card { width: 100%; right: auto; left: 0; padding: 2rem; }
-  .review-card.inactive { transform: translateY(40px) scale(0.9) translateZ(-100px); }
-}
-
-@media (max-width: 768px) {
-  .testimonials-header .section-title { font-size: 2.8rem; }
-  .slider-viewport { height: 440px; }
-  .review-card .review-text { font-size: 1.05rem; }
+.google-rating {
+  text-align: center;
+  margin: var(--space-7) 0 0;
 }

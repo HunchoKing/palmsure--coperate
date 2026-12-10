@@ -1,95 +1,125 @@
 @use '../../../assets/scss/variables' as v;
-@use 'sass:color';
+
+// Home page. Buttons, .container, .section-padding, .section-title (with the
+// sun signature line) and .wave-divider all come from src/styles.scss now.
+// No local button overrides here any more.
 
 :host {
   display: block;
   width: 100%;
 }
 
-.section-padding { padding: 5rem 0; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-.section-title { font-size: 2.25rem; font-weight: 800; color: v.$brand-navy; margin-bottom: 2.5rem; text-align: center; }
+ul { list-style: none; margin: 0; padding: 0; }
 
-// --- BUTTONS ---
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0.85rem 1.75rem; border-radius: 6px; font-weight: 700;
-  text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none;
-}
-.btn-primary {
-  background-color: v.$brand-green; color: v.$white; border: 1px solid v.$brand-green;
-  box-shadow: 0 4px 14px rgba(26, 90, 74, 0.25);
-  &:hover {
-    background-color: color.adjust(v.$brand-green, $lightness: 5%);
-    border-color: color.adjust(v.$brand-green, $lightness: 5%);
-    transform: translateY(-2px);
-  }
-}
-.btn-outline {
-  background-color: transparent; border: 1px solid v.$white; color: v.$white;
-  &:hover { background-color: rgba(255, 255, 255, 0.15); }
-}
-.btn-large { padding: 1rem 2.2rem; font-size: 1.05rem; }
-
-// --- 1. HERO SECTION ---
+// --- 1. HERO ---------------------------------------------------------------
 .hero-section {
   position: relative;
-  background-color: v.$brand-navy;
-  padding: 10rem 0 5rem 0;
+  background-color: var(--navy);
+  // Header is in normal flow now (sticky, not floating), so no huge top padding.
+  padding: clamp(3rem, 2rem + 4vw, 6rem) 0 clamp(2.5rem, 2rem + 2vw, 4rem);
   overflow: hidden;
-  border: none !important;
 
   .hero-container {
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+    align-items: center;
   }
 
-  .hero-content {
-    .fsp-badge-hero {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.05);
-      padding: 0.4rem 1.1rem; border-radius: 50px; color: v.$white;
-      font-weight: 700; font-size: 0.8rem; margin-bottom: 1.5rem; letter-spacing: 0.5px;
-      .material-symbols-outlined { font-size: 1.1rem; color: v.$brand-green; }
-    }
+  .hero-content { min-width: 0; }
 
-    h1 {
-      font-size: clamp(2.2rem, 4vw + 1rem, 4rem); font-weight: 800; color: v.$white;
-      line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -1px;
-    }
+  .fsp-badge-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    color: var(--white);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    margin: 0 0 var(--space-5);
+    letter-spacing: 0.3px;
 
-    .subtitle {
-      font-size: clamp(1rem, 1.2vw + 0.4rem, 1.2rem); color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 2rem; line-height: 1.6; max-width: 95%;
-    }
-
-    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .material-symbols-outlined { font-size: 1.15rem; color: var(--sun); }
   }
 
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.12;
+    margin: 0 0 var(--space-5);
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+
+  .subtitle {
+    font-size: var(--text-lg);
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 var(--space-6);
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+
+    .btn { flex: 1 1 100%; }
+  }
+
+  .wa-icon { flex-shrink: 0; }
+
+  .hero-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: var(--space-4);
+    color: var(--white);
+    text-decoration: none;
+    font-size: var(--text-base);
+
+    .material-symbols-outlined { color: var(--sun); font-size: 1.25rem; }
+    strong { color: var(--sun); white-space: nowrap; }
+    &:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  }
+
+  // The illustration is decoration: smaller on phones so the CTAs stay high up.
   .hero-animation {
-    width: 100%; height: 420px; display: flex; justify-content: center; align-items: center;
+    width: 100%;
+    max-width: 420px;
+    height: clamp(200px, 40vw, 420px);
+    margin-inline: auto;
   }
 }
 
-// --- 2. TRUST MARQUEE (Seamless Continuous Infinite Scroll) ---
+.wave-hero { background: var(--white); }
+.wave-into-navy { background: var(--background-color); transform: scaleY(-1); margin-bottom: -1px; }
+
+// --- 2. INSURERS ON OUR PANEL --------------------------------------------
 @keyframes scrollMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-33.333%); }
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.333%); }
 }
 
 .trust-strip {
-  background-color: v.$white;
-  padding: 3.5rem 0;
-  border-bottom: 1px solid v.$gray-light;
+  background-color: var(--white);
+  padding: var(--space-7) 0 var(--space-8);
+  border-bottom: 1px solid var(--border-color);
   overflow: hidden;
 
   .trust-label {
     text-align: center;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     font-weight: 800;
-    color: v.$brand-navy;
+    color: var(--navy);
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 2.5rem;
+    letter-spacing: 0.12em;
+    margin: 0 0 var(--space-6);
   }
 
   .marquee-wrapper {
@@ -101,238 +131,252 @@
       content: '';
       position: absolute;
       top: 0;
-      width: 120px;
+      width: clamp(32px, 8vw, 120px);
       height: 100%;
       z-index: 2;
       pointer-events: none;
     }
-    &::before { left: 0; background: linear-gradient(to right, v.$white, transparent); }
-    &::after { right: 0; background: linear-gradient(to left, v.$white, transparent); }
+    &::before { left: 0; background: linear-gradient(to right, var(--white), transparent); }
+    &::after { right: 0; background: linear-gradient(to left, var(--white), transparent); }
   }
 
   .marquee-track {
     display: flex;
     align-items: center;
     width: max-content;
-    animation: scrollMarquee 22s linear infinite;
-    will-change: transform;
+    animation: scrollMarquee 40s linear infinite;
 
-    &:hover { animation-play-state: paused; }
+    // Pause when people hover or tab into it.
+    &:hover, &:focus-within { animation-play-state: paused; }
+  }
+
+  // Every logo sits in the same-sized box so they look uniform.
+  .logo-item {
+    flex: 0 0 auto;
+    width: 200px;
+    height: 84px;
+    margin: 0 clamp(1rem, 2vw, 2rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    picture { display: contents; }
 
     img {
-      height: 55px;
+      max-width: 100%;
+      max-height: 100%;
       width: auto;
-      max-width: 180px;
+      height: auto;
       object-fit: contain;
-      filter: none;
-      opacity: 0.95;
-      transition: all 0.3s ease;
-      margin: 0 3.5rem;
-
-      &:hover {
-        opacity: 1;
-        transform: scale(1.08);
-      }
     }
   }
 }
 
-// --- 3. GLASSMORPHIC IMPACT PILL ---
+// Reduced motion: no scrolling. Show one static, wrapped row of logos instead.
+@media (prefers-reduced-motion: reduce) {
+  .trust-strip {
+    .marquee-wrapper::before, .marquee-wrapper::after { display: none; }
+    .marquee-track {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: var(--space-5);
+    }
+    .logo-copy { display: none; }
+  }
+}
+
+// --- 3. IMPACT (hidden while SHOW_STATS = false) ---------------------------
 .impact-section {
-  background-color: v.$background-color;
+  background-color: var(--background-color);
+
   .impact-pill {
-    background: linear-gradient(135deg, v.$brand-navy 0%, #121c2b 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
-    padding: 3.5rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    background: linear-gradient(135deg, var(--navy) 0%, #082247 100%);
+    border-radius: var(--radius-lg, 20px);
+    padding: clamp(2rem, 1rem + 4vw, 3.5rem);
+    display: grid;
+    gap: var(--space-6);
+    box-shadow: var(--shadow-lg, 0 20px 40px rgba(0, 0, 0, 0.12));
 
-    .impact-pill-title {
-      flex-shrink: 0;
-      h2 { font-size: 2.5rem; color: v.$white; line-height: 1.1; font-weight: 800; margin: 0; span { color: v.$brand-green; font-style: italic; } }
-    }
-
-    .impact-pill-stats {
-      display: flex; flex-grow: 1; justify-content: space-around; gap: 2rem;
-      .stat-item {
-        display: flex; flex-direction: column; width: 100%;
-        .stat-value {
-          display: flex; align-items: baseline; border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-          padding-bottom: 0.5rem; margin-bottom: 0.75rem;
-          .stat-number { font-size: 3.8rem; font-weight: 800; color: v.$white; line-height: 1; }
-          .stat-suffix { font-size: 1.8rem; font-weight: 800; color: v.$brand-green; margin-left: 2px; }
-        }
-        .stat-label { font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.65); text-transform: uppercase; letter-spacing: 1.2px; }
-      }
+    h2 {
+      font-size: var(--text-h2);
+      color: var(--white);
+      line-height: 1.1;
+      margin: 0;
+      span { color: var(--sun); font-style: italic; }
     }
   }
+
+  .impact-pill-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: var(--space-6);
+  }
+
+  .stat-value {
+    display: flex;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .stat-number { font-size: clamp(2.5rem, 2rem + 2vw, 3.8rem); font-weight: 800; color: var(--white); line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat-suffix { font-size: 1.8rem; font-weight: 800; color: var(--sun); margin-left: 2px; }
+  .stat-label { font-size: var(--text-sm); font-weight: 600; color: rgba(255, 255, 255, 0.75); text-transform: uppercase; letter-spacing: 0.08em; }
 }
 
-// --- 4. FEATURES SECTION ---
+// --- 4. WHY CHOOSE US -----------------------------------------------------
 .features-section {
-  background-color: v.$white;
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  background-color: var(--white);
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+  }
+
   .feature-card {
-    background-color: v.$background-color; padding: 2.5rem 1.5rem; border-radius: 12px;
-    text-align: center; border: 1px solid v.$border-color; transition: all 0.3s ease;
-    .feature-icon { font-size: 3rem; color: v.$brand-green; margin-bottom: 1rem; display: inline-block; }
-    h3 { font-size: 1.25rem; color: v.$brand-navy; margin-bottom: 0.5rem; font-weight: 800; }
-    p { color: v.$text-color-light; line-height: 1.5; font-size: 0.95rem; margin: 0; }
-    &:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+    background-color: var(--background-color);
+    padding: var(--space-7) var(--space-5);
+    border-radius: var(--radius-md, 12px);
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+
+    .feature-icon { font-size: 2.75rem; color: var(--ocean); margin-bottom: var(--space-3); display: inline-block; }
+    h3 { font-size: var(--text-h3); color: var(--navy); margin: 0 0 var(--space-2); font-weight: 800; }
+    p { color: var(--text-color-light); line-height: 1.55; font-size: var(--text-base); margin: 0; }
+
+    &:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(11, 46, 89, 0.08); }
   }
 }
 
-// --- 5. SOLUTIONS SECTION (Crisp Clear Images & Smooth Hover Animation) ---
+// --- 5. SOLUTIONS: whole card is a link -----------------------------------
 .solutions-section {
-  background-color: v.$background-color;
-  .solutions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  background-color: var(--background-color);
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-5);
+  }
+
+  li { container-type: inline-size; }
 
   .solution-image-card {
     position: relative;
-    height: 420px;
-    border-radius: 14px;
+    display: block;
+    height: 100%;
+    min-height: 380px;
+    border-radius: var(--radius-md, 14px);
     overflow: hidden;
-    background-size: cover;
-    background-position: center;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    color: var(--white);
+    background: var(--navy);
+    box-shadow: 0 8px 24px rgba(11, 46, 89, 0.1);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 
-    // Clears dark blue mask on top 60% of card photo
+    .card-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    // Stronger overlay so white text passes contrast over any photo.
     .card-gradient {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(28, 46, 74, 0) 30%,
-        rgba(28, 46, 74, 0.65) 65%,
-        rgba(28, 46, 74, 0.95) 100%
+        rgba(11, 46, 89, 0.05) 15%,
+        rgba(11, 46, 89, 0.78) 52%,
+        rgba(11, 46, 89, 0.97) 100%
       );
-      z-index: 1;
-      transition: background 0.35s ease;
     }
 
     .card-content {
-      position: absolute; bottom: 0; left: 0; width: 100%; padding: 2rem 1.5rem; z-index: 2;
-      h3 { color: v.$white; font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 800; }
-      p { color: rgba(255, 255, 255, 0.88); font-size: 0.88rem; margin-bottom: 1rem; line-height: 1.4; }
-      .learn-more {
-        color: v.$brand-green;
-        font-weight: 700;
-        font-size: 0.9rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: all 0.25s ease;
-      }
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: var(--space-6) var(--space-5);
+
+      h3 { color: var(--white); font-size: var(--text-h3); margin: 0 0 var(--space-2); font-weight: 800; }
+      p { color: rgba(255, 255, 255, 0.92); font-size: var(--text-sm); margin: 0 0 var(--space-4); line-height: 1.5; }
     }
 
-    // Interactive Hover Elevation
-    &:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
-
-      .card-gradient {
-        background: linear-gradient(
-          180deg,
-          rgba(28, 46, 74, 0) 20%,
-          rgba(28, 46, 74, 0.6) 55%,
-          rgba(28, 46, 74, 0.95) 90%
-        );
-      }
-
-      .learn-more {
-        color: #2eb078;
-        gap: 10px;
-      }
+    .learn-more {
+      color: var(--white);
+      font-weight: 700;
+      font-size: var(--text-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px solid var(--sun);
+      padding-bottom: 2px;
+      transition: gap 0.25s ease;
     }
+
+    &:hover, &:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(11, 46, 89, 0.22);
+      .card-photo img { transform: scale(1.04); }
+      .learn-more { gap: 10px; }
+    }
+  }
+
+  // Container query: when a card is wide (1-up on a tablet) use a shorter card.
+  @container (min-width: 420px) {
+    .solution-image-card { min-height: 320px; }
   }
 }
 
-// --- 6. CTA SECTION (Matches exact light gradient & eliminates top edge gap) ---
+// --- 7. CTA ------------------------------------------------------------------
 .cta-section {
   position: relative;
   text-align: center;
   overflow: hidden;
-  padding: 8rem 0;
-  background-color: v.$brand-navy;
-  color: v.$white;
-  margin: 0;
-  border: none !important;
-  box-shadow: none !important;
+  padding: clamp(4rem, 3rem + 5vw, 8rem) 0;
+  background-color: var(--navy);
+  color: var(--white);
 
-  // FIX: Extra height & top offset prevents GSAP parallax from pulling image down and leaving top dark strip
+  // Taller than the section so the parallax never shows a gap.
   .cta-parallax-bg {
     position: absolute;
-    top: -20%;
-    left: 0;
-    width: 100%;
-    height: 140%;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.65; // Brighter image visibility
-    filter: brightness(0.95) contrast(105%);
-    z-index: 1;
-    will-change: transform;
+    inset: -15% 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
   }
 
-  // FIX: Translucent gradient overlay matching image_9354e9.jpg exactly
   .cta-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(28, 46, 74, 0.72) 0%, rgba(28, 46, 74, 0.45) 100%);
-    z-index: 2;
-    border: none;
-    box-shadow: none;
+    background: linear-gradient(135deg, rgba(11, 46, 89, 0.85) 0%, rgba(11, 46, 89, 0.6) 100%);
   }
 
   .cta-container {
     position: relative;
-    z-index: 3;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+    z-index: 1;
+    max-width: 720px;
 
-    h2 {
-      font-size: 3.2rem;
-      font-weight: 800;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.5px;
-      color: v.$white;
-    }
-
-    p {
-      font-size: 1.25rem;
-      color: rgba(255, 255, 255, 0.95);
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
-      font-weight: 500;
-    }
+    h2 { font-size: var(--text-h2); font-weight: 800; margin: 0 0 var(--space-4); color: var(--white); }
+    p { font-size: var(--text-lg); color: rgba(255, 255, 255, 0.95); margin: 0 0 var(--space-6); line-height: 1.6; }
   }
 }
 
-// --- RESPONSIVE QUERIES ---
-@media (max-width: 1024px) {
-  .hero-section .hero-container { grid-template-columns: 1fr; text-align: center; }
-  .hero-content .fsp-badge-hero { margin: 0 auto 1.5rem auto; }
-  .hero-content .hero-cta-group { justify-content: center; }
-  .hero-animation { height: 320px; }
-
-  .impact-section .impact-pill {
-    flex-direction: column; text-align: center; padding: 2.5rem;
-    .impact-pill-title h2 { text-align: center; margin-bottom: 1.5rem; }
-    .impact-pill-stats { width: 100%; }
-  }
-
-  .features-section .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .solutions-section .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+// --- LARGER SCREENS (mobile-first) ----------------------------------------
+@media (min-width: v.$bp-sm) {
+  .hero-section .hero-cta-group .btn { flex: 0 0 auto; }
 }
 
-@media (max-width: 640px) {
-  .impact-section .impact-pill .impact-pill-stats {
-    flex-direction: column; gap: 2rem;
-    .stat-item .stat-value { justify-content: center; }
-  }
-  .features-section .features-grid { grid-template-columns: 1fr; }
-  .solutions-section .solutions-grid { grid-template-columns: 1fr; }
-  .hero-content .hero-cta-group { flex-direction: column; .btn { width: 100%; } }
+@media (min-width: v.$bp-lg) {
+  .hero-section .hero-container { grid-template-columns: 1.25fr 0.75fr; }
+  .impact-section .impact-pill { grid-template-columns: auto 1fr; align-items: center; }
 }

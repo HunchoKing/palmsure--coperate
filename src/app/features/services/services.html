@@ -1,13 +1,13 @@
-<main class="services-container">
+<main id="main-content" class="services-container">
 
   <!-- 1. HERO SECTION -->
-  <section class="hero-section">
+  <section class="hero-section on-dark">
     <div class="container hero-container">
       <div class="hero-content">
         <h1>Our Solutions</h1>
         <p class="subtitle">Smart, independent insurance strategies. We compare the market to secure the perfect fit for your unique risk profile.</p>
       </div>
-      <div class="hero-animation">
+      <div class="hero-animation" aria-hidden="true">
         <dotlottie-player src="https://lottie.host/10a11f55-500a-4d67-9457-255d63053d2a/2TjVdGT9bH.lottie" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></dotlottie-player>
       </div>
     </div>
@@ -15,17 +15,26 @@
 
   <!-- 2. CORE SERVICES GRID -->
   <section class="core-services-section section-padding">
-    <div class="container" style="max-width: 1400px;">
-      <div class="services-grid">
-        <a *ngFor="let service of services" [routerLink]="['/services', service.id]" class="service-image-card">
-          <div class="card-bg" [style.background-image]="'url(' + service.image + ')'"></div>
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h3>{{ service.title }}</h3>
-            <span class="explore-link">Explore Details &rarr;</span>
-          </div>
-        </a>
-      </div>
+    <div class="container">
+      <h2 class="sr-only">Our insurance solutions</h2>
+      <ul class="services-grid">
+        @for (service of services; track service.id) {
+          <li>
+            <a [routerLink]="['/services', service.id]" class="service-image-card">
+              <picture class="card-bg">
+                <source [srcset]="'assets/images/opt/' + service.image + '-800.avif 800w, assets/images/opt/' + service.image + '-1600.avif ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/avif">
+                <source [srcset]="'assets/images/opt/' + service.image + '-800.webp 800w, assets/images/opt/' + service.image + '-1600.webp ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/webp">
+                <img [src]="'assets/images/opt/' + service.image + '-800.jpg'" alt="" width="800" [height]="service.h" loading="lazy" decoding="async">
+              </picture>
+              <div class="card-overlay" aria-hidden="true"></div>
+              <div class="card-content">
+                <h3>{{ service.title }}</h3>
+                <span class="explore-link">Explore details <span aria-hidden="true">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
     </div>
   </section>
 
@@ -34,25 +43,25 @@
     <div class="container">
       <div class="offerings-grid">
         <div class="offerings-content">
-          <h2>Our Commitment to You</h2>
+          <h2 class="section-title align-left">Our Commitment to You</h2>
           <p class="offerings-intro">Beyond our products, we provide a suite of dedicated services designed to deliver clarity, support, and peace of mind.</p>
           <ul class="offerings-list">
             <li class="offering-item">
-              <span class="material-symbols-outlined offering-icon">gavel</span>
+              <span class="material-symbols-outlined offering-icon" aria-hidden="true">gavel</span>
               <div class="offering-text">
                 <h4>Dedicated Claims Support</h4>
                 <p>We act as your advocate, ensuring a smooth, transparent, and efficient claims process.</p>
               </div>
             </li>
             <li class="offering-item">
-              <span class="material-symbols-outlined offering-icon">manage_search</span>
+              <span class="material-symbols-outlined offering-icon" aria-hidden="true">manage_search</span>
               <div class="offering-text">
                 <h4>Policy Research & Analysis</h4>
                 <p>We research policies from multiple partners to find the optimal coverage that aligns with your specific needs.</p>
               </div>
             </li>
             <li class="offering-item">
-              <span class="material-symbols-outlined offering-icon">security</span>
+              <span class="material-symbols-outlined offering-icon" aria-hidden="true">security</span>
               <div class="offering-text">
                 <h4>Proactive Risk Assessment</h4>
                 <p>We provide thorough assessments to identify vulnerabilities and recommend strategic, preventative coverage.</p>
@@ -61,7 +70,11 @@
           </ul>
         </div>
         <div class="offerings-image-container">
-           <img src="assets/images/service-commitment.jpg" alt="A Palmsure agent providing expert consultation" class="offerings-image">
+           <picture>
+             <source srcset="assets/images/opt/service-commitment-800.avif 800w, assets/images/opt/service-commitment-1600.avif 1600w" sizes="(min-width: 1024px) 560px, 100vw" type="image/avif">
+             <source srcset="assets/images/opt/service-commitment-800.webp 800w, assets/images/opt/service-commitment-1600.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" type="image/webp">
+             <img src="assets/images/opt/service-commitment-800.jpg" alt="A Palmsure agent providing expert consultation" class="offerings-image" width="800" height="533" loading="lazy" decoding="async">
+           </picture>
         </div>
       </div>
     </div>
@@ -70,20 +83,20 @@
   <!-- 4. FEATURES BAR -->
   <section class="why-choose-us-section section-padding">
     <div class="container">
-      <h2>Why Choose Our Services?</h2>
+      <h2 class="section-title">Why Choose Our Services?</h2>
       <div class="features-grid">
         <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">support_agent</span>
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">support_agent</span>
           <h4>Expert Guidance</h4>
           <p>Professional advice from experienced insurance specialists.</p>
         </div>
         <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">schedule</span>
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">schedule</span>
           <h4>24/7 Support</h4>
           <p>Round-the-clock assistance for all your insurance needs.</p>
         </div>
         <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">bolt</span>
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">bolt</span>
           <h4>Fast Processing</h4>
           <p>Quick and efficient handling of claims and policies.</p>
         </div>
@@ -92,9 +105,13 @@
   </section>
 
   <!-- 5. CTA SECTION (Standardized Copy & Styling) -->
-  <section class="cta-section section-padding">
-    <div class="cta-parallax-bg" style="background-image: url('assets/images/bridge.jpg');"></div>
-    <div class="cta-overlay"></div>
+  <section class="cta-section section-padding on-dark">
+    <picture class="cta-parallax-bg" aria-hidden="true">
+      <source srcset="assets/images/opt/bridge-800.avif 800w, assets/images/opt/bridge-1600.avif 1600w" sizes="100vw" type="image/avif">
+      <source srcset="assets/images/opt/bridge-800.webp 800w, assets/images/opt/bridge-1600.webp 1600w" sizes="100vw" type="image/webp">
+      <img src="assets/images/opt/bridge-1600.jpg" alt="" width="1600" height="1199" loading="lazy" decoding="async">
+    </picture>
+    <div class="cta-overlay" aria-hidden="true"></div>
     <div class="container cta-container">
       <h2>Ready to Get Covered?</h2>
       <p>Chat with one of our insurance specialists today to find the perfect cover for your needs.</p>

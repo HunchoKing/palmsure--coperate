@@ -1,29 +1,44 @@
 // ==========================================================================
-// Project Phoenix: Master Brand & UI Color System
+// Palmsure brand colour system (taken from the logo)
+// --------------------------------------------------------------------------
+// The CSS custom properties in styles.scss (:root --navy, --ocean ...) are
+// the source of truth at runtime. These Sass variables hold the SAME values
+// so older component styles (and Sass colour maths like rgba()) keep working.
+// The old green (#1A5A4A) is retired: anything that still says
+// $brand-green / $secondary-color now gets ocean blue.
 // ==========================================================================
 
-// 1. Core Brand Palette (Source of Truth)
-$brand-navy: #1C2E4A;
-$brand-green: #1A5A4A;
-$brand-off-white: #F5F3EF;
-
-// 2. Semantic Application Colors
-$primary-color: $brand-navy;   // Headings, Dark Sections
-$secondary-color: $brand-green; // Buttons, Links, Highlights
-$accent-color: $brand-green;
-
-// 3. Neutral & Text Palette (Lighthouse AAA Compliant)
+// 1. Logo palette
+$navy:  #0B2E59; // headings, body text on light, dark sections
+$ocean: #1E6FB8; // links, secondary buttons, icons (5.2:1 on white)
+$sun:   #F6A93B; // PRIMARY button background, always with navy text. Never as text on white.
+$deep:  #16407A; // footer / alternate dark section
+$sky:   #E3F3F9; // light section backgrounds, cards
+$aqua:  #3FB5D6; // decorative waves/lines; as text only on navy/deep
+$sand:  #F2C27B; // tiny accents (dividers, badges)
 $white: #ffffff;
-$background-color: #fcfcfc;
+
+// 2. Old names kept as aliases (so nothing breaks)
+$brand-navy: $navy;
+$brand-green: $ocean;        // retired green -> ocean
+$brand-off-white: #F5F9FC;
+$primary-color: $navy;
+$secondary-color: $ocean;
+$accent-color: $sun;
+
+// 3. Neutrals & text
+$background-color: #fbfdfe;
 $gray-lightest: $brand-off-white;
-$gray-light: #e0e0e0;
+$gray-light: #e2e8f0;
+$text-color: $navy;          // 13.6:1 on white
+$text-color-light: #3f5470;  // 7.6:1 on white
+$card-background-light: $sky;
+$border-color: #d5e2ee;
 
-$text-color: #1a202c;       // High-contrast primary text
-$text-color-light: #4a5568; // Secondary dark slate text
-
-// 4. UI Component-Specific Colors
-$card-background-light: #F4F7FA;
-$border-color: #DEE2E6;
-
-// 5. Typography
+// 4. Typography
 $font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// 5. Breakpoints (mobile-first: use min-width)
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;

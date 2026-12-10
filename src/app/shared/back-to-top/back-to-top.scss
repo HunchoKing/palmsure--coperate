@@ -7,8 +7,9 @@
 
 .back-to-top-button {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;  // Changed from left to right
+  // Sits above the mobile Call/WhatsApp bar on phones (--mobile-bar-h is 0 on desktop).
+  bottom: calc(var(--mobile-bar-h, 0px) + 1rem);
+  right: 1rem;
   z-index: 998;
 
   // Appearance

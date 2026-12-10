@@ -4,6 +4,7 @@ import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 import { BackToTop } from './shared/back-to-top/back-to-top';
 import { ToastComponent } from './shared/toast/toast.component';
+import { MobileContactBar } from './layout/mobile-contact-bar/mobile-contact-bar';
 
 // CORRECT IMPORT: Use 'inject' for Angular, not the React Component
 import { inject } from '@vercel/analytics';
@@ -16,14 +17,17 @@ import { inject } from '@vercel/analytics';
     Header,
     Footer,
     BackToTop,
-    ToastComponent
+    ToastComponent,
+    MobileContactBar
   ],
   template: `
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <app-header></app-header>
     <app-toast></app-toast>
     <router-outlet></router-outlet>
     <app-back-to-top></app-back-to-top>
     <app-footer></app-footer>
+    <app-mobile-contact-bar></app-mobile-contact-bar>
   `,
   styleUrl: './app.scss'
 })

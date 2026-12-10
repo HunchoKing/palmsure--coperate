@@ -1,22 +1,70 @@
 @use './assets/scss/variables' as v;
 @use 'sass:color';
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+// Fonts are loaded once, from index.html (no second @import here).
 
-// CSS Variables Bridge
+// ==========================================================================
+// 1. DESIGN TOKENS (CSS custom properties)
+// ==========================================================================
 :root {
-  --brand-navy: #{v.$brand-navy};
-  --brand-green: #{v.$brand-green};
-  --primary-color: #{v.$primary-color};
-  --secondary-color: #{v.$secondary-color};
+  // Logo colours
+  --navy:  #{v.$navy};
+  --ocean: #{v.$ocean};
+  --sun:   #{v.$sun};
+  --deep:  #{v.$deep};
+  --sky:   #{v.$sky};
+  --aqua:  #{v.$aqua};
+  --sand:  #{v.$sand};
+  --white: #{v.$white};
+
+  // Old names kept as aliases so nothing breaks
+  --brand-navy: var(--navy);
+  --brand-green: var(--ocean);
+  --primary-color: var(--navy);
+  --secondary-color: var(--ocean);
   --background-color: #{v.$background-color};
   --gray-lightest: #{v.$gray-lightest};
   --border-color: #{v.$border-color};
   --text-color: #{v.$text-color};
   --text-color-light: #{v.$text-color-light};
+
+  // Spacing scale (4/8-based)
+  --space-1: 0.25rem;  // 4px
+  --space-2: 0.5rem;   // 8px
+  --space-3: 0.75rem;  // 12px
+  --space-4: 1rem;     // 16px
+  --space-5: 1.5rem;   // 24px
+  --space-6: 2rem;     // 32px
+  --space-7: 3rem;     // 48px
+  --space-8: 4rem;     // 64px
+  --space-9: 6rem;     // 96px
+  --section-space: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  // Type scale (fluid with clamp)
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);   // 16-18px body
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
+  --text-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.6rem);
+  --text-h1: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+  --measure: 70ch;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 2px 8px rgba(11, 46, 89, 0.08);
+  --shadow-md: 0 10px 30px rgba(11, 46, 89, 0.12);
+  --header-h: 72px;
+  --mobile-bar-h: 0px; // height of the phone-only Call/WhatsApp bar
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-// Global Reset & Layout Box-Sizing
+@media (max-width: 991.98px) {
+  :root { --mobile-bar-h: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+// ==========================================================================
+// 2. RESET + BASE
+// ==========================================================================
 *,
 *::before,
 *::after {
@@ -27,173 +75,260 @@
 
 html {
   scroll-behavior: smooth;
-  width: 100%;
-  height: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem); // anchors aren't hidden under the sticky header
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  padding: 0;
   font-family: v.$font-family;
-  background-color: v.$background-color;
-  color: v.$text-color;
-  overflow-x: hidden;
+  font-size: var(--text-base);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow-x: clip; // 'clip' (not 'hidden') so the sticky header keeps working
+  // Room for the mobile Call/WhatsApp bar so it never covers the footer.
+  padding-bottom: var(--mobile-bar-h);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-body.no-scroll {
+body.no-scroll,
+body.menu-open {
   overflow: hidden !important;
 }
 
-// Eliminate white gap seams between adjacent dark sections
 main, section, header, footer {
   display: block;
-  margin: 0;
-  padding: 0;
-  border: none;
 }
 
-// Tight, High-Contrast Typography Reset
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: v.$font-family;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin-top: 0;
-  color: v.$primary-color;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  text-wrap: balance;
 }
 
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+
 p {
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-  color: v.$text-color;
+  line-height: 1.65;
+  color: var(--text-color);
+  text-wrap: pretty;
 }
 
 a {
-  color: v.$secondary-color;
+  color: var(--ocean);
   text-decoration: none;
   transition: color 0.2s ease;
-  cursor: pointer;
 
   &:hover {
-    color: color.adjust(v.$secondary-color, $lightness: -8%);
+    color: var(--navy);
   }
 }
 
-// Layout Container
+// One focus style for the whole site: 3px ocean ring on light backgrounds.
+:focus-visible {
+  outline: 3px solid var(--ocean);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// On dark sections the ring switches to aqua so it stays visible.
+.on-dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--aqua);
+}
+
+// ==========================================================================
+// 3. LAYOUT
+// ==========================================================================
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
   width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 0.5rem + 2vw, 1.5rem);
 }
 
 .section-padding {
-  padding: 5rem 0;
+  padding-block: var(--section-space);
 }
 
-// Standard Grid Utilities (Restores your missing layouts)
-.grid-2 {
+// Card grids: as many columns as fit, each at least 280px (or full width on tiny phones).
+.auto-grid,
+.grid-3,
+.grid-4 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem;
-  align-items: center;
-
-  @media (max-width: 992px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-
-  @media (max-width: 992px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-6);
 }
 
 .grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-5);
+}
+
+.grid-2 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
 
-  @media (max-width: 1024px) {
+  @media (min-width: v.$bp-lg) {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
   }
 }
 
-// Universal Button System
+// Skip link: hidden until a keyboard user tabs to it.
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 2000;
+  padding: var(--space-3) var(--space-5);
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+
+  &:focus {
+    top: var(--space-4);
+    color: var(--white);
+  }
+}
+
+// ==========================================================================
+// 4. SIGNATURE DETAILS (echo the logo)
+// ==========================================================================
+// Short sun-coloured line under section headings, like the line under the logo.
+.section-title {
+  text-align: center;
+  margin-bottom: var(--space-7);
+
+  &::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: var(--space-4) auto 0;
+    border-radius: 2px;
+    background: var(--sun);
+  }
+
+  &.align-left {
+    text-align: left;
+    &::after { margin-left: 0; }
+  }
+}
+
+// Wave divider (inline SVG in the template) between a few sections.
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: clamp(24px, 3vw, 40px);
+  line-height: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ==========================================================================
+// 5. BUTTONS: one primary, one secondary
+// ==========================================================================
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 1.75rem;
-  border-radius: 6px;
-  text-decoration: none;
+  gap: var(--space-2);
+  min-height: 48px;                 // tap target 44px+
+  padding: 0.8rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
   font-weight: 700;
-  font-size: 0.95rem;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  white-space: normal; // long labels wrap instead of pushing the page sideways at 320px
   cursor: pointer;
-  border: 1px solid transparent;
-  gap: 8px;
-  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  }
+  .material-symbols-outlined { font-size: 1.25rem; }
 
-  &:active {
-    transform: translateY(0);
+  &:active { transform: translateY(1px); }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
   }
 }
 
+// PRIMARY: sun background + navy text (6.9:1)
 .btn-primary {
-  background-color: v.$secondary-color;
-  color: v.$white;
-  border: 1px solid v.$secondary-color;
+  background-color: var(--sun);
+  border-color: var(--sun);
+  color: var(--navy);
 
-  &:hover {
-    background-color: color.adjust(v.$secondary-color, $lightness: -5%);
-    border-color: color.adjust(v.$secondary-color, $lightness: -5%);
+  &:hover:not(:disabled) {
+    background-color: #{color.adjust(v.$sun, $lightness: -6%)}; // #F39A17, navy text 6.1:1
+    border-color: #{color.adjust(v.$sun, $lightness: -6%)};
+    color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
   }
 }
 
-.btn-secondary {
-  background-color: transparent;
-  color: v.$primary-color;
-  border: 1px solid v.$border-color;
-
-  &:hover {
-    border-color: v.$primary-color;
-    color: v.$primary-color;
-    background-color: rgba(v.$primary-color, 0.05);
-  }
-}
-
+// SECONDARY: outline. Ocean on light backgrounds...
+.btn-secondary,
 .btn-outline {
   background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: v.$white;
+  border-color: var(--ocean);
+  color: var(--ocean);
 
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: v.$white;
+  &:hover:not(:disabled) {
+    background-color: var(--ocean);
+    color: var(--white);
+    transform: translateY(-2px);
   }
 }
 
-// Accessibility Utility
+// ...and white on dark backgrounds.
+.on-dark .btn-secondary,
+.on-dark .btn-outline,
+.btn-outline.on-dark {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: var(--white);
+
+  &:hover:not(:disabled) {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--navy);
+  }
+}
+
+.btn-large {
+  min-height: 52px;
+  padding: 0.95rem 2rem;
+  font-size: 1.05rem;
+}
+
+// ==========================================================================
+// 6. UTILITIES
+// ==========================================================================
 .sr-only {
   position: absolute;
   width: 1px;
@@ -216,3 +351,29 @@ a {
   height: 1px;
   overflow: hidden;
 }
+
+// ==========================================================================
+// 7. REDUCED MOTION (targeted). GSAP handles its own animations via
+//    gsap.matchMedia; here we only calm the CSS movement: no smooth
+//    scrolling and no "lift" on hover. Colour changes stay.
+// ==========================================================================
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .btn:hover,
+  .btn:active {
+    transform: none !important;
+  }
+}
+
+// Logo at the top of the compliance pages (statutory, PAIA, complaints, conflict of interest).
+.compliance-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  margin: 0 auto var(--space-4);
+}
+
+// Long emails/URLs in the legal pages wrap instead of causing sideways scroll.
+.compliance-page a,
+.legal-page a { overflow-wrap: anywhere; }

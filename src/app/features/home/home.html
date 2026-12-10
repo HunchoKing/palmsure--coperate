@@ -1,160 +1,195 @@
-<main class="home-page">
+<main id="main-content" class="home-page">
 
-  <!-- 1. HERO SECTION -->
-  <section class="hero-section">
+  <!-- 1. HERO -->
+  <section class="hero-section on-dark" aria-labelledby="hero-title">
     <div class="container hero-container">
       <div class="hero-content">
 
-        <div class="fsp-badge-hero">
-          <span class="material-symbols-outlined">verified_user</span>
-          AUTHORIZED FSP: 47156
-        </div>
+        <p class="fsp-badge-hero">
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          Authorised FSP {{ fsp }}
+        </p>
 
-        <h1>Connecting You to Coverage That Truly Fits.</h1>
+        <!-- [DRAFT] hero headline: Ronnie to finalise -->
+        <h1 id="hero-title" data-draft="hero-headline">Taxi, e-hailing and car insurance, sorted by a broker who picks up the phone.</h1>
 
-        <p class="subtitle">
-          As your independent broker, we do the heavy lifting. We compare quotes across leading underwriters, handle your ongoing policy administration, and manage your claims for both personal and commercial assets.
+        <!-- [DRAFT] hero supporting line: Ronnie to finalise -->
+        <p class="subtitle" data-draft="hero-subtitle">
+          We compare quotes from the insurers on our panel, help you choose the right cover and stand with you when you claim.
         </p>
 
         <div class="hero-cta-group">
-          <a routerLink="/quote" class="btn btn-primary btn-large">Get a Quote</a>
-          <a routerLink="/services" class="btn btn-outline btn-large">Explore Solutions</a>
+          <a routerLink="/quote" class="btn btn-primary btn-large">Get a quote</a>
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-large">
+            <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+            WhatsApp us
+          </a>
         </div>
+
+        <a [href]="phoneTel" class="hero-call">
+          <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          Or call us: <strong>{{ phoneDisplay }}</strong>
+        </a>
       </div>
 
-      <div class="hero-animation">
+      <!-- Illustration stays for now. Slot for a real team photo later. -->
+      <div class="hero-animation" aria-hidden="true">
         <dotlottie-player src="https://lottie.host/b9362179-c3e3-41ec-8321-d9f22901cd64/SwvJmdMBJI.lottie" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></dotlottie-player>
       </div>
     </div>
   </section>
 
-  <!-- 2. INFINITE TRUST MARQUEE -->
-  <section class="trust-strip">
+  <div class="wave-divider wave-hero" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0h1440v14c-120 14-240 22-360 16S840 6 720 10 480 34 360 34 120 22 0 14Z" fill="#0B2E59"/><path d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2" opacity=".6"/></svg>
+  </div>
+
+  <!-- 2. INSURERS ON OUR PANEL (logo strip) -->
+  <section class="trust-strip" aria-labelledby="panel-title">
     <div class="container">
-      <p class="trust-label">Authorized intermediary for South Africa's leading underwriters</p>
+      <h2 id="panel-title" class="trust-label">Insurers on our panel</h2>
     </div>
     <div class="marquee-wrapper">
-      <div class="marquee-track">
-        <!-- Set 1 -->
-        <img src="assets/images/vum-logo.png" alt="VUM" loading="lazy">
-        <img src="assets/images/momentum-logo.png" alt="Momentum" loading="lazy">
-        <img src="assets/images/sa-taxi-logo.png" alt="SA Taxi" loading="lazy">
-        <img src="assets/images/auto-and-general-logo.png" alt="Auto & General" loading="lazy">
-        <img src="assets/images/1st-for-women-logo.png" alt="1st for Women" loading="lazy">
-
-        <!-- Set 2 (Duplicated for seamless loop) -->
-        <img src="assets/images/vum-logo.png" alt="VUM" loading="lazy">
-        <img src="assets/images/momentum-logo.png" alt="Momentum" loading="lazy">
-        <img src="assets/images/sa-taxi-logo.png" alt="SA Taxi" loading="lazy">
-        <img src="assets/images/auto-and-general-logo.png" alt="Auto & General" loading="lazy">
-        <img src="assets/images/1st-for-women-logo.png" alt="1st for Women" loading="lazy">
-
-        <!-- Set 3 (Buffer for ultra-wide displays) -->
-        <img src="assets/images/vum-logo.png" alt="VUM" loading="lazy">
-        <img src="assets/images/momentum-logo.png" alt="Momentum" loading="lazy">
-        <img src="assets/images/sa-taxi-logo.png" alt="SA Taxi" loading="lazy">
-        <img src="assets/images/auto-and-general-logo.png" alt="Auto & General" loading="lazy">
-        <img src="assets/images/1st-for-women-logo.png" alt="1st for Women" loading="lazy">
-      </div>
+      <ul class="marquee-track">
+        <!-- Set 1: the real list (read by screen readers) -->
+        @for (logo of insurers; track logo.name) {
+          <li class="logo-item">
+            <picture>
+              <source [srcset]="'assets/images/opt/' + logo.file + '.webp'" type="image/webp">
+              <img [src]="'assets/images/opt/' + logo.file + '.png'" [alt]="logo.name" [width]="logo.w" [height]="logo.h" loading="lazy" decoding="async">
+            </picture>
+          </li>
+        }
+        <!-- Sets 2 + 3: copies for the seamless loop, hidden from screen readers -->
+        @for (copy of [1, 2]; track copy) {
+          @for (logo of insurers; track logo.name) {
+            <li class="logo-item logo-copy" aria-hidden="true">
+              <picture>
+                <source [srcset]="'assets/images/opt/' + logo.file + '.webp'" type="image/webp">
+                <img [src]="'assets/images/opt/' + logo.file + '.png'" alt="" [width]="logo.w" [height]="logo.h" loading="lazy" decoding="async">
+              </picture>
+            </li>
+          }
+        }
+      </ul>
     </div>
   </section>
 
-  <!-- 3. GLASSMORPHIC IMPACT PILL -->
-  <section class="impact-section section-padding">
-    <div class="container">
-      <div class="impact-pill">
-        <div class="impact-pill-title">
-          <h2>Palmsure<br><span>Impact.</span></h2>
-        </div>
-        <div class="impact-pill-stats">
-          <div class="stat-item">
-            <div class="stat-value">
-              <span class="stat-number counter" data-target="1500">1500</span><span class="stat-suffix">+</span>
-            </div>
-            <span class="stat-label">Active Policies</span>
+  <!-- 3. IMPACT STATS: hidden until Ronnie confirms the numbers (SHOW_STATS in core/site.ts) -->
+  @if (showStats) {
+    <section class="impact-section section-padding">
+      <div class="container">
+        <div class="impact-pill on-dark">
+          <div class="impact-pill-title">
+            <h2>Palmsure<br><span>Impact.</span></h2>
           </div>
-          <div class="stat-item">
-            <div class="stat-value">
-              <span class="stat-number counter" data-target="99">99</span><span class="stat-suffix">%</span>
+          <div class="impact-pill-stats">
+            <div class="stat-item">
+              <div class="stat-value">
+                <span class="stat-number counter" data-target="1500">1500</span><span class="stat-suffix">+</span>
+              </div>
+              <span class="stat-label">Active Policies</span>
             </div>
-            <span class="stat-label">Claims Success</span>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value">
-              <span class="stat-number counter" data-target="7">7</span><span class="stat-suffix">+</span>
+            <div class="stat-item">
+              <div class="stat-value">
+                <span class="stat-number counter" data-target="99">99</span><span class="stat-suffix">%</span>
+              </div>
+              <span class="stat-label">Claims Success</span>
             </div>
-            <span class="stat-label">Years Excellence</span>
+            <div class="stat-item">
+              <div class="stat-value">
+                <span class="stat-number counter" data-target="7">7</span><span class="stat-suffix">+</span>
+              </div>
+              <span class="stat-label">Years Excellence</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  }
 
   <!-- 4. WHY CHOOSE US -->
-  <section class="features-section section-padding">
+  <section class="features-section section-padding" aria-labelledby="features-title">
     <div class="container">
-      <h2 class="section-title">Why Our Clients Choose Us</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">support_agent</span>
+      <h2 id="features-title" class="section-title">Why Our Clients Choose Us</h2>
+      <ul class="features-grid">
+        <li class="feature-card">
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">support_agent</span>
           <h3>24/7 Support</h3>
           <p>Round-the-clock assistance for claims and emergencies.</p>
-        </div>
-        <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">groups</span>
+        </li>
+        <li class="feature-card">
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">groups</span>
           <h3>Expert Team</h3>
           <p>Our experienced professionals bring years of industry knowledge.</p>
-        </div>
-        <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">bolt</span>
+        </li>
+        <li class="feature-card">
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">bolt</span>
           <h3>Fast Claims</h3>
           <p>Quick and efficient claims handling with a high success rate.</p>
-        </div>
-        <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">tune</span>
+        </li>
+        <li class="feature-card">
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">tune</span>
           <h3>Tailored Solutions</h3>
-          <p>Customized insurance packages that fit your unique needs.</p>
-        </div>
-        <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">handshake</span>
+          <p>Customised insurance packages that fit your unique needs.</p>
+        </li>
+        <li class="feature-card">
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">handshake</span>
           <h3>Trusted Partners</h3>
           <p>Access to a wide network of leading insurance providers.</p>
-        </div>
-        <div class="feature-card">
-          <span class="material-symbols-outlined feature-icon">important_devices</span>
+        </li>
+        <li class="feature-card">
+          <span class="material-symbols-outlined feature-icon" aria-hidden="true">important_devices</span>
           <h3>Digital Services</h3>
           <p>Easy online access to your policy information and claims tracking.</p>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 5. SOLUTIONS SECTION -->
-  <section class="solutions-section section-padding">
+  <!-- 5. SOLUTIONS: each whole card is one link -->
+  <section class="solutions-section section-padding" aria-labelledby="solutions-title">
     <div class="container">
-      <h2 class="section-title">Tailored Insurance Solutions</h2>
-      <div class="solutions-grid">
-        <a *ngFor="let service of services" [routerLink]="['/services', service.id]" class="solution-image-card" [style.background-image]="'url(' + service.image + ')'">
-          <div class="card-gradient"></div>
-          <div class="card-content">
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.description }}</p>
-            <span class="learn-more">Explore Details &rarr;</span>
-          </div>
-        </a>
-      </div>
+      <h2 id="solutions-title" class="section-title">Tailored Insurance Solutions</h2>
+      <ul class="solutions-grid">
+        @for (service of services; track service.id) {
+          <li>
+            <a [routerLink]="['/services', service.id]" class="solution-image-card">
+              <picture class="card-photo">
+                <source [srcset]="'assets/images/opt/' + service.image + '-800.avif 800w, assets/images/opt/' + service.image + '-1600.avif ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/avif">
+                <source [srcset]="'assets/images/opt/' + service.image + '-800.webp 800w, assets/images/opt/' + service.image + '-1600.webp ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/webp">
+                <img [src]="'assets/images/opt/' + service.image + '-800.jpg'" alt="" width="800" [height]="service.h" loading="lazy" decoding="async">
+              </picture>
+              <div class="card-gradient" aria-hidden="true"></div>
+              <div class="card-content">
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+                <span class="learn-more">Explore details <span aria-hidden="true">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
     </div>
   </section>
 
-  <!-- 6. TESTIMONIALS (THIS TAG WAS MISSING IN YOUR LAST PASTE) -->
+  <!-- Wave into the navy testimonials section (same wave as under the hero, flipped) -->
+  <div class="wave-divider wave-into-navy" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0h1440v14c-120 14-240 22-360 16S840 6 720 10 480 34 360 34 120 22 0 14Z" fill="#0B2E59"/><path d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2" opacity=".6"/></svg>
+  </div>
+
+  <!-- 6. TESTIMONIALS -->
   <app-testimonials></app-testimonials>
 
-  <!-- 7. CTA SECTION -->
-  <section class="cta-section section-padding">
-    <div class="cta-parallax-bg" style="background-image: url('assets/images/bridge.jpg');"></div>
-    <div class="cta-overlay"></div>
+  <!-- 7. CTA -->
+  <section class="cta-section section-padding on-dark" aria-labelledby="cta-title">
+    <picture class="cta-parallax-bg" aria-hidden="true">
+      <source srcset="assets/images/opt/bridge-800.avif 800w, assets/images/opt/bridge-1600.avif 1600w" sizes="100vw" type="image/avif">
+      <source srcset="assets/images/opt/bridge-800.webp 800w, assets/images/opt/bridge-1600.webp 1600w" sizes="100vw" type="image/webp">
+      <img src="assets/images/opt/bridge-1600.jpg" alt="" width="1600" height="1199" loading="lazy" decoding="async">
+    </picture>
+    <div class="cta-overlay" aria-hidden="true"></div>
     <div class="container cta-container">
-      <h2>Ready to Get Covered?</h2>
+      <h2 id="cta-title">Ready to Get Covered?</h2>
       <p>Chat with one of our insurance specialists today to find the perfect cover for your needs.</p>
       <a routerLink="/quote" class="btn btn-primary btn-large">Request a Quote</a>
     </div>
