@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512.0 512.0" width="512" height="512"><g transform="translate(-28.74,-42.52) scale(2.2963)"><g>
+<defs><clipPath id="disci"><circle cx="132" cy="128" r="82"/></clipPath></defs>
+<g clip-path="url(#disci)">
+<rect x="0" y="0" width="240" height="240" fill="#E3F3F9"/>
+<circle cx="152" cy="152" r="38" fill="#F6A93B"/>
+<rect x="0" y="152" width="240" height="36" fill="#1E6FB8"/>
+<path d="M60 166 L118 166 M130 166 L176 166 M140 176 L200 176 M86 176 L120 176" stroke="#3FB5D6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M0 190 Q 120 174 240 194 L240 240 L0 240 Z" fill="#F2C27B"/>
+</g>
+<circle cx="132" cy="128" r="82" fill="none" stroke="#0B2E59" stroke-width="2.5"/>
+<path d="M78 214 C 90 170 98 120 106 72 L 115 74 C 108 122 101 170 92 214 Z" fill="#0B2E59"/>
+<g fill="#0B2E59">
+<path d="M110 72 C 88 52 60 50 34 64 C 60 60 86 64 110 72 Z"/>
+<path d="M110 72 C 134 50 166 46 196 62 C 168 58 140 62 110 72 Z"/>
+<path d="M110 72 C 98 46 78 30 52 26 C 76 38 96 54 110 72 Z"/>
+<path d="M110 72 C 122 42 146 26 172 22 C 150 36 128 52 110 72 Z"/>
+<path d="M110 72 C 84 72 60 86 46 110 C 68 92 90 82 110 72 Z"/>
+<path d="M110 72 C 138 72 162 88 172 112 C 152 94 132 82 110 72 Z"/>
+<circle cx="106" cy="82" r="5"/><circle cx="116" cy="82" r="5"/>
+</g>
+<path d="M44 224 Q 60 216 76 224 T 108 224 T 140 224 T 172 224 T 204 224" stroke="#1E6FB8" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M70 234 Q 86 226 102 234 T 134 234 T 166 234" stroke="#3FB5D6" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g></g></svg>
