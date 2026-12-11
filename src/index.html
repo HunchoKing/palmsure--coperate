@@ -6,10 +6,10 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Favicons (Palmsure logo kit) -->
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=2">
   <link rel="manifest" href="assets/images/site.webmanifest">
 
   <!-- Primary SEO Meta Tags -->
@@ -43,23 +43,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
   <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
 
-  <!-- 1. COOKIEBOT CONSENT SCRIPT (Must be before GTM) -->
-  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="2c81f49c-1788-4620-81dc-413d8d45f5fd" data-blockingmode="auto" type="text/javascript"></script>
-
-  <!-- 2. GOOGLE TAG MANAGER -->
-  <!-- The type="text/plain" and data-cookieconsent="statistics" ensures POPIA compliance by blocking GTM until accepted -->
-  <script type="text/plain" data-cookieconsent="statistics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <!-- COOKIE CONSENT + GOOGLE TAG MANAGER (replaces Cookiebot)
+       Google Tag Manager (GTM-TTDXNTFQ) is the same code as before. It now only loads after
+       the visitor taps "Accept" on our own cookie banner (POPIA). The choice is saved in
+       localStorage under "palmsure-consent", so returning visitors are not asked again. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Google Consent Mode v2: everything is "denied" until the visitor accepts.
+    gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.palmsureLoadGTM = function () {
+      if (window.palmsureGTMLoaded) return;
+      window.palmsureGTMLoaded = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-TTDXNTFQ');</script>
+  })(window,document,'script','dataLayer','GTM-TTDXNTFQ');
+    };
+    try {
+      var c = JSON.parse(localStorage.getItem('palmsure-consent') || 'null');
+      if (c && c.analytics === true) window.palmsureLoadGTM();
+    } catch (e) {}
+  </script>
   <!-- End Google Tag Manager -->
 </head>
 <body>
-  <!-- GOOGLE TAG MANAGER NOSCRIPT (Must be immediately after body) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTDXNTFQ"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
   <app-root></app-root>
 </body>

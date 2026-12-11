@@ -49,53 +49,54 @@ ul { list-style: none; margin: 0; padding: 0; }
     gap: 1.5rem;
   }
 
+  // Clear photo on top, title on white below (no blue shadow over the photo).
   .service-image-card {
-    position: relative;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    min-height: 380px;
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    display: block;
     text-decoration: none;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    background: v.$white;
+    border: 1px solid v.$border-color;
+    border-top: 4px solid v.$sun;
+    box-shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 
-    .card-bg {
-      position: absolute; inset: 0;
+    .card-photo {
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
       img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
     }
 
-    // Clear top image visibility with smooth dark bottom gradient for text
-    .card-overlay {
-      position: absolute; inset: 0;
-      // Stronger overlay so the white label always passes contrast.
-      background: linear-gradient(180deg, rgba(11, 46, 89, 0.05) 20%, rgba(11, 46, 89, 0.8) 60%, rgba(11, 46, 89, 0.97) 100%);
-    }
-
     .card-content {
-      position: relative; z-index: 2; height: 100%;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 2.5rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.5rem;
 
-      h3 { color: v.$white !important; font-size: var(--text-h3); font-weight: 800; margin-bottom: 0.5rem; }
+      h3 { color: v.$navy !important; font-size: var(--text-h3); font-weight: 800; margin: 0; }
       .explore-link {
-        color: v.$white;
+        align-self: flex-start;
+        color: v.$ocean;
         border-bottom: 2px solid v.$sun;
         padding-bottom: 2px;
-        align-self: flex-start;
         font-weight: 700;
         font-size: 0.95rem;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: all 0.25s ease;
+        transition: gap 0.25s ease;
       }
     }
 
     &:hover, &:focus-visible {
       transform: translateY(-6px);
-      box-shadow: 0 16px 36px rgba(11, 46, 89, 0.22);
-      .card-bg img { transform: scale(1.05); }
+      box-shadow: 0 16px 36px rgba(11, 46, 89, 0.16);
+      .card-photo img { transform: scale(1.05); }
       .explore-link { gap: 10px; }
     }
   }
@@ -186,4 +187,20 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 1024px) {
   .hero-section .hero-container { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .offerings-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+
+// Clear photo, text on a solid navy panel (no blue shadow over the whole photo).
+.cta-section {
+  .cta-parallax-bg img { opacity: 1 !important; filter: none !important; }
+  .cta-overlay { display: none; }
+  .cta-container {
+    background: rgba(11, 46, 89, 0.94);
+    border-top: 4px solid var(--sun);
+    border-radius: 14px;
+    padding: clamp(1.75rem, 1rem + 3vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem);
+    max-width: 680px;
+    margin-inline: auto;
+    width: calc(100% - 2rem);
+    box-shadow: 0 20px 50px rgba(11, 46, 89, 0.35);
+  }
 }

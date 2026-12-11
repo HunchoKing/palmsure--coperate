@@ -1,0 +1,68 @@
+// Cookie banner in Palmsure colours. Sits at the bottom, above the phone Call/WhatsApp bar.
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100; // above the mobile contact bar (990) and the header (1000)
+  background: var(--white);
+  color: var(--navy);
+  border-top: 4px solid var(--sun);
+  box-shadow: 0 -10px 40px rgba(11, 46, 89, 0.3);
+  padding: var(--space-5) 0 calc(var(--space-5) + env(safe-area-inset-bottom));
+}
+
+.cookie-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 1.5rem);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cookie-text {
+  h2 {
+    color: var(--navy);
+    font-size: 1.15rem;
+    margin: 0 0 var(--space-2);
+  }
+
+  p {
+    color: var(--text-color-light);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 75ch;
+  }
+
+  a {
+    color: var(--ocean);
+    font-weight: 700;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+}
+
+.cookie-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+// Same size and weight as Accept: navy outline.
+.btn-decline {
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--navy);
+
+  &:hover { background: var(--sky); }
+}
+
+@media (min-width: 768px) {
+  .cookie-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .cookie-actions { grid-template-columns: repeat(2, minmax(140px, auto)); }
+}

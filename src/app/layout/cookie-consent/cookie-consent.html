@@ -1,0 +1,21 @@
+@if (open()) {
+  <section class="cookie-banner" role="region" aria-labelledby="cookie-title">
+    <div class="cookie-inner">
+      <div class="cookie-text">
+        <!-- [DRAFT] cookie banner wording: Ronnie to approve -->
+        <h2 id="cookie-title">Can we count your visit?</h2>
+        <p>
+          With your OK, we use Google Analytics cookies to see which pages people visit and how they found us,
+          so we can make this website better. We never use them to sell to you or to decide on insurance.
+          If you say no, the website works exactly the same.
+          <a routerLink="/privacy-policy" fragment="cookies">How we use and store this data</a>
+        </p>
+      </div>
+      <div class="cookie-actions">
+        <!-- Both buttons look equally important: saying no must be as easy as saying yes. -->
+        <button type="button" class="btn btn-primary" (click)="choose(true)">Accept</button>
+        <button type="button" class="btn btn-decline" (click)="choose(false)">Decline</button>
+      </div>
+    </div>
+  </section>
+}

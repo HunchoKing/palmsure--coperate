@@ -5,7 +5,7 @@ import { PHONE_TEL, WHATSAPP_URL } from '../../core/site';
  * Phones only (below 992px): a slim bar fixed to the bottom with
  * "Call" and "WhatsApp". The page gets matching bottom padding
  * (see --mobile-bar-h in styles.scss) so it never covers the footer.
- * Cookiebot's banner has a far higher z-index, so it always sits on top of this bar.
+ * The cookie banner (z-index 1100) always sits on top of this bar.
  */
 @Component({
   selector: 'app-mobile-contact-bar',

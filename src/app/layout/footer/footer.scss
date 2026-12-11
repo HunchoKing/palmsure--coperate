@@ -175,6 +175,16 @@
 }
 
 .legal-links {
+  .cookie-settings {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    color: rgba(v.$white, 0.8);
+    &:hover { color: v.$white; text-decoration: underline; }
+  }
   a {
     display: inline-flex;
     align-items: center;

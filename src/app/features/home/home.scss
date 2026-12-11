@@ -223,53 +223,57 @@ ul { list-style: none; margin: 0; padding: 0; }
     gap: var(--space-5);
   }
 
+  // Each card's <li> is a "container": the card can ask how wide IT is (not the screen).
   li { container-type: inline-size; }
 
+  // Container query: a wide card (one per row on a tablet) puts the photo on the left.
+  @container (min-width: 480px) {
+    .solution-image-card {
+      flex-direction: row;
+      .card-photo { flex: 0 0 45%; aspect-ratio: auto; }
+    }
+  }
+
+  // Clear photo on top, text on white below (no blue shadow over the photo).
   .solution-image-card {
-    position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    min-height: 380px;
     border-radius: var(--radius-md, 14px);
     overflow: hidden;
     text-decoration: none;
-    color: var(--white);
-    background: var(--navy);
-    box-shadow: 0 8px 24px rgba(11, 46, 89, 0.1);
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--sun);
+    box-shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
     transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 
-    .card-photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s var(--ease-out);
-    }
-
-    // Stronger overlay so white text passes contrast over any photo.
-    .card-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(11, 46, 89, 0.05) 15%,
-        rgba(11, 46, 89, 0.78) 52%,
-        rgba(11, 46, 89, 0.97) 100%
-      );
+    .card-photo {
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s var(--ease-out);
+      }
     }
 
     .card-content {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: var(--space-6) var(--space-5);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-5);
 
-      h3 { color: var(--white); font-size: var(--text-h3); margin: 0 0 var(--space-2); font-weight: 800; }
-      p { color: rgba(255, 255, 255, 0.92); font-size: var(--text-sm); margin: 0 0 var(--space-4); line-height: 1.5; }
+      h3 { color: var(--navy); font-size: var(--text-h3); margin: 0 0 var(--space-2); font-weight: 800; }
+      p { color: var(--text-color-light); font-size: var(--text-sm); margin: 0 0 var(--space-4); line-height: 1.55; flex: 1; }
     }
 
     .learn-more {
-      color: var(--white);
+      align-self: flex-start;
+      color: var(--ocean);
       font-weight: 700;
       font-size: var(--text-sm);
       display: inline-flex;
@@ -282,16 +286,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 
     &:hover, &:focus-visible {
       transform: translateY(-6px);
-      box-shadow: 0 16px 36px rgba(11, 46, 89, 0.22);
+      box-shadow: 0 16px 36px rgba(11, 46, 89, 0.16);
       .card-photo img { transform: scale(1.04); }
       .learn-more { gap: 10px; }
     }
   }
 
-  // Container query: when a card is wide (1-up on a tablet) use a shorter card.
-  @container (min-width: 420px) {
-    .solution-image-card { min-height: 320px; }
-  }
 }
 
 // --- 7. CTA ------------------------------------------------------------------
@@ -339,4 +339,20 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 @media (min-width: v.$bp-lg) {
   .hero-section .hero-container { grid-template-columns: 1.25fr 0.75fr; }
+}
+
+// Clear photo, text on a solid navy panel (no blue shadow over the whole photo).
+.cta-section {
+  .cta-parallax-bg img { opacity: 1 !important; filter: none !important; }
+  .cta-overlay { display: none; }
+  .cta-container {
+    background: rgba(11, 46, 89, 0.94);
+    border-top: 4px solid var(--sun);
+    border-radius: 14px;
+    padding: clamp(1.75rem, 1rem + 3vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem);
+    max-width: 680px;
+    margin-inline: auto;
+    width: calc(100% - 2rem);
+    box-shadow: 0 20px 50px rgba(11, 46, 89, 0.35);
+  }
 }

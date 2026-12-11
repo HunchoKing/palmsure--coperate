@@ -8,7 +8,6 @@
         <source [srcset]="img(service, '800', 'webp') + ' 800w, ' + img(service, '1600', 'webp') + ' ' + service.largeW + 'w'" sizes="100vw" type="image/webp">
         <img [src]="img(service, '1600', 'jpg')" alt="" [width]="service.largeW" [height]="service.largeH" fetchpriority="high" decoding="async">
       </picture>
-      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container content-wrapper hero-content-wrapper">
         <div class="back-link-wrapper">
           <a routerLink="/services" class="btn-back">
@@ -57,7 +56,6 @@
       <source srcset="assets/images/opt/bridge-800.webp 800w, assets/images/opt/bridge-1600.webp 1600w" sizes="100vw" type="image/webp">
       <img src="assets/images/opt/bridge-1600.jpg" alt="" width="1600" height="1199" loading="lazy" decoding="async">
     </picture>
-    <div class="cta-overlay" aria-hidden="true"></div>
     <div class="container cta-content">
       <h2>Ready to Get Covered?</h2>
       <p>Chat with one of our insurance specialists today to find the perfect cover for your needs.</p>
