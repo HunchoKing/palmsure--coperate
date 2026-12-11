@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, C
 import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
-import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { runMotion, revealOnScroll } from '../../core/motion';
 
 @Component({
   selector: 'app-about',
@@ -31,7 +31,6 @@ export class About implements OnInit, AfterViewInit, OnDestroy {
     this.cleanup = runMotion(root, (reduced) => {
       // The H1 (LCP) is never hidden; only the subtitle eases in.
       revealOnScroll('.hero-content .subtitle', '.hero-section', reduced, 'top bottom');
-      parallax('.parallax-bg', '.founder-card', reduced, 10);
       revealOnScroll('.vision-card', '.mission-vision-section', reduced);
       revealOnScroll('.team-member-card', '.team-section', reduced);
     });

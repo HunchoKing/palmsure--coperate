@@ -45,6 +45,10 @@ export const MOTION = {
  */
 export function revealOnScroll(targets: string, trigger: string, reduced: boolean, start = 'top 85%'): void {
   if (reduced) return;
+  // A CSS `transition: all` on a card fights GSAP: the browser eases opacity
+  // towards 0 while GSAP reads the "end" value, so the card stays invisible.
+  // Switch CSS transitions off while GSAP animates, then hand them back.
+  gsap.set(targets, { transition: 'none' });
   gsap.from(targets, {
     y: MOTION.distance,
     opacity: 0,
@@ -52,6 +56,7 @@ export function revealOnScroll(targets: string, trigger: string, reduced: boolea
     stagger: MOTION.stagger,
     ease: MOTION.ease,
     scrollTrigger: { trigger, start, once: true },
+    onComplete: () => { gsap.set(targets, { clearProps: 'transition' }); },
   });
 }
 

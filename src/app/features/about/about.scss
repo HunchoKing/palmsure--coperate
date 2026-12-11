@@ -26,47 +26,35 @@
   background-color: v.$background-color;
   padding-top: 2rem;
 
+  // Photo stays clear (no colour cover). Text sits on a solid navy panel
+  // next to it: below the photo on phones, side by side from 768px.
   .founder-card {
-    position: relative;
     overflow: hidden;
     padding: 0;
     border: none;
-    min-height: 450px;
     border-radius: 16px;
-    display: flex;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: 1fr;
     text-align: left;
+    background-color: v.$brand-navy;
+    border-top: 4px solid v.$sun;
     box-shadow: 0 15px 35px rgba(0,0,0,0.12);
 
     .founder-bg {
-      position: absolute;
-      top: -10%;
-      left: 0;
-      width: 100%;
-      height: 125%;
-      background-color: v.$brand-navy;
+      display: block;
+      aspect-ratio: 4 / 3;
       img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
     }
 
-    // Heavy gradient on bottom and left side ensures text readability
-    .founder-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to right,
-        rgba(11, 46, 89, 0.95) 0%,
-        rgba(11, 46, 89, 0.75) 50%,
-        rgba(11, 46, 89, 0.3) 100%
-      );
-      z-index: 1;
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+      .founder-bg { aspect-ratio: auto; min-height: 420px; }
     }
 
     .founder-content {
-      position: relative;
-      z-index: 2;
-      padding: 3.5rem;
+      align-self: center;
+      padding: clamp(2rem, 5vw, 3.5rem);
       width: 100%;
-      max-width: 650px;
 
       .founder-role {
         color: v.$sun !important;
