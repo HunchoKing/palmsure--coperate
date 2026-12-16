@@ -76,7 +76,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- 3. CTA Section (Bridge Parallax) ---
 .cta-section {
-  position: relative; overflow: hidden; text-align: center; color: v.$white; padding: clamp(4rem, 3rem + 5vw, 8rem) 0; background: v.$navy;
+  position: relative; overflow: hidden; text-align: center; color: v.$white; padding: clamp(4rem, 3rem + 5vw, 8rem) 0; background: var(--sky);
 
   .cta-parallax-bg {
     position: absolute; inset: -15% 0; z-index: 1;
@@ -103,7 +103,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .cta-section {
   .cta-parallax-bg img { opacity: 1 !important; filter: none !important; }
   .cta-content {
-    background: rgba(11, 46, 89, 0.94);
+    background: var(--navy);
     border-top: 4px solid var(--sun);
     border-radius: 14px;
     padding: clamp(1.75rem, 1rem + 3vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem);
@@ -118,7 +118,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .service-hero {
   .hero-parallax-bg img { filter: none; }
   .hero-content-wrapper {
-    background: rgba(11, 46, 89, 0.94);
+    background: var(--navy);
     border-top: 4px solid var(--sun);
     border-radius: 14px;
     padding: clamp(1.5rem, 1rem + 3vw, 3rem);

@@ -105,7 +105,9 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       parallax('.hero-animation', '.hero-section', reduced, 10);
       revealOnScroll('.feature-card', '.features-section', reduced);
       revealOnScroll('.solution-image-card', '.solutions-section', reduced);
-      parallax('.cta-parallax-bg img', '.cta-section', reduced, 12);
+      parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
+      parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
+      parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
     });
   }
 

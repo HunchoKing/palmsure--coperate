@@ -296,7 +296,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   text-align: center;
   overflow: hidden;
   padding: clamp(4rem, 3rem + 5vw, 8rem) 0;
-  background-color: var(--navy);
+  background-color: var(--sky);
   color: var(--white);
 
   // Taller than the section so the parallax never shows a gap.
@@ -342,7 +342,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .cta-parallax-bg img { opacity: 1 !important; filter: none !important; }
   .cta-overlay { display: none; }
   .cta-container {
-    background: rgba(11, 46, 89, 0.94);
+    background: var(--navy);
     border-top: 4px solid var(--sun);
     border-radius: 14px;
     padding: clamp(1.75rem, 1rem + 3vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem);

@@ -417,39 +417,80 @@ a {
 }
 
 // ==========================================
-// Sunrise hero (About, Services, Contact): like the logo, the sun rises
-// behind the sea. The sun sits low on the right, half hidden behind an aqua
-// wave line; below the wave is the next section's colour. Pure CSS/SVG.
+// Brand wallpaper (Ronnie, 16 Dec): light sky background, a faint repeating
+// pattern of the real logo mark, and the full logo mark (palm + sun + sea,
+// copied exactly from the logo) as the big picture. Used on the page tops
+// (About, Services, Contact) and on the "Ready to Get Covered?" bands.
+// Parallax: the pattern and the marks move at different speeds (GSAP,
+// skipped for people who turn motion off).
 // ==========================================
-.hero-sunrise {
+.brand-wall {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding-bottom: clamp(5.5rem, 4rem + 4vw, 7rem) !important; // room for sun + sea
+  background-color: var(--sky);
 
-  > .container { position: relative; z-index: 2; }
+  > .container, > .content-wrapper { position: relative; z-index: 2; }
 }
 
-.hero-sun {
+// Taller than the section so the parallax never shows an edge.
+.brand-wall-pattern {
   position: absolute;
   z-index: 0;
-  right: 6%;
-  bottom: -60px;          // half below the sea line: a sunrise
-  width: 150px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #FFD08A 0%, var(--sun) 45%, var(--sand) 100%);
-  box-shadow: 0 0 80px 20px rgba(246, 169, 59, 0.22);
+  inset: -25% 0;
+  background: url('/assets/brand/wallpaper-tile.svg') 0 0 / 200px 200px repeat;
+  opacity: 0.16;
   pointer-events: none;
 }
 
-@media (min-width: 1100px) {
-  .hero-sun { width: clamp(260px, 24vw, 340px); right: 10%; bottom: clamp(-150px, -9vw, -110px); }
+.brand-mark {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(11, 46, 89, 0.16));
+}
+
+// --- Page tops: pattern fades out behind the words; mark on the right.
+.hero-sunrise {
+  padding-bottom: 9rem !important; // phone: room for the mark under the text
+
+  .brand-wall-pattern {
+    -webkit-mask-image: linear-gradient(to right, transparent 0 30%, #000 70%);
+    mask-image: linear-gradient(to right, transparent 0 30%, #000 70%);
+  }
+
+  .brand-mark {
+    width: 104px;
+    right: 6%;
+    bottom: clamp(18px, 3vw, 34px);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-sunrise { padding-bottom: clamp(5.5rem, 4rem + 4vw, 7rem) !important; }
+  .hero-sunrise .brand-mark { width: clamp(150px, 17vw, 240px); right: 7%; bottom: auto; top: 50%; translate: 0 -50%; }
+}
+
+// --- CTA bands: navy card in the middle, a mark on each side.
+.cta-section.brand-wall {
+  .brand-mark { width: clamp(90px, 13vw, 200px); top: 50%; translate: 0 -50%; }
+  .brand-mark--left { left: 4%; }
+  .brand-mark--right { right: 4%; }
+}
+
+@media (max-width: 767.98px) {
+  // Phones: the card is full width, so the marks peek from the corners.
+  .cta-section.brand-wall {
+    .brand-mark { top: auto; translate: none; width: 84px; opacity: 0.9; }
+    .brand-mark--left { left: -18px; bottom: -22px; }
+    .brand-mark--right { right: -18px; top: -26px; }
+  }
 }
 
 .hero-sea {
   position: absolute;
-  z-index: 1;             // in front of the sun, behind the text
+  z-index: 1;             // the sea line along the bottom of the page top
   left: 0;
   bottom: -1px;
   width: 100%;
@@ -459,9 +500,9 @@ a {
   .sea-fill { fill: var(--wave-bg, var(--white)); }
 }
 
-@keyframes sun-rise {
-  from { transform: translateY(60px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+@keyframes mark-rise {
+  from { opacity: 0; transform: translateY(40px) scale(0.92); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes wave-draw {
   from { stroke-dashoffset: 1; }
@@ -469,7 +510,7 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-sun { animation: sun-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+  .hero-sunrise .brand-mark { animation: mark-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
   .hero-sea .wave-line { stroke-dasharray: 1; animation: wave-draw 1.4s ease-out 0.3s both; }
 }
 

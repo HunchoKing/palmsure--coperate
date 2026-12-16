@@ -8,7 +8,7 @@
 
 // --- 1. Hero Section ---
 .hero-section {
-  background-color: v.$brand-navy;
+  background-color: var(--sky);
   padding: clamp(3rem, 2rem + 4vw, 6rem) 0 clamp(2.5rem, 2rem + 2vw, 4rem);
 
   .hero-container { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
@@ -16,8 +16,8 @@
   // No illustration on this page (Ronnie, 16 Dec): text only, readable width.
   .hero-content {
     max-width: 760px;
-    h1 { font-size: var(--text-h1); font-weight: 800; color: v.$white !important; margin-bottom: 1.5rem; letter-spacing: -1px; line-height: 1.15; }
-    .subtitle { font-size: var(--text-lg); color: rgba(255, 255, 255, 0.9); line-height: 1.6; max-width: 55ch; }
+    h1 { font-size: var(--text-h1); font-weight: 800; color: v.$brand-navy !important; margin-bottom: 1.5rem; letter-spacing: -1px; line-height: 1.15; }
+    .subtitle { font-size: var(--text-lg); color: var(--text-color); line-height: 1.6; max-width: 55ch; }
   }
 
 }

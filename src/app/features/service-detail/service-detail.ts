@@ -131,7 +131,9 @@ export class ServiceDetail implements OnInit, OnDestroy {
     this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
       parallax('.hero-parallax-bg img', '.service-hero', reduced, 12);
       revealOnScroll('.feature-item', '.features', reduced);
-      parallax('.cta-parallax-bg img', '.cta-section', reduced, 12);
+      parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
+      parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
+      parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
     });
   }
 }
