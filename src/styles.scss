@@ -408,3 +408,60 @@ a {
   // Phone links: the phone gives a short "ring"
   a[href^="tel:"]:is(:hover, :focus-visible) app-icon { animation: icon-ring 0.6s ease; }
 }
+
+// ==========================================
+// Sunrise hero (About, Services, Contact): like the logo, the sun rises
+// behind the sea. The sun sits low on the right, half hidden behind an aqua
+// wave line; below the wave is the next section's colour. Pure CSS/SVG.
+// ==========================================
+.hero-sunrise {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: clamp(5.5rem, 4rem + 4vw, 7rem) !important; // room for sun + sea
+
+  > .container { position: relative; z-index: 2; }
+}
+
+.hero-sun {
+  position: absolute;
+  z-index: 0;
+  right: 6%;
+  bottom: -60px;          // half below the sea line: a sunrise
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #FFD08A 0%, var(--sun) 45%, var(--sand) 100%);
+  box-shadow: 0 0 80px 20px rgba(246, 169, 59, 0.22);
+  pointer-events: none;
+}
+
+@media (min-width: 1100px) {
+  .hero-sun { width: clamp(260px, 24vw, 340px); right: 10%; bottom: clamp(-150px, -9vw, -110px); }
+}
+
+.hero-sea {
+  position: absolute;
+  z-index: 1;             // in front of the sun, behind the text
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(28px, 3.5vw, 48px);
+  display: block;
+
+  .sea-fill { fill: var(--wave-bg, var(--white)); }
+}
+
+@keyframes sun-rise {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes wave-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sun { animation: sun-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+  .hero-sea .wave-line { stroke-dasharray: 1; animation: wave-draw 1.4s ease-out 0.3s both; }
+}
