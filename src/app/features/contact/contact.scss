@@ -1,7 +1,7 @@
 @use '../../../assets/scss/variables' as v;
 @use 'sass:color';
 
-:host { display: block; background-color: v.$background-color; color: v.$text-color; }
+:host { display: block; background-color: var(--section-alt); color: v.$text-color; } // map area sits on sky
 .content-wrapper { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
 .section-padding { padding: 4rem 0; }
 
@@ -30,7 +30,7 @@
 }
 
 // --- 2. Contact Grid ---
-.main-content-section { background-color: v.$gray-lightest; }
+.main-content-section { background-color: var(--section-light); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
 
 .info-panel {
@@ -74,7 +74,7 @@
 
 // --- 4. Map Section ---
 .map-section {
-  padding: 4rem 0 8rem 0; max-width: 1200px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; background-color: v.$gray-lightest;
+  padding: 4rem 0 8rem 0; max-width: 1200px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem;
 
   .map-tabs { display: flex; position: relative; z-index: 2; min-width: 0; }
 

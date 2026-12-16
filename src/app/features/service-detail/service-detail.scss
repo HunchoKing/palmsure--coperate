@@ -11,12 +11,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
   .hero-parallax-bg {
     position: absolute; inset: -15% 0; z-index: 1;
-    img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(20%); }
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
 
-  .hero-overlay {
-    position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 46, 89, 0.98) 0%, rgba(11, 46, 89, 0.6) 100%); z-index: 2;
-  }
 
   .content-wrapper { position: relative; z-index: 3; }
 
@@ -86,11 +83,6 @@ ul { list-style: none; margin: 0; padding: 0; }
     img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
 
-  .cta-overlay {
-    position: absolute; inset: 0;
-    background-color: rgba(11, 46, 89, 0.90); // Dark blue overlay matching the design
-    z-index: 2;
-  }
 
   .cta-content {
     position: relative; z-index: 3;
@@ -110,7 +102,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 // Clear photo, text on a solid navy panel (no blue shadow over the whole photo).
 .cta-section {
   .cta-parallax-bg img { opacity: 1 !important; filter: none !important; }
-  .cta-overlay { display: none; }
   .cta-content {
     background: rgba(11, 46, 89, 0.94);
     border-top: 4px solid var(--sun);
@@ -126,7 +117,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 // Service hero: clear photo, title on a navy panel.
 .service-hero {
   .hero-parallax-bg img { filter: none; }
-  .hero-overlay { display: none; }
   .hero-content-wrapper {
     background: rgba(11, 46, 89, 0.94);
     border-top: 4px solid var(--sun);

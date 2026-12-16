@@ -24,7 +24,7 @@
 
 // --- 3. Founder Section (High Contrast Text Fixed) ---
 .founder-section {
-  background-color: v.$background-color;
+  background-color: var(--section-light);
   padding-top: 2rem;
 
   // Photo stays clear (no colour cover). Text sits on a solid navy panel
@@ -157,7 +157,7 @@
 
 // --- 5. Team Section ---
 .team-section {
-  background-color: v.$background-color;
+  background-color: var(--section-alt);
 
   .team-grid {
     display: grid;

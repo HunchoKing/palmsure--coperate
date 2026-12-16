@@ -34,7 +34,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- 2. Core Services Grid ---
 .core-services-section {
-  background-color: v.$background-color;
+  background-color: var(--section-light);
 
   .services-grid {
     display: grid;
@@ -97,7 +97,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- 3. Value Proposition ---
 .core-offerings-section {
-  background-color: v.$white;
+  background-color: var(--section-alt);
 }
 
 .offerings-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
@@ -111,7 +111,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .offering-icon { font-size: 2.5rem; color: v.$brand-navy; margin-top: 0.25rem; }
 .offering-text {
-  h4 { font-size: 1.25rem; color: v.$brand-navy; margin: 0 0 0.5rem 0; font-weight: 800; }
+  h3 { font-size: 1.25rem; color: v.$brand-navy; margin: 0 0 0.5rem 0; font-weight: 800; }
   p { margin: 0; color: v.$text-color-light; line-height: 1.6; }
 }
 
@@ -126,12 +126,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- 4. Features Bar ---
 .why-choose-us-section {
-  background-color: v.$background-color;
+  background-color: var(--section-light);
   .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; text-align: center; }
   .feature-card {
-    background-color: v.$white; padding: 2.5rem 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid v.$border-color; transition: all 0.3s ease;
-    .feature-icon { font-size: 3rem; color: v.$brand-navy; margin-bottom: 1.5rem; transition: transform 0.4s ease; }
-    h4 { font-size: 1.35rem; color: v.$brand-navy; margin-bottom: 0.75rem; font-weight: 800; }
+    padding: 2.5rem 2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; // look: .brand-card
+    .feature-icon { color: v.$brand-navy; margin-bottom: 1.5rem; }
+    h3 { font-size: 1.35rem; color: v.$brand-navy; margin-bottom: 0.75rem; font-weight: 800; }
     p { color: v.$text-color-light; line-height: 1.6; margin: 0; }
     &:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); .feature-icon { transform: translateY(-3px) rotate(-4deg); } }
   }
@@ -150,15 +150,9 @@ ul { list-style: none; margin: 0; padding: 0; }
     position: absolute;
     inset: -15% 0;
     z-index: 1;
-    img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+    img { width: 100%; height: 100%; object-fit: cover; } // full colour: no navy showing through
   }
 
-  .cta-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(11, 46, 89, 0.85) 0%, rgba(11, 46, 89, 0.6) 100%);
-    z-index: 2;
-  }
 
   .cta-container {
     position: relative;
@@ -184,7 +178,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 // Clear photo, text on a solid navy panel (no blue shadow over the whole photo).
 .cta-section {
   .cta-parallax-bg img { opacity: 1 !important; filter: none !important; }
-  .cta-overlay { display: none; }
   .cta-container {
     background: rgba(11, 46, 89, 0.94);
     border-top: 4px solid var(--sun);

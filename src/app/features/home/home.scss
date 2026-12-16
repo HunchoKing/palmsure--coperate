@@ -98,7 +98,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .wave-hero { background: var(--white); }
-.wave-into-navy { background: var(--background-color); transform: scaleY(-1); margin-bottom: -1px; }
 
 // --- 2. INSURERS ON OUR PANEL --------------------------------------------
 @keyframes scrollMarquee {
@@ -198,14 +197,11 @@ ul { list-style: none; margin: 0; padding: 0; }
   }
 
   .feature-card {
-    background-color: var(--background-color);
     padding: var(--space-7) var(--space-5);
-    border-radius: var(--radius-md, 12px);
     text-align: center;
-    border: 1px solid var(--border-color);
     transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
 
-    .feature-icon { font-size: 2.75rem; color: var(--navy); margin-bottom: var(--space-3); display: inline-block; }
+    .feature-icon { color: var(--navy); margin-bottom: var(--space-3); }
     h3 { font-size: var(--text-h3); color: var(--navy); margin: 0 0 var(--space-2); font-weight: 800; }
     p { color: var(--text-color-light); line-height: 1.55; font-size: var(--text-base); margin: 0; }
 
@@ -215,7 +211,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- 5. SOLUTIONS: whole card is a link -----------------------------------
 .solutions-section {
-  background-color: var(--background-color);
+  background-color: var(--section-alt);
 
   .solutions-grid {
     display: grid;
@@ -355,4 +351,13 @@ ul { list-style: none; margin: 0; padding: 0; }
     width: calc(100% - 2rem);
     box-shadow: 0 20px 50px rgba(11, 46, 89, 0.35);
   }
+}
+
+// Small phones (e.g. 320x640): keep "Get a quote" above the Call/WhatsApp bar
+// without scrolling. Less top padding and slightly smaller gaps.
+@media (max-width: 420px) and (max-height: 700px) {
+  .hero-section { padding-top: 1.5rem; }
+  .hero-section .fsp-badge-hero { margin-bottom: 0.75rem; }
+  .hero-section h1 { margin-bottom: 0.75rem; }
+  .hero-section .subtitle { margin-bottom: 1.25rem; }
 }

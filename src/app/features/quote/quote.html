@@ -34,7 +34,7 @@
                  [class.selected]="type.id === selectedInsuranceType"
                  (click)="selectInsuranceType(type.id)">
               <app-icon [name]="type.icon" class="card-icon" />
-              <h3>{{ type.name }}</h3>
+              <h2>{{ type.name }}</h2>
               <p>{{ type.description }}</p>
             </div>
           </div>
@@ -136,7 +136,7 @@
         <!-- STEP 4: SUCCESS -->
         <div *ngSwitchCase="4" class="quote-step-content success-message">
           <app-icon name="check-circle" class="success-icon" />
-          <h3>Request Received!</h3>
+          <h2>Request Received!</h2>
           <p>One of our expert brokers will review your information and contact you shortly. We appreciate your interest in Palmsure Insurance.</p>
           <a routerLink="/" class="btn btn-secondary">Return to Homepage</a>
         </div>

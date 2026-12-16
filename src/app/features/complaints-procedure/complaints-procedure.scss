@@ -55,6 +55,6 @@
 }
 
 .error-border {
-  border-left: 4px solid #ef4444 !important;
-  h2 { color: #ef4444 !important; }
+  border-left: 4px solid var(--sun) !important;
+  h2 { color: var(--navy) !important; } // red #ef4444 failed AA (3.8:1)
 }

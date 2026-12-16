@@ -31,8 +31,8 @@ import { Icon } from '../icon/icon';
 
     /* Theme Colors */
     .success { background-color: #1E6FB8; } /* Palmsure ocean blue (old green retired) */
-    .error { background-color: #d32f2f; }
-    .info { background-color: #0288d1; }
+    .error { background-color: var(--error); }
+    .info { background-color: var(--navy); }
 
     @keyframes slideIn {
       from { transform: translateX(100%); opacity: 0; }

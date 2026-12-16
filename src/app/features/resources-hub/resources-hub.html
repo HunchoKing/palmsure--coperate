@@ -10,8 +10,8 @@
     <!-- Loop through each resource and create a card -->
     <div class="resource-card" *ngFor="let resource of resources">
       <div class="card-content">
-        <h3 class="category">{{ resource.category }}</h3>
-        <h4 class="title">{{ resource.title }}</h4>
+        <p class="category">{{ resource.category }}</p>
+        <h2 class="title">{{ resource.title }}</h2>
         <p class="excerpt">{{ resource.excerpt }}</p>
       </div>
       <!-- ACTION: Replaced <a> tag with a <button> to trigger the modal -->
@@ -37,7 +37,7 @@
 
     <!-- Modal Content: Dynamically bound to the selectedResource object -->
     <div class="modal-header">
-      <h3 class="category">{{ selectedResource.category }}</h3>
+      <p class="category">{{ selectedResource.category }}</p>
       <h2 class="title">{{ selectedResource.title }}</h2>
     </div>
 

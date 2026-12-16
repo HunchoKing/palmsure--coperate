@@ -1,11 +1,11 @@
-// Testimonials: navy section, three white quote cards in an auto-fit grid.
+// Testimonials: white section (60/30/10 rule: navy is kept for hero, CTA, footer), three quote cards.
 // (Replaces the click-through card stack, which hid two reviews and could clip long text on phones.)
 
 ul { list-style: none; margin: 0; padding: 0; }
 
 .testimonials-section {
-  background-color: var(--navy);
-  color: var(--white);
+  background-color: var(--section-light);
+  color: var(--navy);
 }
 
 .testimonials-header {
@@ -13,14 +13,14 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin-bottom: var(--space-7);
 
   .section-title {
-    color: var(--white);
+    color: var(--navy);
     margin-bottom: var(--space-4);
-    span { color: var(--sun); font-style: italic; }
+    span { color: var(--ocean); font-style: italic; }
   }
 
   .subtitle {
     font-size: var(--text-lg);
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--text-color-light);
     margin: 0 auto;
     max-width: 48ch;
     line-height: 1.6;
@@ -38,7 +38,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   color: var(--navy);
   border-radius: var(--radius);
   padding: var(--space-6);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 24px rgba(11, 46, 89, 0.07);
   border-top: 4px solid var(--sun);
 
   figure {
