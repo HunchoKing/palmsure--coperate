@@ -4,7 +4,8 @@ import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Title, Meta } from '@angular/platform-browser';
 import { EmailService } from '../../core/services/email.service';
-import { ToastService } from '../../core/services/toast.service'; // <-- Import ToastService
+import { ToastService } from '../../core/services/toast.service';
+import { Icon } from '../../shared/icon/icon';
 
 interface InsuranceType {
   id: string;
@@ -16,7 +17,7 @@ interface InsuranceType {
 @Component({
   selector: 'app-quote',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule],
+  imports: [Icon, CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './quote.html',
   styleUrls: ['./quote.scss']
 })
@@ -25,9 +26,9 @@ export class Quote implements OnInit {
   isSubmitting: boolean = false;
 
   insuranceTypes: InsuranceType[] = [
-    { id: 'property', name: 'Property', description: 'Home and personal belongings.', icon: 'home_work' },
-    { id: 'vehicle', name: 'Vehicle', description: 'Personal or commercial vehicles.', icon: 'directions_car' },
-    { id: 'business', name: 'Business', description: 'Assets, liability, and operations.', icon: 'business_center' }
+    { id: 'property', name: 'Property', description: 'Home and personal belongings.', icon: 'house-line' },
+    { id: 'vehicle', name: 'Vehicle', description: 'Personal or commercial vehicles.', icon: 'car' },
+    { id: 'business', name: 'Business', description: 'Assets, liability, and operations.', icon: 'briefcase' }
   ];
   selectedInsuranceType: string | null = null;
 

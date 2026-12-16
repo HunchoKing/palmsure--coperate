@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Testimonials } from './components/testimonials/testimonials';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER, INSURER_LOGOS_APPROVED } from '../../core/site';
+import { Icon } from '../../shared/icon/icon';
 
 interface InsuranceService {
   id: string;
@@ -26,7 +27,7 @@ interface InsurerLogo { name: string; file: string; w: number; h: number; }
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule, Testimonials],
+  imports: [Icon, RouterModule, Testimonials],
   templateUrl: './home.html',
   styleUrls: ['./home.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

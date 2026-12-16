@@ -109,7 +109,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   &:not(:last-child) { margin-bottom: 2rem; }
 }
 
-.offering-icon { font-size: 2.5rem; color: v.$ocean; margin-top: 0.25rem; }
+.offering-icon { font-size: 2.5rem; color: v.$brand-navy; margin-top: 0.25rem; }
 .offering-text {
   h4 { font-size: 1.25rem; color: v.$brand-navy; margin: 0 0 0.5rem 0; font-weight: 800; }
   p { margin: 0; color: v.$text-color-light; line-height: 1.6; }
@@ -130,10 +130,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; text-align: center; }
   .feature-card {
     background-color: v.$white; padding: 2.5rem 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid v.$border-color; transition: all 0.3s ease;
-    .feature-icon { font-size: 3rem; color: v.$ocean; margin-bottom: 1.5rem; transition: transform 0.4s ease; }
+    .feature-icon { font-size: 3rem; color: v.$brand-navy; margin-bottom: 1.5rem; transition: transform 0.4s ease; }
     h4 { font-size: 1.35rem; color: v.$brand-navy; margin-bottom: 0.75rem; font-weight: 800; }
     p { color: v.$text-color-light; line-height: 1.6; margin: 0; }
-    &:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); .feature-icon { transform: scale(1.1); } }
+    &:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); .feature-icon { transform: translateY(-3px) rotate(-4deg); } }
   }
 }
 

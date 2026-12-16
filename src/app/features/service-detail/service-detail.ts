@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { Icon } from '../../shared/icon/icon';
 
 interface KeyFeature {
   text: string;
@@ -27,7 +28,7 @@ interface Service {
 @Component({
   selector: 'app-service-detail',
   standalone: true,
-  imports: [RouterModule],
+  imports: [Icon, RouterModule],
   templateUrl: './service-detail.html',
   styleUrls: ['./service-detail.scss']
 })
@@ -48,9 +49,9 @@ export class ServiceDetail implements OnInit, OnDestroy {
       title: 'Property Insurance',
       description: 'Your property is your most valuable asset. We source and negotiate comprehensive building and contents cover from top underwriters to ensure total peace of mind',
       keyFeatures: [
-        { text: 'Negotiated Cover for Fire, Theft & Natural Disasters', icon: 'local_fire_department' },
+        { text: 'Negotiated Cover for Fire, Theft & Natural Disasters', icon: 'fire' },
         { text: 'Comprehensive Personal Liability Protection', icon: 'gavel' },
-        { text: 'Flexible, Market-Compared Policy Structures', icon: 'tune' },
+        { text: 'Flexible, Market-Compared Policy Structures', icon: 'sliders-horizontal' },
         { text: 'Specialised All-Risk Cover for High-Value Assets', icon: 'diamond' }
       ],
       image: 'service-property', largeW: 1600, largeH: 1067, h: 533
@@ -60,10 +61,10 @@ export class ServiceDetail implements OnInit, OnDestroy {
       title: 'Vehicle Insurance',
       description: 'Whether it is your daily drive or a commercial fleet, we compare quotes across the market to secure the most competitive, robust motor cover available.',
       keyFeatures: [
-        { text: 'Market-Compared Comprehensive & Liability Options', icon: 'policy' },
-        { text: 'Integrated Roadside Assistance & Towing Benefits', icon: 'car_crash' },
-        { text: 'Tailored Cover for Personal & Commercial Vehicles', icon: 'local_shipping' },
-        { text: 'Dedicated Claims Advocacy & Expedited Resolutions', icon: 'bolt' }
+        { text: 'Market-Compared Comprehensive & Liability Options', icon: 'shield-check' },
+        { text: 'Integrated Roadside Assistance & Towing Benefits', icon: 'car-profile' },
+        { text: 'Tailored Cover for Personal & Commercial Vehicles', icon: 'truck' },
+        { text: 'Dedicated Claims Advocacy & Expedited Resolutions', icon: 'lightning' }
       ],
       image: 'service-vehicle', largeW: 1600, largeH: 965, h: 482
     },
@@ -72,10 +73,10 @@ export class ServiceDetail implements OnInit, OnDestroy {
       title: 'Business Insurance',
       description: 'Focus on running your business while we navigate the commercial market. We negotiate custom risk portfolios to protect your assets, liabilities, and bottom line.',
       keyFeatures: [
-        { text: 'Tailored Commercial Property & Asset Cover', icon: 'domain' },
-        { text: 'Specialised Public & Employer Liability', icon: 'groups' },
-        { text: 'Strategic Business Interruption Solutions', icon: 'hourglass_disabled' },
-        { text: 'Industry-Specific Risk Portfolios', icon: 'category' }
+        { text: 'Tailored Commercial Property & Asset Cover', icon: 'buildings' },
+        { text: 'Specialised Public & Employer Liability', icon: 'users-three' },
+        { text: 'Strategic Business Interruption Solutions', icon: 'hourglass' },
+        { text: 'Industry-Specific Risk Portfolios', icon: 'squares-four' }
       ],
       image: 'service-business', largeW: 1600, largeH: 1067, h: 533
     },
@@ -84,10 +85,10 @@ export class ServiceDetail implements OnInit, OnDestroy {
       title: 'Personal Insurance',
       description: 'We analyse your unique lifestyle to source and structure the perfect personal risk portfolio, expertly negotiated to protect your loved ones.',
       keyFeatures: [
-        { text: 'Market-Leading Life & Disability Cover', icon: 'health_and_safety' },
-        { text: 'Tailored Income Protection Plans', icon: 'account_balance_wallet' },
-        { text: 'Specialised Critical Illness Cover', icon: 'emergency' },
-        { text: 'Strategic Retirement & Savings Solutions', icon: 'savings' }
+        { text: 'Market-Leading Life & Disability Cover', icon: 'first-aid-kit' },
+        { text: 'Tailored Income Protection Plans', icon: 'wallet' },
+        { text: 'Specialised Critical Illness Cover', icon: 'heartbeat' },
+        { text: 'Strategic Retirement & Savings Solutions', icon: 'piggy-bank' }
       ],
       image: 'service-personal', largeW: 1200, largeH: 924, h: 616
     }

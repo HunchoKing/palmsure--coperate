@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { PHONE_TEL, WHATSAPP_URL } from '../../core/site';
+import { Icon } from '../../shared/icon/icon';
 
 /**
  * Phones only (below 992px): a slim bar fixed to the bottom with
@@ -10,10 +11,11 @@ import { PHONE_TEL, WHATSAPP_URL } from '../../core/site';
 @Component({
   selector: 'app-mobile-contact-bar',
   standalone: true,
+  imports: [Icon],
   template: `
     <nav class="mobile-contact-bar" aria-label="Quick contact">
       <a [href]="phoneTel" class="bar-btn call">
-        <span class="material-symbols-outlined" aria-hidden="true">call</span>
+        <app-icon name="phone" />
         Call us
       </a>
       <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="bar-btn whatsapp">

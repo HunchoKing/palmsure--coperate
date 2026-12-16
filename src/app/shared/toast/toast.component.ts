@@ -1,17 +1,16 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService } from '../../core/services/toast.service';
+import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-toast',
   standalone: true,
-  imports: [CommonModule],
+  imports: [Icon, CommonModule],
   template: `
     <div *ngIf="toast$ | async as toast" class="toast-container" [ngClass]="toast.type">
       <div class="toast-content">
-        <span class="material-symbols-outlined icon">
-          {{ toast.type === 'success' ? 'check_circle' : 'error' }}
-        </span>
+        <app-icon [name]="toast.type === 'success' ? 'check-circle' : 'warning-circle'" class="icon" />
         <span>{{ toast.message }}</span>
       </div>
       <button (click)="close()" class="close-btn">×</button>

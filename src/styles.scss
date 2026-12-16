@@ -264,7 +264,7 @@ a {
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
 
-  .material-symbols-outlined { font-size: 1.25rem; }
+  .icon { font-size: 1.25rem; }
 
   &:active { transform: translateY(1px); }
 
@@ -377,3 +377,34 @@ a {
 // Long emails/URLs in the legal pages wrap instead of causing sideways scroll.
 .compliance-page a,
 .legal-page a { overflow-wrap: anywhere; }
+
+// ==========================================
+// Icons: Phosphor duotone (<app-icon>, shared/icon)
+// Card icons = navy line + logo-sun fill. Other icons keep a soft fill
+// in their own colour. Small, calm motion; none for reduced motion.
+// ==========================================
+.feature-icon,
+.offering-icon,
+.card-icon,
+.success-icon {
+  --icon-duo: var(--sun);
+  --icon-duo-opacity: 0.6;
+}
+
+@keyframes icon-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  app-icon { transition: transform 0.25s ease; }
+  // Cards: the icon lifts and tilts a little when the card is hovered
+  :is(.feature-card, .feature-item, .offering-item, .selection-card, .vision-card):hover app-icon {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+  // Phone links: the phone gives a short "ring"
+  a[href^="tel:"]:is(:hover, :focus-visible) app-icon { animation: icon-ring 0.6s ease; }
+}

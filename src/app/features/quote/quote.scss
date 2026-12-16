@@ -78,7 +78,7 @@
   &:hover { border-color: v.$secondary-color; transform: translateY(-4px); box-shadow: 0 8px 16px rgba(v.$primary-color, 0.1); }
   &.selected { border-color: v.$secondary-color; background-color: rgba(v.$secondary-color, 0.05); }
 
-  .card-icon { font-size: 3rem; color: v.$secondary-color; margin-bottom: 0.5rem; }
+  .card-icon { font-size: 3rem; color: v.$brand-navy; margin-bottom: 0.5rem; }
   h3 { margin: 0.5rem 0 0.5rem 0; color: v.$primary-color; font-weight: 700; }
   p { margin: 0; color: v.$text-color-light; font-size: 0.9rem; }
 }

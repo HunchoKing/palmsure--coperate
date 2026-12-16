@@ -3,11 +3,12 @@ import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { runMotion, revealOnScroll } from '../../core/motion';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [RouterModule],
+  imports: [Icon, RouterModule],
   templateUrl: './about.html',
   styleUrls: ['./about.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

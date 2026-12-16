@@ -36,7 +36,7 @@
 .info-panel {
   h2 { font-size: 2rem; color: v.$primary-color; margin-bottom: 2rem; margin-top: 0; font-weight: 800; &.sub-heading { margin-top: 3.5rem; } }
   .info-item { display: flex; align-items: flex-start; gap: 1.25rem; margin-bottom: 1.5rem; }
-  .material-symbols-outlined { font-size: 2rem; color: v.$secondary-color; margin-top: 0.15rem; }
+  .icon { font-size: 2rem; color: v.$secondary-color; margin-top: 0.15rem; }
   .info-item-content { display: flex; flex-direction: column; }
   strong { color: v.$primary-color; font-weight: 700; margin-bottom: 0.25rem; font-size: 1.1rem; }
   address, a { font-size: 1.05rem; line-height: 1.6; color: v.$text-color; font-style: normal; }

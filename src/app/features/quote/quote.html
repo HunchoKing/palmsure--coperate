@@ -33,7 +33,7 @@
             <div *ngFor="let type of insuranceTypes" class="selection-card" tabindex="0"
                  [class.selected]="type.id === selectedInsuranceType"
                  (click)="selectInsuranceType(type.id)">
-              <span class="material-symbols-outlined card-icon">{{ type.icon }}</span>
+              <app-icon [name]="type.icon" class="card-icon" />
               <h3>{{ type.name }}</h3>
               <p>{{ type.description }}</p>
             </div>
@@ -135,7 +135,7 @@
 
         <!-- STEP 4: SUCCESS -->
         <div *ngSwitchCase="4" class="quote-step-content success-message">
-          <span class="material-symbols-outlined success-icon">check_circle</span>
+          <app-icon name="check-circle" class="success-icon" />
           <h3>Request Received!</h3>
           <p>One of our expert brokers will review your information and contact you shortly. We appreciate your interest in Palmsure Insurance.</p>
           <a routerLink="/" class="btn btn-secondary">Return to Homepage</a>

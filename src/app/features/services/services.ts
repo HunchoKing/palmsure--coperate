@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { Icon } from '../../shared/icon/icon';
 
 interface ServiceOffering {
   id: string;
@@ -18,7 +19,7 @@ interface ServiceOffering {
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [RouterModule],
+  imports: [Icon, RouterModule],
   templateUrl: './services.html',
   styleUrls: ['./services.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

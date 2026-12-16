@@ -1,10 +1,11 @@
 import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-back-to-top',
   standalone: true,
-  imports: [CommonModule],
+  imports: [Icon, CommonModule],
   templateUrl: './back-to-top.html',
   styleUrls: ['./back-to-top.scss'] // Fixed to plural for compatibility
 })

@@ -4,11 +4,12 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { Title, Meta } from '@angular/platform-browser';
 import { runMotion, revealOnScroll } from '../../core/motion';
 import { EmailService } from '../../core/services/email.service';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [Icon, CommonModule, ReactiveFormsModule],
   templateUrl: './contact.html',
   styleUrls: ['./contact.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

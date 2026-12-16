@@ -2,6 +2,7 @@ import { Component, HostListener, inject, PLATFORM_ID } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { PHONE_DISPLAY, PHONE_TEL } from '../../core/site';
+import { Icon } from '../../shared/icon/icon';
 
 /**
  * Site header: solid white, full width, sticky.
@@ -11,7 +12,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../../core/site';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [Icon, RouterLink, RouterLinkActive],
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })

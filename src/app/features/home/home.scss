@@ -42,7 +42,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     margin: 0 0 var(--space-5);
     letter-spacing: 0.3px;
 
-    .material-symbols-outlined { font-size: 1.15rem; color: var(--sun); }
+    .icon { font-size: 1.15rem; color: var(--sun); }
   }
 
   h1 {
@@ -83,7 +83,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     text-decoration: none;
     font-size: var(--text-base);
 
-    .material-symbols-outlined { color: var(--sun); font-size: 1.25rem; }
+    .icon { color: var(--sun); font-size: 1.25rem; }
     strong { color: var(--sun); white-space: nowrap; }
     &:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   }
@@ -205,7 +205,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     border: 1px solid var(--border-color);
     transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
 
-    .feature-icon { font-size: 2.75rem; color: var(--ocean); margin-bottom: var(--space-3); display: inline-block; }
+    .feature-icon { font-size: 2.75rem; color: var(--navy); margin-bottom: var(--space-3); display: inline-block; }
     h3 { font-size: var(--text-h3); color: var(--navy); margin: 0 0 var(--space-2); font-weight: 800; }
     p { color: var(--text-color-light); line-height: 1.55; font-size: var(--text-base); margin: 0; }
 

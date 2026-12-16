@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OPEN_CONSENT_EVENT } from '../../core/consent';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [Icon, CommonModule, RouterLink],
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })

@@ -11,7 +11,7 @@
       <div class="container content-wrapper hero-content-wrapper">
         <div class="back-link-wrapper">
           <a routerLink="/services" class="btn-back">
-            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            <app-icon name="arrow-left" />
             Back to All Services
           </a>
         </div>
@@ -29,7 +29,7 @@
             @for (feature of service.keyFeatures; track feature.text) {
               <li class="feature-item">
                 <span class="feature-icon-wrapper">
-                  <span class="material-symbols-outlined feature-icon" aria-hidden="true">{{ feature.icon }}</span>
+                  <app-icon [name]="feature.icon" class="feature-icon" />
                 </span>
                 <span class="feature-text">{{ feature.text }}</span>
               </li>
