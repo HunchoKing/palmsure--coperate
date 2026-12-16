@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
@@ -6,9 +6,6 @@ import { BackToTop } from './shared/back-to-top/back-to-top';
 import { ToastComponent } from './shared/toast/toast.component';
 import { MobileContactBar } from './layout/mobile-contact-bar/mobile-contact-bar';
 import { CookieConsent } from './layout/cookie-consent/cookie-consent';
-
-// CORRECT IMPORT: Use 'inject' for Angular, not the React Component
-import { inject } from '@vercel/analytics';
 
 @Component({
   selector: 'app-root',
@@ -34,12 +31,8 @@ import { inject } from '@vercel/analytics';
   `,
   styleUrl: './app.scss'
 })
-export class App implements OnInit {
+export class App {
   title = 'palmsure-corp-v2';
-
-  ngOnInit() {
-    // Initialize Vercel Analytics
-    // This will automatically track page views in production
-    inject();
-  }
+  // Analytics: Google Analytics via GTM, only after the visitor accepts
+  // (see core/consent.ts). Vercel Analytics was removed on purpose.
 }
