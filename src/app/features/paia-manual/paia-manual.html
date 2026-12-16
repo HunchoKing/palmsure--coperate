@@ -22,15 +22,17 @@
       <p>To request access to personal or company records, complete prescribed PAIA Form 2 and email it to the Information Officer. Statutory administrative fees may apply as gazetted by the Information Regulator.</p>
     </div>
 
+    @if (paiaPdf) {
     <div class="legal-card download-card">
       <h2>3. Download Official PAIA Manual</h2>
       <p>Download our complete PAIA Manual containing information request forms and processing procedures.</p>
 
-      <a href="assets/docs/PalmSure-PAIA-Manual.pdf" download class="download-btn">
+      <a [href]="paiaPdf" download class="download-btn">
         <app-icon name="download-simple" />
         Download PAIA Manual (PDF)
       </a>
     </div>
+    }
 
   </div>
 </main>
