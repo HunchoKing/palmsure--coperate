@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { Testimonials } from './components/testimonials/testimonials';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER } from '../../core/site';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER, INSURER_LOGOS_APPROVED } from '../../core/site';
 
 interface InsuranceService {
   id: string;
@@ -43,8 +43,8 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   readonly whatsappUrl = WHATSAPP_URL;
   readonly fsp = FSP_NUMBER;
 
-  // Same insurers as before, plus CTU (already in the assets folder). Native sizes, no upscaling.
-  readonly insurers: InsurerLogo[] = [
+  // Only logos with written permission are shown (see INSURER_LOGOS_APPROVED).
+  private readonly allInsurers: InsurerLogo[] = [
     { name: 'VUM', file: 'vum-logo', w: 188, h: 73 },
     { name: 'Momentum', file: 'momentum-logo', w: 198, h: 27 },
     { name: 'SA Taxi', file: 'sa-taxi-logo', w: 165, h: 77 },
@@ -52,6 +52,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     { name: '1st for Women', file: '1st-for-women-logo', w: 162, h: 84 },
     { name: 'CTU', file: 'ctu-logo', w: 200, h: 70 }
   ];
+  readonly insurers = this.allInsurers.filter(l => INSURER_LOGOS_APPROVED.includes(l.name));
 
   readonly services: InsuranceService[] = [
     {

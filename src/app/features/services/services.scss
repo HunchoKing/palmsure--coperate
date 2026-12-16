@@ -23,20 +23,13 @@ ul { list-style: none; margin: 0; padding: 0; }
     align-items: center;
   }
 
+  // No illustration on this page (Ronnie, 16 Dec): text only, readable width.
   .hero-content {
+    max-width: 760px;
     h1 { font-size: var(--text-h1); font-weight: 800; color: v.$white !important; margin-bottom: 1.5rem; letter-spacing: -1px; line-height: 1.15; }
     .subtitle { font-size: var(--text-lg); color: rgba(255, 255, 255, 0.88); max-width: 600px; line-height: 1.6; }
   }
 
-  .hero-animation {
-    width: 100%;
-    max-width: 450px;
-    margin-inline: auto;
-    height: clamp(220px, 40vw, 450px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
 }
 
 // --- 2. Core Services Grid ---
@@ -185,7 +178,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 @media (min-width: 1024px) {
-  .hero-section .hero-container { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .offerings-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
 }
 

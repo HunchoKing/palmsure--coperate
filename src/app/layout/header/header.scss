@@ -43,7 +43,7 @@
   flex-shrink: 0;
 
   .logo-img {
-    height: 36px; // mobile
+    height: 52px; // mobile: big enough to read the script wordmark
     width: auto;
     display: block;
   }
@@ -159,7 +159,7 @@
     padding: 0 var(--space-5);
     border-bottom: 1px solid var(--border-color);
 
-    .mobile-logo { height: 36px; width: auto; }
+    .mobile-logo { height: 48px; width: auto; }
   }
 
   .close-btn {
@@ -207,7 +207,7 @@
 // DESKTOP (992px and up)
 // ==========================================
 @media (min-width: 992px) {
-  .brand-logo .logo-img { height: 44px; }
+  .brand-logo .logo-img { height: 68px; }
 
   .hamburger-menu,
   .nav-overlay,

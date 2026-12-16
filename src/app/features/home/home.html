@@ -43,7 +43,8 @@
     <svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0h1440v14c-120 14-240 22-360 16S840 6 720 10 480 34 360 34 120 22 0 14Z" fill="#0B2E59"/><path d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2" opacity=".6"/></svg>
   </div>
 
-  <!-- 2. INSURERS ON OUR PANEL (logo strip) -->
+  <!-- 2. INSURERS ON OUR PANEL: hidden until permission (core/site.ts) -->
+  @if (insurers.length) {
   <section class="trust-strip" aria-labelledby="panel-title">
     <div class="container">
       <h2 id="panel-title" class="trust-label">Insurers on our panel</h2>
@@ -73,6 +74,7 @@
       </ul>
     </div>
   </section>
+  }
 
   <!-- 4. WHY CHOOSE US -->
   <section class="features-section section-padding" aria-labelledby="features-title">

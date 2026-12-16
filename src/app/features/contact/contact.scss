@@ -20,20 +20,13 @@
     padding-bottom: 0;
   }
 
+  // No illustration on this page (Ronnie, 16 Dec): text only, readable width.
   .hero-content {
+    max-width: 760px;
     h1 { font-size: var(--text-h1); font-weight: 800; color: v.$white; margin-bottom: 1.5rem; letter-spacing: -1px; line-height: 1.15; }
     .subtitle { font-size: var(--text-lg); color: rgba(v.$white, 0.9); line-height: 1.6; }
   }
 
-  .hero-animation {
-    width: 100%;
-    max-width: 450px;
-    margin-inline: auto;
-    height: clamp(220px, 40vw, 450px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
 }
 
 // --- 2. Contact Grid ---
@@ -116,25 +109,15 @@
     gap: 2rem;
     padding-top: 2rem;
   }
-  .hero-section .hero-animation {
-    height: 350px; // Scaled down to fit below text nicely
-  }
   .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
   .form-panel { padding: 2.5rem; }
 }
 
 @media (max-width: 768px) {
-  .hero-section .hero-animation {
-    height: 250px; // Further scaled down for mobile screens
-  }
   .content-wrapper { padding: 3rem 1.5rem; }
   .form-panel { padding: 1.5rem; }
   .map-tab-button { padding: 1rem 1.25rem; font-size: 0.95rem; }
   .map-section .map-container { aspect-ratio: 1 / 1; }
-}
-
-@media (min-width: 993px) {
-  .hero-section .hero-container { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 400px) {
