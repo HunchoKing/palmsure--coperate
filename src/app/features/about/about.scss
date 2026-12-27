@@ -25,6 +25,11 @@
 // --- 3. Founder Section (High Contrast Text Fixed) ---
 .founder-section {
   background-color: var(--section-light);
+
+  .story-continued {
+    max-width: 760px; margin: var(--space-7) auto 0; text-align: center;
+    color: var(--text-color); font-size: var(--text-lg); line-height: 1.7;
+  }
   padding-top: 2rem;
 
   // Photo stays clear (no colour cover). Text sits on a solid navy panel

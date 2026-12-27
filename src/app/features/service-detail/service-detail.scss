@@ -44,7 +44,8 @@ ul { list-style: none; margin: 0; padding: 0; }
       display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 3rem;
     }
 
-    .feature-item { display: flex; align-items: center; gap: 1.5rem; }
+    .feature-item { display: flex; align-items: flex-start; gap: 1.25rem; }
+    .feature-body { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 0.6rem; }
 
     .feature-icon-wrapper {
       width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -52,7 +53,12 @@ ul { list-style: none; margin: 0; padding: 0; }
       .feature-icon { color: v.$brand-navy; font-size: 1.8rem; }
     }
 
-    .feature-text { line-height: 1.6; color: v.$text-color; font-size: var(--text-base); font-weight: 500; }
+    .feature-text { line-height: 1.5; color: v.$text-color; font-size: var(--text-base); font-weight: 700; }
+    .feature-tag {
+      display: inline-block; margin-left: 0.25rem; padding: 0.1rem 0.55rem; border-radius: 999px;
+      background: v.$sky; color: v.$brand-navy; font-size: 0.78rem; font-weight: 600; white-space: nowrap; vertical-align: 0.1em;
+    }
+    .feature-detail { line-height: 1.6; color: v.$text-color-light; font-size: var(--text-base); }
   }
 
   .service-image-container {

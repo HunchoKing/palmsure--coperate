@@ -61,16 +61,6 @@ export class ResourcesHubComponent implements OnDestroy {
       `
     },
     {
-      category: 'LIFE INSURANCE',
-      title: 'Term vs. Whole Life: Which Is Right for You?',
-      excerpt: 'A clear breakdown of the two most common types of life insurance to help you decide.',
-      content: `
-        <p>Choosing a life insurance policy is a foundational step in financial planning. The two main categories are Term and Whole Life.</p>
-        <p><strong>Term Life Insurance</strong> provides coverage for a specific period, or "term," such as 10, 20, or 30 years. It's generally more affordable and is designed to cover temporary needs, like paying off a mortgage or funding a child's education if you were no longer around. If you outlive the term, the policy expires.</p>
-        <p><strong>Whole Life Insurance</strong> provides lifelong coverage and includes a cash value component that grows over time. This cash value can be borrowed against or withdrawn. It's more expensive but offers permanent protection and acts as a financial asset. The best choice depends on your long-term goals and budget.</p>
-      `
-    },
-    {
       category: 'BUSINESS INSURANCE',
       title: 'The Importance of General Liability Coverage',
       excerpt: 'Every business needs a safety net. Learn why general liability is non-negotiable.',

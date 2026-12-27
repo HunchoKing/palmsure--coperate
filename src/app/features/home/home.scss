@@ -187,6 +187,32 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 // --- 4. WHY CHOOSE US -----------------------------------------------------
+// --- 3. WHAT WE ARE & HOW WE WORK --------------------------------------------
+.how-section {
+  background-color: var(--section-alt);
+
+  .how-intro {
+    max-width: 760px; margin: 0 auto var(--space-7); text-align: center;
+    color: var(--text-color-light); font-size: var(--text-lg); line-height: 1.6;
+  }
+
+  .pillars-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-5);
+  }
+
+  .pillar-card {
+    padding: var(--space-6) var(--space-5);
+    .feature-icon { color: var(--navy); margin-bottom: var(--space-3); }
+    h3 { font-size: var(--text-h3); color: var(--navy); margin: 0 0 var(--space-2); font-weight: 800; }
+    p { color: var(--text-color-light); line-height: 1.6; font-size: var(--text-base); margin: 0; }
+  }
+}
+
 .features-section {
   background-color: var(--white);
 

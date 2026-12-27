@@ -23,7 +23,7 @@ export class About implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.titleService.setTitle('Our Story | Palmsure Insurance Brokers');
-    this.metaService.updateTag({ name: 'description', content: 'Founded in 2016, Palmsure Insurance Brokers has evolved into a comprehensive insurance powerhouse.' });
+    this.metaService.updateTag({ name: 'description', content: 'Founded in 2016 by the late Ranganayi Nyamhute, Palmsure Insurance Brokers built its reputation in the taxi and transport industry.' });
   }
 
   ngAfterViewInit(): void {

@@ -9,11 +9,18 @@ import { Icon } from '../../shared/icon/icon';
 interface KeyFeature {
   text: string;
   icon: string;
+  /** small label after the name, e.g. "Commercial Lines" */
+  tag?: string;
+  /** one plain-language line under the name */
+  detail?: string;
 }
 
 interface Service {
   id: string;
+  /** short name: menu, page title, quote button */
   title: string;
+  /** the big heading on the page (falls back to title) */
+  headline?: string;
   description: string;
   keyFeatures: KeyFeature[];
   /** base name in assets/images/opt */
@@ -43,52 +50,75 @@ export class ServiceDetail implements OnInit, OnDestroy {
 
   service: Service | undefined;
 
+  // Copy approved by Ronnie, 27 Dec 2026 (short-term insurance only:
+  // personal + commercial lines). Regulated advertising under FAIS: do not
+  // reword without his approval.
   private allServices: Service[] = [
     {
       id: 'property',
       title: 'Property Insurance',
-      description: 'Your property is your most valuable asset. We source and negotiate comprehensive building and contents cover from top underwriters to ensure total peace of mind',
+      headline: 'Home & Commercial Property Insurance',
+      // [DRAFT] "never left underinsured": absolute promise, Ronnie to confirm wording
+      description: 'Whether it is your family home or your business premises, we source and negotiate comprehensive building and contents cover across our insurer panel so you are never left underinsured.',
       keyFeatures: [
-        { text: 'Negotiated Cover for Fire, Theft & Natural Disasters', icon: 'fire' },
-        { text: 'Comprehensive Personal Liability Protection', icon: 'gavel' },
-        { text: 'Flexible, Market-Compared Policy Structures', icon: 'sliders-horizontal' },
-        { text: 'Specialised All-Risk Cover for High-Value Assets', icon: 'diamond' }
+        { text: 'Residential Buildings & Household Contents', tag: 'Personal Lines', icon: 'house' },
+        { text: 'Commercial Premises, Warehouses & Stock', tag: 'Commercial Lines', icon: 'warehouse' },
+        { text: 'Protection Against Fire, Theft, Storm Damage & Geyser Burst', icon: 'fire' },
+        { text: 'Personal & Public Property Liability Cover', icon: 'gavel' }
       ],
       image: 'service-property', largeW: 1600, largeH: 1067, h: 533
     },
     {
       id: 'vehicle',
       title: 'Vehicle Insurance',
-      description: 'Whether it is your daily drive or a commercial fleet, we compare quotes across the market to secure the most competitive, robust motor cover available.',
+      headline: 'Vehicle Insurance: Taxis, E-Hailing, Private Cars & Fleets',
+      // [DRAFT] "over a decade of experience": Palmsure was founded in 2016, Ronnie to confirm
+      description: "Whether you earn your living on the road or just need dependable cover for your family car, vehicle insurance isn't one-size-fits-all. With over a decade of experience in transport insurance, we place your vehicles with insurers who understand South African roads.",
       keyFeatures: [
-        { text: 'Market-Compared Comprehensive & Liability Options', icon: 'shield-check' },
-        { text: 'Integrated Roadside Assistance & Towing Benefits', icon: 'car-profile' },
-        { text: 'Tailored Cover for Personal & Commercial Vehicles', icon: 'truck' },
-        { text: 'Dedicated Claims Advocacy & Expedited Resolutions', icon: 'lightning' }
+        { text: 'Minibus Taxis & Taxi Fleets', tag: 'Commercial Lines', icon: 'van',
+          detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability, loss of income/downtime options, and fleet management for single taxis or associations.' },
+        { text: 'E-Hailing – Uber, Bolt & InDrive', tag: 'Commercial Lines', icon: 'device-mobile',
+          detail: 'Specialist commercial e-hailing policies that keep you compliant and covered while carrying paying passengers (where standard private car policies fail).' },
+        { text: 'Private Cars & Bakkies', tag: 'Personal Lines', icon: 'car-profile',
+          detail: 'Competitive market-compared quotes, fair excesses, roadside assistance, and car hire options—backed by a broker who actually picks up the phone.' },
+        { text: 'Commercial Vehicles & LDVs', tag: 'Commercial Lines', icon: 'truck',
+          detail: 'Cover for delivery vans, trucks, and business bakkies that keep your operations moving.' }
       ],
       image: 'service-vehicle', largeW: 1600, largeH: 965, h: 482
     },
     {
       id: 'business',
       title: 'Business Insurance',
-      description: 'Focus on running your business while we navigate the commercial market. We negotiate custom risk portfolios to protect your assets, liabilities, and bottom line.',
+      headline: 'Commercial & Business Insurance',
+      description: "Focus on running and growing your business while we protect what you've built. We conduct a thorough risk assessment of your premises, stock, and operations to structure tailored commercial cover through our panel of leading business insurers.",
       keyFeatures: [
-        { text: 'Tailored Commercial Property & Asset Cover', icon: 'buildings' },
-        { text: 'Specialised Public & Employer Liability', icon: 'users-three' },
-        { text: 'Strategic Business Interruption Solutions', icon: 'hourglass' },
-        { text: 'Industry-Specific Risk Portfolios', icon: 'squares-four' }
+        { text: 'Commercial Property & Buildings', icon: 'buildings',
+          detail: 'Offices, warehouses, workshops, and stock against fire, theft, and natural disasters' },
+        { text: 'Public & Employer Liability', icon: 'users-three',
+          detail: 'Legal claims from customers, visitors, or employees' },
+        { text: 'Business Interruption', icon: 'hourglass',
+          detail: 'Lost income and ongoing expenses if an insured event forces you to close temporarily' },
+        { text: 'Goods in Transit & Electronic Equipment', icon: 'devices',
+          detail: 'Stock on the move, laptops, servers, and specialised machinery' }
       ],
       image: 'service-business', largeW: 1600, largeH: 1067, h: 533
     },
     {
       id: 'personal',
       title: 'Personal Insurance',
-      description: 'We analyse your unique lifestyle to source and structure the perfect personal risk portfolio, expertly negotiated to protect your loved ones.',
+      headline: 'Personal Short-Term Insurance',
+      description: 'Protect the assets you work hard for every day. We assess your household and lifestyle risks to structure straightforward, reliable short-term cover across our insurer panel—without paying for unnecessary extras.',
       keyFeatures: [
-        { text: 'Market-Leading Life & Disability Cover', icon: 'first-aid-kit' },
-        { text: 'Tailored Income Protection Plans', icon: 'wallet' },
-        { text: 'Specialised Critical Illness Cover', icon: 'heartbeat' },
-        { text: 'Strategic Retirement & Savings Solutions', icon: 'piggy-bank' }
+        { text: 'Private Motor Insurance', icon: 'car',
+          detail: 'Comprehensive, Third-Party Fire & Theft, Third-Party Only' },
+        { text: 'Home Contents Insurance', icon: 'couch',
+          detail: 'Furniture, appliances, and belongings inside your home' },
+        { text: 'Buildings / Homeowners Insurance', icon: 'house',
+          detail: 'Physical structure, boundary walls, solar systems, and geysers' },
+        { text: 'All-Risk / Portable Possessions', icon: 'device-mobile',
+          detail: 'Cellphones, laptops, jewellery, and tools carried outside the home' },
+        { text: 'Personal Liability Cover', icon: 'gavel',
+          detail: 'Protection against accidental injury to others or damage to their property' }
       ],
       image: 'service-personal', largeW: 1200, largeH: 924, h: 616
     }

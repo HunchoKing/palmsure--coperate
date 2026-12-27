@@ -12,7 +12,7 @@
             Back to All Services
           </a>
         </div>
-        <h1>{{ service.title }}</h1>
+        <h1>{{ service.headline ?? service.title }}</h1>
         <p class="subtitle">{{ service.description }}</p>
       </div>
       <svg class="hero-sea" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" style="--wave-bg: var(--white)"><path class="sea-fill" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12V40H0Z"/><path class="wave-line" pathLength="1" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2"/></svg>
@@ -29,7 +29,10 @@
                 <span class="feature-icon-wrapper">
                   <app-icon [name]="feature.icon" class="feature-icon" />
                 </span>
-                <span class="feature-text">{{ feature.text }}</span>
+                <span class="feature-body">
+                  <span class="feature-text">{{ feature.text }}@if (feature.tag) { <span class="feature-tag">{{ feature.tag }}</span> }</span>
+                  @if (feature.detail) { <span class="feature-detail">{{ feature.detail }}</span> }
+                </span>
               </li>
             }
           </ul>
