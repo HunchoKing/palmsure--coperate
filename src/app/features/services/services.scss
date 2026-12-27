@@ -97,7 +97,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- 3. Value Proposition ---
 .core-offerings-section {
-  background-color: var(--section-alt);
+  // white: the sky CTA band follows straight after (sky next to sky looked like one block)
+  background-color: var(--section-light);
 }
 
 .offerings-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
@@ -125,17 +126,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 // --- 4. Features Bar ---
-.why-choose-us-section {
-  background-color: var(--section-light);
-  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; text-align: center; }
-  .feature-card {
-    padding: 2.5rem 2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; // look: .brand-card
-    .feature-icon { color: v.$brand-navy; margin-bottom: 1.5rem; }
-    h3 { font-size: 1.35rem; color: v.$brand-navy; margin-bottom: 0.75rem; font-weight: 800; }
-    p { color: v.$text-color-light; line-height: 1.6; margin: 0; }
-    &:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); .feature-icon { transform: translateY(-3px) rotate(-4deg); } }
-  }
-}
 
 // --- 5. CTA (Parallax Seam Fixed) ---
 .cta-section {

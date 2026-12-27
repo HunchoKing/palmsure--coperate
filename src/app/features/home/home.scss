@@ -14,7 +14,22 @@ ul { list-style: none; margin: 0; padding: 0; }
 // --- 1. HERO ---------------------------------------------------------------
 .hero-section {
   position: relative;
-  background-color: var(--navy);
+  // Light sky brand wallpaper (Ronnie, 27 Dec: no dark blue cover on Home).
+  background-color: var(--sky);
+
+  > .container { position: relative; z-index: 2; }
+
+  // Pattern fades out behind the words (left), shows behind the umbrella (right).
+  .brand-wall-pattern {
+    -webkit-mask-image: linear-gradient(to right, transparent 0 40%, #000 72%);
+    mask-image: linear-gradient(to right, transparent 0 40%, #000 72%);
+  }
+  @media (max-width: 767.98px) {
+    .brand-wall-pattern {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0 70%, #000 92%);
+      mask-image: linear-gradient(to bottom, transparent 0 70%, #000 92%);
+    }
+  }
   // Header is in normal flow now (sticky, not floating), so no huge top padding.
   padding: clamp(3rem, 2rem + 4vw, 6rem) 0 clamp(2.5rem, 2rem + 2vw, 4rem);
   overflow: hidden;
@@ -32,11 +47,11 @@ ul { list-style: none; margin: 0; padding: 0; }
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(11, 46, 89, 0.25);
+    background: var(--white);
     padding: 0.4rem 1rem;
     border-radius: 999px;
-    color: var(--white);
+    color: var(--navy);
     font-weight: 700;
     font-size: var(--text-sm);
     margin: 0 0 var(--space-5);
@@ -48,7 +63,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   h1 {
     font-size: var(--text-h1);
     font-weight: 800;
-    color: var(--white);
+    color: var(--navy);
     line-height: 1.12;
     margin: 0 0 var(--space-5);
     letter-spacing: -0.02em;
@@ -57,7 +72,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
   .subtitle {
     font-size: var(--text-lg);
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--text-color);
     margin: 0 0 var(--space-6);
     line-height: 1.6;
     max-width: 52ch;
@@ -71,6 +86,14 @@ ul { list-style: none; margin: 0; padding: 0; }
     .btn { flex: 1 1 100%; }
   }
 
+  // WhatsApp button: navy on white for sharp contrast on the sky (13.6:1).
+  .btn-outline {
+    background-color: var(--white);
+    border-color: var(--navy);
+    color: var(--navy);
+    &:hover:not(:disabled) { background-color: var(--navy); color: var(--white); }
+  }
+
   .wa-icon { flex-shrink: 0; }
 
   .hero-call {
@@ -79,12 +102,12 @@ ul { list-style: none; margin: 0; padding: 0; }
     gap: 8px;
     min-height: 44px;
     margin-top: var(--space-4);
-    color: var(--white);
+    color: var(--navy);
     text-decoration: none;
     font-size: var(--text-base);
 
-    .icon { color: var(--sun); font-size: 1.25rem; }
-    strong { color: var(--sun); white-space: nowrap; }
+    .icon { color: var(--ocean); font-size: 1.25rem; }
+    strong { color: var(--ocean); white-space: nowrap; }
     &:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   }
 
@@ -189,7 +212,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 // --- 4. WHY CHOOSE US -----------------------------------------------------
 // --- 3. WHAT WE ARE & HOW WE WORK --------------------------------------------
 .how-section {
-  background-color: var(--section-alt);
+  background-color: var(--white); // the hero above is sky now
 
   .how-intro {
     max-width: 760px; margin: 0 auto var(--space-7); text-align: center;
@@ -210,28 +233,6 @@ ul { list-style: none; margin: 0; padding: 0; }
     .feature-icon { color: var(--navy); margin-bottom: var(--space-3); }
     h3 { font-size: var(--text-h3); color: var(--navy); margin: 0 0 var(--space-2); font-weight: 800; }
     p { color: var(--text-color-light); line-height: 1.6; font-size: var(--text-base); margin: 0; }
-  }
-}
-
-.features-section {
-  background-color: var(--white);
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: var(--space-5);
-  }
-
-  .feature-card {
-    padding: var(--space-7) var(--space-5);
-    text-align: center;
-    transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
-
-    .feature-icon { color: var(--navy); margin-bottom: var(--space-3); }
-    h3 { font-size: var(--text-h3); color: var(--navy); margin: 0 0 var(--space-2); font-weight: 800; }
-    p { color: var(--text-color-light); line-height: 1.55; font-size: var(--text-base); margin: 0; }
-
-    &:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(11, 46, 89, 0.08); }
   }
 }
 

@@ -48,7 +48,6 @@ export class Services implements OnInit, AfterViewInit, OnDestroy {
     this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
       revealOnScroll('.service-image-card', '.core-services-section', reduced, 'top 90%');
       revealOnScroll('.offering-item', '.core-offerings-section', reduced);
-      revealOnScroll('.feature-card', '.why-choose-us-section', reduced);
       parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
       parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
       parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
