@@ -58,8 +58,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
       id: 'property',
       title: 'Property Insurance',
       headline: 'Home & Commercial Property Insurance',
-      // [DRAFT] "never left underinsured": absolute promise, Ronnie to confirm wording
-      description: 'Whether it is your family home or your business premises, we source and negotiate comprehensive building and contents cover across our insurer panel so you are never left underinsured.',
+      description: 'Whether it is your family home or your business premises, we source and negotiate comprehensive building and contents cover across our insurer panel so you are not left underinsured.',
       keyFeatures: [
         { text: 'Residential Buildings & Household Contents', tag: 'Personal Lines', icon: 'house' },
         { text: 'Commercial Premises, Warehouses & Stock', tag: 'Commercial Lines', icon: 'warehouse' },
@@ -72,8 +71,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
       id: 'vehicle',
       title: 'Vehicle Insurance',
       headline: 'Vehicle Insurance: Taxis, E-Hailing, Private Cars & Fleets',
-      // [DRAFT] "over a decade of experience": Palmsure was founded in 2016, Ronnie to confirm
-      description: "Whether you earn your living on the road or just need dependable cover for your family car, vehicle insurance isn't one-size-fits-all. With over a decade of experience in transport insurance, we place your vehicles with insurers who understand South African roads.",
+      description: "Whether you earn your living on the road or just need dependable cover for your family car, vehicle insurance isn't one-size-fits-all. With experience in transport insurance since 2016, we place your vehicles with insurers who understand South African roads.",
       keyFeatures: [
         { text: 'Minibus Taxis & Taxi Fleets', tag: 'Commercial Lines', icon: 'van',
           detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability, loss of income/downtime options, and fleet management for single taxis or associations.' },
