@@ -361,6 +361,17 @@ a {
 //    gsap.matchMedia; here we only calm the CSS movement: no smooth
 //    scrolling and no "lift" on hover. Colour changes stay.
 // ==========================================================================
+// Visitor switched animations off with the footer switch (WCAG 2.2.2 Pause,
+// Stop, Hide): stop every CSS animation and transition on the site.
+html.motion-off {
+  scroll-behavior: auto;
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .btn:hover, .btn:active { transform: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -437,7 +448,7 @@ a {
 .brand-wall-pattern {
   position: absolute;
   z-index: 0;
-  inset: -25% 0;
+  inset: -25% -200px -25% 0; // 200px extra on the right for the slow drift
   background: url('/assets/brand/wallpaper-tile.svg') 0 0 / 200px 200px repeat;
   opacity: 0.16;
   pointer-events: none;
@@ -453,11 +464,11 @@ a {
 
 // --- Page tops: pattern fades out behind the words; mark on the right.
 .hero-sunrise {
-  padding-bottom: 9rem !important; // phone: room for the mark under the text
+  padding-bottom: 10rem !important; // phone: room for the mark under the text
 
   .brand-wall-pattern {
-    -webkit-mask-image: linear-gradient(to right, transparent 0 30%, #000 70%);
-    mask-image: linear-gradient(to right, transparent 0 30%, #000 70%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0 36%, #000 72%);
+    mask-image: linear-gradient(to right, transparent 0 36%, #000 72%);
   }
 
   .brand-mark {
@@ -467,14 +478,23 @@ a {
   }
 }
 
+// Phones: the words fill the width, so the pattern only shows below them.
+@media (max-width: 767.98px) {
+  .hero-sunrise .brand-wall-pattern {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0 62%, #000 88%);
+    mask-image: linear-gradient(to bottom, transparent 0 62%, #000 88%);
+  }
+}
+
 @media (min-width: 768px) {
   .hero-sunrise { padding-bottom: clamp(5.5rem, 4rem + 4vw, 7rem) !important; }
-  .hero-sunrise .brand-mark { width: clamp(150px, 17vw, 240px); right: 7%; bottom: auto; top: 50%; translate: 0 -50%; }
+  // Centred with margin-top (not translate) so `translate` is free for the float.
+  .hero-sunrise .brand-mark { --mark-w: clamp(150px, 17vw, 240px); width: var(--mark-w); right: 7%; bottom: auto; top: 50%; margin-top: calc(var(--mark-w) * -0.597); }
 }
 
 // --- CTA bands: navy card in the middle, a mark on each side.
 .cta-section.brand-wall {
-  .brand-mark { width: clamp(90px, 13vw, 200px); top: 50%; translate: 0 -50%; }
+  .brand-mark { --mark-w: clamp(90px, 13vw, 200px); width: var(--mark-w); top: 50%; margin-top: calc(var(--mark-w) * -0.597); }
   .brand-mark--left { left: 4%; }
   .brand-mark--right { right: 4%; }
 }
@@ -482,7 +502,7 @@ a {
 @media (max-width: 767.98px) {
   // Phones: the card is full width, so the marks peek from the corners.
   .cta-section.brand-wall {
-    .brand-mark { top: auto; translate: none; width: 84px; opacity: 0.9; }
+    .brand-mark { top: auto; margin-top: 0; width: 84px; opacity: 0.9; }
     .brand-mark--left { left: -18px; bottom: -22px; }
     .brand-mark--right { right: -18px; top: -26px; }
   }
@@ -509,8 +529,30 @@ a {
   to { stroke-dashoffset: 0; }
 }
 
+// Calm, always-on motion (Ronnie, 27 Dec): slow enough that it never pulls
+// the eye from the words. Uses only `translate` (moved by the graphics card,
+// no repainting), so it stays smooth on every phone. GSAP's scroll
+// parallax uses `transform`, so the two add together instead of fighting.
+//  - wallpaper drifts sideways one tile (200px) every 60s, like water
+//  - logo mark floats up and down 8px every 6s, like it's on the sea
+//  - the two CTA marks float out of step so they don't move as a pair
+@keyframes wall-drift {
+  from { translate: 0 0; }
+  to { translate: -200px 0; }
+}
+@keyframes mark-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-sunrise .brand-mark { animation: mark-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+  .brand-wall-pattern { animation: wall-drift 60s linear infinite; }
+  .brand-wall .brand-mark { animation: mark-float 6s ease-in-out infinite; }
+  .brand-wall .brand-mark--right { animation-delay: -3s; }
+  .hero-sunrise .brand-mark {
+    animation: mark-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both,
+               mark-float 6s ease-in-out 1.3s infinite;
+  }
   .hero-sea .wave-line { stroke-dasharray: 1; animation: wave-draw 1.4s ease-out 0.3s both; }
 }
 

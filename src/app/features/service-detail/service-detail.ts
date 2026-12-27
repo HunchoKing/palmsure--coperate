@@ -129,7 +129,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
   private initMotion(): void {
     // The H1 is the LCP element: it is never hidden or delayed.
     this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
-      parallax('.hero-parallax-bg img', '.service-hero', reduced, 12);
+      parallax('.service-hero .brand-wall-pattern', '.service-hero', reduced, 18);
       revealOnScroll('.feature-item', '.features', reduced);
       parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
       parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);

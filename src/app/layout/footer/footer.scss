@@ -174,6 +174,45 @@
 }
 
 .legal-links {
+  .motion-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    color: rgba(v.$white, 0.8);
+    &:hover { color: v.$white; }
+
+    .switch-track {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(v.$white, 0.25);
+      border: 1px solid rgba(v.$white, 0.6);
+      transition: background-color 0.2s ease;
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: v.$white;
+      transition: transform 0.2s ease;
+    }
+    &[aria-checked='true'] {
+      .switch-track { background: var(--sun); border-color: var(--sun); }
+      .switch-thumb { transform: translateX(16px); background: var(--navy); }
+    }
+    .switch-state { min-width: 2ch; font-weight: 600; }
+  }
+
   .cookie-settings {
     background: none;
     border: 0;

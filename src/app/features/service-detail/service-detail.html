@@ -2,12 +2,9 @@
 <main id="main-content" class="service-detail-page">
   <article>
     <!-- 1. HERO -->
-    <section class="service-hero on-dark">
-      <picture class="hero-parallax-bg" aria-hidden="true">
-        <source [srcset]="img(service, '800', 'avif') + ' 800w, ' + img(service, '1600', 'avif') + ' ' + service.largeW + 'w'" sizes="100vw" type="image/avif">
-        <source [srcset]="img(service, '800', 'webp') + ' 800w, ' + img(service, '1600', 'webp') + ' ' + service.largeW + 'w'" sizes="100vw" type="image/webp">
-        <img [src]="img(service, '1600', 'jpg')" alt="" [width]="service.largeW" [height]="service.largeH" fetchpriority="high" decoding="async">
-      </picture>
+    <section class="service-hero hero-sunrise brand-wall">
+      <span class="brand-wall-pattern" aria-hidden="true"></span>
+      <img class="brand-mark" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
       <div class="container content-wrapper hero-content-wrapper">
         <div class="back-link-wrapper">
           <a routerLink="/services" class="btn-back">
@@ -18,6 +15,7 @@
         <h1>{{ service.title }}</h1>
         <p class="subtitle">{{ service.description }}</p>
       </div>
+      <svg class="hero-sea" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" style="--wave-bg: var(--white)"><path class="sea-fill" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12V40H0Z"/><path class="wave-line" pathLength="1" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2"/></svg>
     </section>
 
     <!-- 2. CONTENT GRID -->

@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { Testimonials } from './components/testimonials/testimonials';
-import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { runMotion, revealOnScroll, parallax, motionOff, MOTION_EVENT } from '../../core/motion';
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER, INSURER_LOGOS_APPROVED } from '../../core/site';
 import { Icon } from '../../shared/icon/icon';
 
@@ -109,9 +109,26 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
       parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
     });
+
+    // Umbrella animation: pause it when the visitor switched animations off
+    // (footer switch) or their phone/computer asks for less motion.
+    const player = root.querySelector('dotlottie-player') as (HTMLElement & { play?: () => void; pause?: () => void }) | null;
+    if (player) {
+      const sync = () => {
+        try { if (motionOff()) player.pause?.(); else player.play?.(); } catch { /* player not ready yet */ }
+      };
+      player.addEventListener('ready', sync);
+      player.addEventListener('play', () => { if (motionOff()) sync(); });
+      window.addEventListener(MOTION_EVENT, sync);
+      this.stopLottieSync = () => window.removeEventListener(MOTION_EVENT, sync);
+      sync();
+    }
   }
+
+  private stopLottieSync?: () => void;
 
   ngOnDestroy(): void {
     this.cleanup?.();
+    this.stopLottieSync?.();
   }
 }

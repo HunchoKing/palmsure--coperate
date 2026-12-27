@@ -7,6 +7,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  * - Call it only in the browser (from afterNextRender / isPlatformBrowser code).
  * - `scope` limits every selector (e.g. '.feature-card') to this component,
  *   so animations on one page never grab elements on another.
+ * - The visitor can also switch animations off in the footer (setMotionOff);
+ *   then every page runs its "reduced" version.
  * - `gsap.matchMedia()` gives each animation two versions:
  *     reduced = false -> normal movement
  *     reduced = true  -> no movement; content is simply shown (final state)
@@ -16,19 +18,71 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  * Content is never hidden by CSS: GSAP only hides an element at the moment
  * it starts animating it in. So if JavaScript fails, the page is fully visible.
  */
+/** localStorage key for the visitor's own "Animations: Off" choice (footer switch). */
+export const MOTION_KEY = 'palmsure-motion';
+/** Fired on window when the visitor flips the switch (detail: { off: boolean }). */
+export const MOTION_EVENT = 'palmsure:motion-change';
+
+/** True when the visitor turned animations off with our switch (class set early in index.html). */
+export function motionSwitchedOff(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('motion-off');
+}
+
+/** True when there should be no movement: our switch OR the phone/computer setting. */
+export function motionOff(): boolean {
+  return motionSwitchedOff() ||
+    (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+interface MotionEntry { scope: Element; build: (reduced: boolean) => void; mm: gsap.MatchMedia; }
+const active = new Set<MotionEntry>();
+
+function makeMatchMedia(scope: Element, build: (reduced: boolean) => void): gsap.MatchMedia {
+  const mm = gsap.matchMedia(scope);
+  if (motionSwitchedOff()) {
+    mm.add('all', () => build(true));
+  } else {
+    mm.add(
+      {
+        motion: '(prefers-reduced-motion: no-preference)',
+        reduced: '(prefers-reduced-motion: reduce)',
+      },
+      (ctx) => {
+        build(Boolean(ctx.conditions?.['reduced']));
+      },
+    );
+  }
+  return mm;
+}
+
 export function runMotion(scope: Element, build: (reduced: boolean) => void): () => void {
   gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia(scope);
-  mm.add(
-    {
-      motion: '(prefers-reduced-motion: no-preference)',
-      reduced: '(prefers-reduced-motion: reduce)',
-    },
-    (ctx) => {
-      build(Boolean(ctx.conditions?.['reduced']));
-    },
-  );
-  return () => mm.revert();
+  const entry: MotionEntry = { scope, build, mm: makeMatchMedia(scope, build) };
+  active.add(entry);
+  return () => {
+    entry.mm.revert();
+    active.delete(entry);
+  };
+}
+
+/**
+ * The footer switch calls this. It saves the choice, adds/removes the
+ * `motion-off` class on <html> (CSS then stops every CSS animation) and
+ * rebuilds every running GSAP set-up in "reduced" mode, which first puts
+ * every element back to its normal, fully visible state.
+ */
+export function setMotionOff(off: boolean): void {
+  document.documentElement.classList.toggle('motion-off', off);
+  try {
+    if (off) localStorage.setItem(MOTION_KEY, 'off');
+    else localStorage.removeItem(MOTION_KEY);
+  } catch { /* private mode: the choice lasts until the page is closed */ }
+  for (const entry of active) {
+    entry.mm.revert();
+    entry.mm = makeMatchMedia(entry.scope, entry.build);
+  }
+  ScrollTrigger.refresh();
+  window.dispatchEvent(new CustomEvent(MOTION_EVENT, { detail: { off } }));
 }
 
 /** Shared timing so every page moves the same calm way (200-600ms, ease-out). */

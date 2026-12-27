@@ -42,6 +42,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
 
+  <!-- ANIMATIONS SWITCH: if the visitor turned animations off (footer switch), add the class
+       before the page draws, so nothing moves even for a moment. -->
+  <script>try { if (localStorage.getItem('palmsure-motion') === 'off') document.documentElement.classList.add('motion-off'); } catch (e) {}</script>
+
   <!-- COOKIE CONSENT + GOOGLE TAG MANAGER (replaces Cookiebot)
        Google Tag Manager (GTM-TTDXNTFQ) is the same code as before. It now only loads after
        the visitor taps "Accept" on our own cookie banner (POPIA). The choice is saved in
