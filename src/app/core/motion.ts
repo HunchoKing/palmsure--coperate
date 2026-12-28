@@ -59,7 +59,19 @@ export function runMotion(scope: Element, build: (reduced: boolean) => void): ()
   gsap.registerPlugin(ScrollTrigger);
   const entry: MotionEntry = { scope, build, mm: makeMatchMedia(scope, build) };
   active.add(entry);
+  // After a click inside the site (no full page load), Angular sets the new
+  // page up before it is laid out on screen, so ScrollTrigger measured every
+  // position as 0 and the "fade in" cards stayed invisible until a refresh.
+  // Measure again once the page is really painted, and once more when late
+  // images/fonts have settled.
+  let alive = true;
+  const remeasure = () => { if (alive) ScrollTrigger.refresh(); };
+  const raf = requestAnimationFrame(() => requestAnimationFrame(remeasure));
+  const late = window.setTimeout(remeasure, 600);
   return () => {
+    alive = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(late);
     entry.mm.revert();
     active.delete(entry);
   };
