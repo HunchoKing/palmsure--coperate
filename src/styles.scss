@@ -577,3 +577,44 @@ html.motion-off {
   background-color: var(--sky);
   font-size: 2rem;
 }
+
+// --- Brand icon panel (28 Dec 2026): replaces the stock photos on the
+// solution cards and service pages. Light sky + the faint palm wallpaper,
+// one big duotone icon in a white circle (navy line, sun fill).
+.brand-icon-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  background-color: var(--sky);
+
+  .brand-wall-pattern { inset: 0; opacity: 0.22; }
+
+  .panel-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: clamp(88px, 34%, 150px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--navy);
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.75rem);
+    box-shadow: 0 10px 28px rgba(11, 46, 89, 0.12);
+    --icon-duo: var(--sun);
+    --icon-duo-opacity: 0.9;
+    transition: transform 0.3s ease;
+  }
+}
+
+a:hover .brand-icon-panel .panel-icon,
+a:focus-visible .brand-icon-panel .panel-icon { transform: scale(1.06); }
+
+html.motion-off .brand-icon-panel .panel-icon { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon-panel .panel-icon { transition: none; }
+}

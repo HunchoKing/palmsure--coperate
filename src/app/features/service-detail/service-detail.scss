@@ -61,14 +61,14 @@ ul { list-style: none; margin: 0; padding: 0; }
     .feature-detail { line-height: 1.6; color: v.$text-color-light; font-size: var(--text-base); }
   }
 
-  .service-image-container {
-    position: relative; border-radius: 12px; overflow: hidden; height: clamp(300px, 40vw, 500px); width: 100%; margin: 0;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); background-color: v.$gray-light;
-
-    .service-parallax-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+  .service-icon-panel {
+    border-radius: 16px;
+    aspect-ratio: 1 / 1;
+    max-width: 460px;
+    justify-self: center;
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(11, 46, 89, 0.08));
   }
+
 }
 
 // --- 3. CTA Section (Bridge Parallax) ---

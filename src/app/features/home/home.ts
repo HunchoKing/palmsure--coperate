@@ -9,18 +9,7 @@ import { Testimonials } from './components/testimonials/testimonials';
 import { runMotion, revealOnScroll, parallax, motionOff, MOTION_EVENT } from '../../core/motion';
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER, INSURER_LOGOS_APPROVED } from '../../core/site';
 import { Icon } from '../../shared/icon/icon';
-
-interface InsuranceService {
-  id: string;
-  title: string;
-  /** base name in assets/images/opt (without -800/-1600 and extension) */
-  image: string;
-  /** real width of the large file (one source photo is only 1200px wide) */
-  largeW: number;
-  /** height of the 800px file, so the browser can reserve space */
-  h: number;
-  description: string;
-}
+import { LINES, solutionsFor } from '../../core/solutions';
 
 interface InsurerLogo { name: string; file: string; w: number; h: number; }
 
@@ -55,37 +44,27 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   ];
   readonly insurers = this.allInsurers.filter(l => INSURER_LOGOS_APPROVED.includes(l.name));
 
-  readonly services: InsuranceService[] = [
-    {
-      id: 'personal',
-      title: 'Personal Insurance',
-      image: 'service-personal', largeW: 1200, h: 616,
-      description: 'Comprehensive coverage tailored for individuals and families.'
-    },
-    {
-      id: 'property',
-      title: 'Property Insurance',
-      image: 'service-property', largeW: 1600, h: 533,
-      description: 'Comprehensive coverage against fire, theft, and natural disasters for your home.'
-    },
-    {
-      id: 'vehicle',
-      title: 'Vehicle Insurance',
-      image: 'service-vehicle', largeW: 1600, h: 482,
-      description: 'Protection for private cars, e-hailing (Uber/Bolt), taxis, and commercial fleets.'
-    },
-    {
-      id: 'business',
-      title: 'Business Insurance',
-      image: 'service-business', largeW: 1600, h: 533,
-      description: 'Cover for your premises, stock, liability and business interruption.'
-    }
+  readonly lines = LINES;
+  readonly solutionsFor = solutionsFor;
+
+  // [DRAFT] FAQ (28 Dec): based on what Ronnie told us; every answer needs his OK.
+  readonly faqs: { q: string; a: string }[] = [
+    { q: 'What is an insurance broker?',
+      a: `A broker is not an insurance company. Palmsure is an authorised financial services provider (FSP ${FSP_NUMBER}) that works with several insurers. We find out what you need, get quotes from the insurers on our panel and recommend the cover that suits you.` },
+    { q: 'What do I need for a quote?',
+      a: 'Your ID and address. For a vehicle: the invoice if it is new, or the make, model and year if it is older, and how you use it (private, business, taxi or e-hailing). For a business: what the business does, what you want to insure and what it is worth.' },
+    { q: 'How does the excess work?',
+      a: 'The excess is the part of a claim you pay yourself. A higher excess usually means a lower premium; a lower excess usually means a higher premium. We help you choose what suits your budget.' },
+    { q: 'I bought another car or taxi. Can you add it to my policy?',
+      a: 'Yes. Send us the vehicle details and we ask your insurer to add it to your existing policy, or to quote on a new one.' },
+    { q: 'What happens when I need to claim?',
+      a: 'Call or WhatsApp us. We let your insurer know, help you fill in the claim form, send it in and keep you updated. Your insurer assesses and decides on the claim.' }
   ];
 
   ngOnInit(): void {
     this.titleService.setTitle('Palmsure Insurance Brokers | Cape Town & Mthatha');
     // "handle your policy administration" removed per brief (Phase B, item 8).
-    this.metaService.updateTag({ name: 'description', content: 'Palmsure provides reliable Personal, Business, and Vehicle insurance. We compare top underwriters to find cover that fits.' });
+    this.metaService.updateTag({ name: 'description', content: 'Palmsure Insurance Brokers (FSP 47156): short-term insurance broker for taxis, e-hailing, cars, homes and businesses. We compare quotes from the insurers on our panel and recommend cover that suits you.' });
   }
 
   ngAfterViewInit(): void {
@@ -104,6 +83,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       }
       parallax('.hero-animation', '.hero-section', reduced, 10);
       parallax('.hero-section .brand-wall-pattern', '.hero-section', reduced, 18);
+      revealOnScroll('.step-card', '.broker-section', reduced);
       revealOnScroll('.pillar-card', '.how-section', reduced);
       revealOnScroll('.solution-image-card', '.solutions-section', reduced);
       parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);

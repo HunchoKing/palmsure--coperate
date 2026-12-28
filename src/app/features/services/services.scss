@@ -36,10 +36,24 @@ ul { list-style: none; margin: 0; padding: 0; }
 .core-services-section {
   background-color: var(--section-light);
 
+  // Two clear groups: Personal lines, then Commercial lines.
+  .line-group + .line-group { margin-top: 3rem; }
+  .line-heading {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem;
+    margin: 0 0 1.25rem; color: v.$navy; font-size: var(--text-h3); font-weight: 800;
+    padding-left: 0.75rem; border-left: 4px solid v.$sun;
+  }
+  .line-intro { color: v.$text-color-light; font-size: var(--text-base); font-weight: 400; }
+
   .services-grid {
+    list-style: none; margin: 0; padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
+  }
+  li { container-type: inline-size; }
+  @container (min-width: 520px) {
+    .service-image-card { flex-direction: row; .brand-icon-panel { flex: 0 0 42%; aspect-ratio: auto; min-height: 220px; } }
   }
 
   // Clear photo on top, title on white below (no blue shadow over the photo).
@@ -56,22 +70,16 @@ ul { list-style: none; margin: 0; padding: 0; }
     box-shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 
-    .card-photo {
-      display: block;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-    }
 
     .card-content {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 0.75rem;
       padding: 1.5rem;
 
-      h3 { color: v.$navy !important; font-size: var(--text-h3); font-weight: 800; margin: 0; }
+      h4 { color: v.$navy; font-size: var(--text-h3); font-weight: 800; margin: 0; }
+      p { color: v.$text-color-light; margin: 0; line-height: 1.55; flex: 1; }
       .explore-link {
         align-self: flex-start;
         color: v.$ocean;
@@ -89,7 +97,6 @@ ul { list-style: none; margin: 0; padding: 0; }
     &:hover, &:focus-visible {
       transform: translateY(-6px);
       box-shadow: 0 16px 36px rgba(11, 46, 89, 0.16);
-      .card-photo img { transform: scale(1.05); }
       .explore-link { gap: 10px; }
     }
   }
@@ -116,13 +123,11 @@ ul { list-style: none; margin: 0; padding: 0; }
   p { margin: 0; color: v.$text-color-light; line-height: 1.6; }
 }
 
-.offerings-image-container {
-  width: 100%; height: 100%; min-height: 400px;
-  border-radius: 14px; overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-  background-color: v.$border-color;
-  picture { display: block; height: 100%; }
-  .offerings-image { width: 100%; height: 100%; min-height: 400px; object-fit: cover; display: block; }
+.offerings-panel {
+  border-radius: 14px;
+  min-height: 360px;
+  aspect-ratio: auto;
+  box-shadow: 0 15px 40px rgba(11, 46, 89, 0.08);
 }
 
 // --- 4. Features Bar ---
@@ -158,7 +163,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 // --- Larger screens (mobile-first) ---
 @media (max-width: 1023.98px) {
-  .offerings-image-container { display: none; }
+  .offerings-panel { display: none; }
 }
 
 @media (min-width: 1024px) {

@@ -4,17 +4,7 @@ import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
 import { Icon } from '../../shared/icon/icon';
-
-interface ServiceOffering {
-  id: string;
-  /** base name in assets/images/opt */
-  image: string;
-  /** real width of the large file */
-  largeW: number;
-  /** height of the 800px file */
-  h: number;
-  title: string;
-}
+import { LINES, solutionsFor } from '../../core/solutions';
 
 @Component({
   selector: 'app-services',
@@ -31,16 +21,12 @@ export class Services implements OnInit, AfterViewInit, OnDestroy {
   private el = inject(ElementRef<HTMLElement>);
   private cleanup?: () => void;
 
-  readonly services: ServiceOffering[] = [
-    { id: 'personal', image: 'service-personal', largeW: 1200, h: 616, title: 'Personal Insurance' },
-    { id: 'property', image: 'service-property', largeW: 1600, h: 533, title: 'Property Insurance' },
-    { id: 'vehicle', image: 'service-vehicle', largeW: 1600, h: 482, title: 'Vehicle Insurance' },
-    { id: 'business', image: 'service-business', largeW: 1600, h: 533, title: 'Business Insurance' }
-  ];
+  readonly lines = LINES;
+  readonly solutionsFor = solutionsFor;
 
   ngOnInit(): void {
     this.titleService.setTitle('Our Solutions | Palmsure Insurance Brokers');
-    this.metaService.updateTag({ name: 'description', content: 'Comprehensive insurance solutions tailored to protect what matters most to you.' });
+    this.metaService.updateTag({ name: 'description', content: 'Short-term insurance broker (FSP 47156): personal lines for you and your family, commercial lines for taxis, e-hailing and businesses.' });
   }
 
   ngAfterViewInit(): void {

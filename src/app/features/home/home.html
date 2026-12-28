@@ -12,7 +12,7 @@
         </p>
 
         <!-- [DRAFT] hero headline: Ronnie to finalise -->
-        <h1 id="hero-title" data-draft="hero-headline">Taxi, e-hailing and car insurance, sorted by a broker who picks up the phone.</h1>
+        <h1 id="hero-title" data-draft="hero-headline">Taxi, e-hailing and car insurance, sorted by your broker.</h1>
 
         <!-- [DRAFT] hero supporting line: Ronnie to finalise -->
         <p class="subtitle" data-draft="hero-subtitle">
@@ -77,73 +77,122 @@
   </section>
   }
 
-  <!-- 3. WHAT WE ARE & HOW WE WORK (copy approved by Ronnie, 27 Dec 2026) -->
-  <section class="how-section section-padding" aria-labelledby="how-title">
+  <!-- 3. WHAT DOES A BROKER DO? (28 Dec plan) -->
+  <!-- [DRAFT] heading + 3 steps: new wording, Ronnie to approve. The intro paragraph is approved copy (27/28 Dec). -->
+  <section class="broker-section section-padding" aria-labelledby="broker-title">
     <div class="container">
-      <h2 id="how-title" class="section-title">We Work for You—Not the Insurance Company.</h2>
-      <p class="section-subtitle how-intro">Palmsure Insurance Brokers is an independent, authorised short-term insurance brokerage (FSP {{ fsp }}). We are not an insurance company: we are the middleman between you and the insurers on our panel. The more insurers we work with, the more quotes we can compare for you.</p>
-      <ol class="pillars-grid">
-        <li class="pillar-card brand-card">
-          <app-icon name="magnifying-glass" class="feature-icon icon-tile" />
-          <h3>We Look at Your Needs First</h3>
-          <p>Before we get you a quote, we ask what you want to cover, how you use it (private, business, taxi or e-hailing) and what you can afford. Then we help you choose your excess: a higher excess means a lower premium, a lower excess means a higher premium.</p>
+      <h2 id="broker-title" class="section-title">What Does a Broker Do?</h2>
+      <p class="section-subtitle broker-intro">Palmsure Insurance Brokers is an independent, authorised short-term insurance brokerage (FSP {{ fsp }}). We are not an insurance company: we are the middleman between you and the insurers on our panel. The more insurers we work with, the more quotes we can compare for you.</p>
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-number" aria-hidden="true">1</span>
+          <app-icon name="chats-circle" class="step-icon" />
+          <h3>We Listen</h3>
+          <p>You tell us what you want to cover and what you want to achieve.</p>
         </li>
-        <li class="pillar-card brand-card">
-          <app-icon name="sliders-horizontal" class="feature-icon icon-tile" />
-          <h3>We Compare Our Insurer Panel</h3>
-          <p>We shop across multiple trusted underwriters to find the right balance of premium, excess, and cover for your budget.</p>
+        <li class="step-card">
+          <span class="step-number" aria-hidden="true">2</span>
+          <app-icon name="sliders-horizontal" class="step-icon" />
+          <h3>We Compare</h3>
+          <p>We get quotes from the insurers on our panel.</p>
         </li>
-        <li class="pillar-card brand-card">
-          <app-icon name="headset" class="feature-icon icon-tile" />
-          <h3>We Manage Your Policy</h3>
-          <p>Need to add a vehicle, update a driver, or review your insured value? You speak directly to a registered representative in Cape Town or Mthatha.</p>
-        </li>
-        <li class="pillar-card brand-card">
-          <app-icon name="shield-check" class="feature-icon icon-tile" />
-          <h3>We Help You Claim</h3>
-          <p>When an accident or loss happens, call us. We let the insurer know (the insurer arranges the tow truck), fill in the claim form for you to sign, send it to the insurer and keep you updated. If the insurer needs more, like a tracker or movement report, we let you know.</p>
+        <li class="step-card">
+          <span class="step-number" aria-hidden="true">3</span>
+          <app-icon name="handshake" class="step-icon" />
+          <h3>We Recommend</h3>
+          <p>We recommend the cover that suits your needs and your budget, and we stay with you when you claim.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 5. SOLUTIONS: each whole card is one link -->
+  <!-- 4. WHO WE HELP: the 3 solution blocks (core/solutions.ts); each whole card is one link -->
   <section class="solutions-section section-padding" aria-labelledby="solutions-title">
     <div class="container">
-      <h2 id="solutions-title" class="section-title">Tailored Insurance Solutions</h2>
-      <ul class="solutions-grid">
-        @for (service of services; track service.id) {
-          <li>
-            <a [routerLink]="['/services', service.id]" class="solution-image-card">
-              <picture class="card-photo">
-                <source [srcset]="'assets/images/opt/' + service.image + '-800.avif 800w, assets/images/opt/' + service.image + '-1600.avif ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/avif">
-                <source [srcset]="'assets/images/opt/' + service.image + '-800.webp 800w, assets/images/opt/' + service.image + '-1600.webp ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/webp">
-                <img [src]="'assets/images/opt/' + service.image + '-800.jpg'" alt="" width="800" [height]="service.h" loading="lazy" decoding="async">
-              </picture>
-              <div class="card-content">
-                <h3>{{ service.title }}</h3>
-                <p>{{ service.description }}</p>
-                <span class="learn-more">Explore details <span aria-hidden="true">&rarr;</span></span>
-              </div>
-            </a>
-          </li>
-        }
-      </ul>
+      <!-- [DRAFT] heading -->
+      <h2 id="solutions-title" class="section-title">Who We Help</h2>
+      @for (g of lines; track g.line) {
+        <div class="line-group">
+          <h3 class="line-heading">{{ g.heading }} <span class="line-intro">{{ g.intro }}</span></h3>
+          <ul class="solutions-grid" [class.single]="solutionsFor(g.line).length === 1">
+            @for (s of solutionsFor(g.line); track s.id) {
+              <li>
+                <a [routerLink]="['/services', s.id]" class="solution-image-card">
+                  <div class="brand-icon-panel" aria-hidden="true">
+                    <span class="brand-wall-pattern"></span>
+                    <span class="panel-icon"><app-icon [name]="s.icon" /></span>
+                  </div>
+                  <div class="card-content">
+                    <h4>{{ s.title }}</h4>
+                    <p>{{ s.summary }}</p>
+                    <span class="learn-more">Explore details <span aria-hidden="true">&rarr;</span></span>
+                  </div>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
     </div>
   </section>
 
+  <!-- 5. WHY PALMSURE: shortened pillars -->
+  <!-- [DRAFT] pillars shortened and regrouped (28 Dec plan); the detail now lives in the FAQ. Ronnie to approve. -->
+  <section class="how-section section-padding" aria-labelledby="how-title">
+    <div class="container">
+      <h2 id="how-title" class="section-title">We Work for You—Not the Insurance Company.</h2>
+      <ol class="pillars-grid">
+        <li class="pillar-card brand-card">
+          <app-icon name="magnifying-glass" class="feature-icon icon-tile" />
+          <h3>Advice That Suits You</h3>
+          <p>We ask what you want to cover, how you use it and what you can afford, and help you choose your excess.</p>
+        </li>
+        <li class="pillar-card brand-card">
+          <app-icon name="van" class="feature-icon icon-tile" />
+          <h3>Taxi &amp; E-Hailing Specialists</h3>
+          <p>Transport insurance has been our core since 2016: single taxis, fleets, associations and e-hailing drivers.</p>
+        </li>
+        <li class="pillar-card brand-card">
+          <app-icon name="headset" class="feature-icon icon-tile" />
+          <h3>We Manage Your Policy</h3>
+          <p>Add a vehicle, update a driver or review your insured value: you speak directly to a registered representative in Cape Town or Mthatha.</p>
+        </li>
+        <li class="pillar-card brand-card">
+          <app-icon name="shield-check" class="feature-icon icon-tile" />
+          <h3>We Help You Claim</h3>
+          <p>Call us. We let the insurer know, help with the claim form and keep you updated.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <!-- 6. TESTIMONIALS -->
   <app-testimonials></app-testimonials>
 
-  <!-- 7. CTA -->
+  <!-- 7. FAQ -->
+  <!-- [DRAFT] questions and answers: new wording based on what Ronnie told us (28 Dec). Ronnie to approve every answer. -->
+  <section class="faq-section section-padding" aria-labelledby="faq-title">
+    <div class="container faq-container">
+      <h2 id="faq-title" class="section-title">Questions We Often Get</h2>
+      <div class="faq-list">
+        @for (q of faqs; track q.q) {
+          <details class="faq-item">
+            <summary>{{ q.q }}</summary>
+            <p>{{ q.a }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
   <section class="cta-section section-padding on-dark brand-wall" aria-labelledby="cta-title">
     <span class="brand-wall-pattern" aria-hidden="true"></span>
     <img class="brand-mark brand-mark--left" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
     <img class="brand-mark brand-mark--right" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
     <div class="container cta-container">
       <h2 id="cta-title">Ready to Get Covered?</h2>
-      <p>Chat with one of our insurance specialists today to find the perfect cover for your needs.</p>
+      <p>Chat with one of our insurance specialists today to find cover that suits your needs.</p>
       <a routerLink="/quote" class="btn btn-primary btn-large">Request a Quote</a>
     </div>
   </section>

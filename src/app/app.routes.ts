@@ -16,6 +16,9 @@ export const routes: Routes = [
     title: 'Our Services | Palmsure',
     loadComponent: () => import('./features/services/services').then(c => c.Services)
   },
+  // Old addresses (before the 3 solution blocks, 28 Dec 2026) keep working.
+  { path: 'services/vehicle', redirectTo: '/services/taxi', pathMatch: 'full' },
+  { path: 'services/property', redirectTo: '/services/personal', pathMatch: 'full' },
   {
     path: 'services/:id',
     title: 'Service Details | Palmsure',
@@ -31,11 +34,9 @@ export const routes: Routes = [
     title: 'Contact Us | Palmsure',
     loadComponent: () => import('./features/contact/contact').then(c => c.Contact)
   },
-  {
-    path: 'resources',
-    title: 'Resources | Palmsure',
-    loadComponent: () => import('./features/resources-hub/resources-hub').then(c => c.ResourcesHubComponent)
-  },
+  // Resources is hidden (28 Dec 2026): the articles were American, not ours.
+  // The component stays in features/resources-hub for our own SA articles later.
+  { path: 'resources', redirectTo: '', pathMatch: 'full' },
   {
     path: 'terms-of-service',
     title: 'Terms of Service | Palmsure',

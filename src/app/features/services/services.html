@@ -7,7 +7,8 @@
     <div class="container hero-container">
       <div class="hero-content">
         <h1>Our Solutions</h1>
-        <p class="subtitle">Smart, independent insurance strategies. We compare the market to secure the perfect fit for your unique risk profile.</p>
+        <!-- [DRAFT] subtitle: new wording (28 Dec), Ronnie to approve -->
+        <p class="subtitle">Short-term insurance in two clear groups: personal lines for you and your family, and commercial lines for your taxi, e-hailing vehicle or business. We find out what you need and recommend cover from the insurers on our panel.</p>
       </div>
     </div>
     <svg class="hero-sea" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" style="--wave-bg: var(--white)"><path class="sea-fill" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12V40H0Z"/><path class="wave-line" pathLength="1" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2"/></svg>
@@ -18,23 +19,28 @@
   <section class="core-services-section section-padding">
     <div class="container">
       <h2 class="sr-only">Our insurance solutions</h2>
-      <ul class="services-grid">
-        @for (service of services; track service.id) {
-          <li>
-            <a [routerLink]="['/services', service.id]" class="service-image-card">
-              <picture class="card-photo">
-                <source [srcset]="'assets/images/opt/' + service.image + '-800.avif 800w, assets/images/opt/' + service.image + '-1600.avif ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/avif">
-                <source [srcset]="'assets/images/opt/' + service.image + '-800.webp 800w, assets/images/opt/' + service.image + '-1600.webp ' + service.largeW + 'w'" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" type="image/webp">
-                <img [src]="'assets/images/opt/' + service.image + '-800.jpg'" alt="" width="800" [height]="service.h" loading="lazy" decoding="async">
-              </picture>
-              <div class="card-content">
-                <h3>{{ service.title }}</h3>
-                <span class="explore-link">Explore details <span aria-hidden="true">&rarr;</span></span>
-              </div>
-            </a>
-          </li>
-        }
-      </ul>
+      @for (g of lines; track g.line) {
+        <div class="line-group">
+          <h3 class="line-heading">{{ g.heading }} <span class="line-intro">{{ g.intro }}</span></h3>
+          <ul class="services-grid">
+            @for (s of solutionsFor(g.line); track s.id) {
+              <li>
+                <a [routerLink]="['/services', s.id]" class="service-image-card">
+                  <div class="brand-icon-panel" aria-hidden="true">
+                    <span class="brand-wall-pattern"></span>
+                    <span class="panel-icon"><app-icon [name]="s.icon" /></span>
+                  </div>
+                  <div class="card-content">
+                    <h4>{{ s.title }}</h4>
+                    <p>{{ s.summary }}</p>
+                    <span class="explore-link">Explore details <span aria-hidden="true">&rarr;</span></span>
+                  </div>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
     </div>
   </section>
 
@@ -69,12 +75,9 @@
             </li>
           </ul>
         </div>
-        <div class="offerings-image-container">
-           <picture>
-             <source srcset="assets/images/opt/service-commitment-800.avif 800w, assets/images/opt/service-commitment-1600.avif 1600w" sizes="(min-width: 1024px) 560px, 100vw" type="image/avif">
-             <source srcset="assets/images/opt/service-commitment-800.webp 800w, assets/images/opt/service-commitment-1600.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" type="image/webp">
-             <img src="assets/images/opt/service-commitment-800.jpg" alt="A Palmsure agent providing expert consultation" class="offerings-image" width="800" height="533" loading="lazy" decoding="async">
-           </picture>
+        <div class="brand-icon-panel offerings-panel" aria-hidden="true">
+          <span class="brand-wall-pattern"></span>
+          <span class="panel-icon"><app-icon name="handshake" /></span>
         </div>
       </div>
     </div>
@@ -87,7 +90,7 @@
     <img class="brand-mark brand-mark--right" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
     <div class="container cta-container">
       <h2>Ready to Get Covered?</h2>
-      <p>Chat with one of our insurance specialists today to find the perfect cover for your needs.</p>
+      <p>Chat with one of our insurance specialists today to find cover that suits your needs.</p>
       <a routerLink="/quote" class="btn btn-primary btn-large">Request a Quote</a>
     </div>
   </section>
