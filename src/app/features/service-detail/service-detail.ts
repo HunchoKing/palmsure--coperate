@@ -58,7 +58,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
       id: 'property',
       title: 'Property Insurance',
       headline: 'Home & Commercial Property Insurance',
-      description: 'Whether it is your family home or your business premises, we source and negotiate comprehensive building and contents cover across our insurer panel so you are not left underinsured.',
+      description: 'Whether it is your family home or your business premises, tell us what you need to cover and what it is worth. We get quotes from the insurers we work with and recommend building and contents cover that fits your needs and your budget.',
       keyFeatures: [
         { text: 'Residential Buildings & Household Contents', tag: 'Personal Lines', icon: 'house' },
         { text: 'Commercial Premises, Warehouses & Stock', tag: 'Commercial Lines', icon: 'warehouse' },
@@ -74,11 +74,11 @@ export class ServiceDetail implements OnInit, OnDestroy {
       description: "Whether you earn your living on the road or just need dependable cover for your family car, vehicle insurance isn't one-size-fits-all. With experience in transport insurance since 2016, we place your vehicles with insurers who understand South African roads.",
       keyFeatures: [
         { text: 'Minibus Taxis & Taxi Fleets', tag: 'Commercial Lines', icon: 'van',
-          detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability, loss of income/downtime options, and fleet management for single taxis or associations.' },
+          detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability and loss of income/downtime options, for single taxis, whole fleets or associations.' },
         { text: 'E-Hailing – Uber, Bolt & InDrive', tag: 'Commercial Lines', icon: 'device-mobile',
-          detail: 'Specialist commercial e-hailing policies that keep you compliant and covered while carrying paying passengers (where standard private car policies fail).' },
+          detail: 'Specialist commercial e-hailing policies that keep you compliant and covered while carrying paying passengers (a private car policy usually does not cover this).' },
         { text: 'Private Cars & Bakkies', tag: 'Personal Lines', icon: 'car-profile',
-          detail: 'Competitive market-compared quotes, fair excesses, roadside assistance, and car hire options—backed by a broker who actually picks up the phone.' },
+          detail: 'Quotes compared across our insurer panel, an excess that suits your budget, and options like roadside assistance and car hire.' },
         { text: 'Commercial Vehicles & LDVs', tag: 'Commercial Lines', icon: 'truck',
           detail: 'Cover for delivery vans, trucks, and business bakkies that keep your operations moving.' }
       ],
@@ -88,7 +88,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
       id: 'business',
       title: 'Business Insurance',
       headline: 'Commercial & Business Insurance',
-      description: "Focus on running and growing your business while we protect what you've built. We conduct a thorough risk assessment of your premises, stock, and operations to structure tailored commercial cover through our panel of leading business insurers.",
+      description: 'Focus on running and growing your business. Tell us what your business does, what you want to insure and what it is worth. We look at what you need and what you can afford, send your details to the insurers we work with, and recommend the cover that fits.',
       keyFeatures: [
         { text: 'Commercial Property & Buildings', icon: 'buildings',
           detail: 'Offices, warehouses, workshops, and stock against fire, theft, and natural disasters' },
@@ -105,7 +105,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
       id: 'personal',
       title: 'Personal Insurance',
       headline: 'Personal Short-Term Insurance',
-      description: 'Protect the assets you work hard for every day. We assess your household and lifestyle risks to structure straightforward, reliable short-term cover across our insurer panel—without paying for unnecessary extras.',
+      description: "Protect the things you work hard for every day. Tell us what you want to cover. We look at what you need and what you can afford, get quotes from the insurers we work with, and recommend straightforward short-term cover, without paying for extras you don't need.",
       keyFeatures: [
         { text: 'Private Motor Insurance', icon: 'car',
           detail: 'Comprehensive, Third-Party Fire & Theft, Third-Party Only' },

@@ -78,7 +78,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       id: 'business',
       title: 'Business Insurance',
       image: 'service-business', largeW: 1600, h: 533,
-      description: 'Risk management, liability, and bespoke coverage for your enterprise.'
+      description: 'Cover for your premises, stock, liability and business interruption.'
     }
   ];
 
