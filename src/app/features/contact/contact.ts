@@ -29,7 +29,7 @@ export class Contact implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.titleService.setTitle('Contact Us | Palmsure Insurance Brokers');
-    this.metaService.updateTag({ name: 'description', content: 'Get in touch with Palmsure Insurance Brokers. We are here to help with all your insurance needs.' });
+    this.metaService.updateTag({ name: 'description', content: 'Get in touch with Palmsure Insurance Brokers in Athlone (Cape Town) or Mthatha. Call, WhatsApp or email one of our representatives.' });
 
     this.contactForm = this.fb.group({
       fullName: ['', Validators.required],

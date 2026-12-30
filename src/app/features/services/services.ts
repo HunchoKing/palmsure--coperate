@@ -5,6 +5,7 @@ import { Title, Meta } from '@angular/platform-browser';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
 import { Icon } from '../../shared/icon/icon';
 import { LINES, solutionsFor } from '../../core/solutions';
+import { WHATSAPP_URL } from '../../core/site';
 
 @Component({
   selector: 'app-services',
@@ -22,11 +23,12 @@ export class Services implements OnInit, AfterViewInit, OnDestroy {
   private cleanup?: () => void;
 
   readonly lines = LINES;
+  readonly whatsappUrl = WHATSAPP_URL;
   readonly solutionsFor = solutionsFor;
 
   ngOnInit(): void {
     this.titleService.setTitle('Our Solutions | Palmsure Insurance Brokers');
-    this.metaService.updateTag({ name: 'description', content: 'Short-term insurance broker (FSP 47156): personal lines for you and your family, commercial lines for taxis, e-hailing and businesses.' });
+    this.metaService.updateTag({ name: 'description', content: 'Short-term insurance broker (FSP 47156): personal insurance for your car, home and belongings; commercial insurance for taxis, e-hailing and businesses.' });
   }
 
   ngAfterViewInit(): void {

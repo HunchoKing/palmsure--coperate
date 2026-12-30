@@ -50,9 +50,9 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   // [DRAFT] FAQ (28 Dec): based on what Ronnie told us; every answer needs his OK.
   readonly faqs: { q: string; a: string }[] = [
     { q: 'What is an insurance broker?',
-      a: `A broker is not an insurance company. Palmsure is an authorised financial services provider (FSP ${FSP_NUMBER}) that works with several insurers. We find out what you need, get quotes from the insurers on our panel and recommend the cover that suits you.` },
+      a: `A broker is not an insurance company. Palmsure is an authorised financial services provider (FSP ${FSP_NUMBER}) that works with several insurers. We find out what you need, get quotes from the insurers we work with and recommend the cover that suits you.` },
     { q: 'What do I need for a quote?',
-      a: 'Your ID and address. For a vehicle: the invoice if it is new, or the make, model and year if it is older, and how you use it (private, business, taxi or e-hailing). For a business: what the business does, what you want to insure and what it is worth.' },
+      a: "Your ID and address. For a vehicle: the make, model and year, the VIN and registration number, how you use it (private, business, taxi or e-hailing), plus your driver's licence, or the taxi association for a taxi. For a business: what the business does, what you want to insure and what it's worth." },
     { q: 'How does the excess work?',
       a: 'The excess is the part of a claim you pay yourself. A higher excess usually means a lower premium; a lower excess usually means a higher premium. We help you choose what suits your budget.' },
     { q: 'I bought another car or taxi. Can you add it to my policy?',
@@ -64,7 +64,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {
     this.titleService.setTitle('Palmsure Insurance Brokers | Cape Town & Mthatha');
     // "handle your policy administration" removed per brief (Phase B, item 8).
-    this.metaService.updateTag({ name: 'description', content: 'Palmsure Insurance Brokers (FSP 47156): short-term insurance broker for taxis, e-hailing, cars, homes and businesses. We compare quotes from the insurers on our panel and recommend cover that suits you.' });
+    this.metaService.updateTag({ name: 'description', content: 'Palmsure Insurance Brokers (FSP 47156): short-term insurance for taxis, e-hailing, cars, homes and businesses. We find out what you need and recommend cover from the insurers we work with.' });
   }
 
   ngAfterViewInit(): void {

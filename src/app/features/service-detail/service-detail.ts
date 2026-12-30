@@ -5,6 +5,7 @@ import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { runMotion, revealOnScroll, parallax } from '../../core/motion';
 import { Icon } from '../../shared/icon/icon';
+import { WHATSAPP_URL } from '../../core/site';
 
 interface KeyFeature {
   text: string;
@@ -25,6 +26,10 @@ interface Service {
   keyFeatures: KeyFeature[];
   /** big brand icon in the panel beside the features (no stock photos) */
   icon: string;
+  /** quote buttons: first is the main (sun) button, the rest are outline */
+  quoteButtons: string[];
+  /** small print under the features list */
+  note?: string;
 }
 
 @Component({
@@ -44,6 +49,7 @@ export class ServiceDetail implements OnInit, OnDestroy {
   private cleanup?: () => void;
 
   service: Service | undefined;
+  readonly whatsappUrl = WHATSAPP_URL;
 
   // Copy approved by Ronnie, 27 Dec 2026 (short-term insurance only:
   // personal + commercial lines). Regulated advertising under FAIS: do not
@@ -55,20 +61,21 @@ export class ServiceDetail implements OnInit, OnDestroy {
       id: 'taxi',
       title: 'Taxi & E-Hailing Insurance',
       headline: 'Taxi & E-Hailing Insurance',
-      description: 'Whether you own one taxi, run a fleet or drive for Uber, Bolt or InDrive, you earn your living on the road. With experience in transport insurance since 2016, we find out what you need and recommend cover from insurers who understand South African roads.',
+      description: "Whether you own one taxi, run a fleet or drive for Uber, Bolt or inDrive, you earn your living on the road. We've arranged taxi insurance since 2016. We find out what you need and recommend cover from the insurers we work with.",
       keyFeatures: [
         { text: 'Minibus Taxis & Taxi Fleets', tag: 'Commercial Lines', icon: 'van',
-          detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability and loss of income/downtime options, for single taxis, whole fleets or associations.' },
-        { text: 'E-Hailing – Uber, Bolt & InDrive', tag: 'Commercial Lines', icon: 'device-mobile',
-          detail: 'Specialist commercial e-hailing policies that keep you compliant and covered while carrying paying passengers (a private car policy usually does not cover this).' }
+          detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability and loss of income/downtime options, for single taxis, whole fleets or associations. Options depend on the insurer.' },
+        { text: 'E-Hailing – Uber, Bolt & inDrive', tag: 'Commercial Lines', icon: 'device-mobile',
+          detail: "Cover for driving paying passengers, from insurers we work with that offer it. A normal private car policy usually doesn't cover e-hailing trips." }
       ],
-      icon: 'van'
+      icon: 'van',
+      quoteButtons: ['Get a taxi insurance quote', 'Get an e-hailing insurance quote']
     },
     {
       id: 'personal',
       title: 'Personal Insurance',
-      headline: 'Personal Short-Term Insurance',
-      description: "Protect the things you work hard for every day. Tell us what you want to cover. We look at what you need and what you can afford, get quotes from the insurers we work with, and recommend straightforward short-term cover, without paying for extras you don't need.",
+      headline: 'Personal Insurance',
+      description: 'Short-term cover for your car, home and belongings. Tell us what you want to cover and what you can afford. We look at your needs, get quotes from the insurers we work with, and recommend the cover that suits you. You choose.',
       keyFeatures: [
         // [DRAFT] merged: "Private Cars & Bakkies" (old Vehicle page) + "Private Motor Insurance".
         { text: 'Private Cars & Bakkies', icon: 'car-profile',
@@ -82,7 +89,9 @@ export class ServiceDetail implements OnInit, OnDestroy {
         { text: 'Personal Liability Cover', icon: 'gavel',
           detail: 'Protection against accidental injury to others or damage to their property' }
       ],
-      icon: 'house'
+      icon: 'house',
+      quoteButtons: ['Get a car insurance quote', 'Get a home insurance quote'],
+      note: 'Cover, options and extras depend on the insurer and the policy.'
     },
     {
       id: 'business',
@@ -102,7 +111,8 @@ export class ServiceDetail implements OnInit, OnDestroy {
         { text: 'Commercial Vehicles & LDVs', icon: 'truck',
           detail: 'Cover for delivery vans, trucks, and business bakkies that keep your operations moving.' }
       ],
-      icon: 'storefront'
+      icon: 'storefront',
+      quoteButtons: ['Get a business insurance quote']
     }
   ];
 

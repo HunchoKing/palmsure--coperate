@@ -11,8 +11,8 @@ export type Line = 'Personal' | 'Commercial';
 
 /** The two kinds of short-term insurance, kept clearly apart on the site. */
 export const LINES: { line: Line; heading: string; intro: string }[] = [
-  { line: 'Personal', heading: 'Personal Lines', intro: 'Short-term insurance for you and your family.' },
-  { line: 'Commercial', heading: 'Commercial Lines', intro: 'Short-term insurance for your taxi, e-hailing vehicle or business.' }
+  { line: 'Personal', heading: 'Personal insurance', intro: 'Cover for your car, home and belongings.' },
+  { line: 'Commercial', heading: 'Commercial insurance', intro: 'Cover for your taxi, e-hailing car or business.' }
 ];
 
 export interface Solution {
@@ -29,7 +29,7 @@ export const SOLUTIONS: Solution[] = [
     line: 'Commercial',
     title: 'Taxi & E-Hailing',
     icon: 'van',
-    summary: 'Minibus taxis, taxi fleets and associations, and e-hailing drivers on Uber, Bolt and InDrive.'
+    summary: 'Minibus taxis, taxi fleets and associations, and e-hailing drivers on Uber, Bolt and inDrive.'
   },
   {
     id: 'personal',

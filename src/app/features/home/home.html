@@ -8,15 +8,15 @@
 
         <p class="fsp-badge-hero">
           <app-icon name="shield-check" />
-          Authorised FSP {{ fsp }}
+          Authorised Financial Services Provider · FSP {{ fsp }}
         </p>
 
         <!-- [DRAFT] hero headline: Ronnie to finalise -->
-        <h1 id="hero-title" data-draft="hero-headline">Taxi, e-hailing and car insurance, sorted by your broker.</h1>
+        <h1 id="hero-title" data-draft="hero-headline">Taxi, e-hailing and car insurance, from a broker who knows you by name.</h1>
 
         <!-- [DRAFT] hero supporting line: Ronnie to finalise -->
         <p class="subtitle" data-draft="hero-subtitle">
-          We compare quotes from the insurers on our panel, help you choose the right cover and stand with you when you claim.
+          We take time to understand what you need, find suitable cover from the insurers we work with, and stay with you when you need to claim. Many of our clients have become like family.
         </p>
 
         <div class="hero-cta-group">
@@ -82,25 +82,25 @@
   <section class="broker-section section-padding" aria-labelledby="broker-title">
     <div class="container">
       <h2 id="broker-title" class="section-title">What Does a Broker Do?</h2>
-      <p class="section-subtitle broker-intro">Palmsure Insurance Brokers is an independent, authorised short-term insurance brokerage (FSP {{ fsp }}). We are not an insurance company: we are the middleman between you and the insurers on our panel. The more insurers we work with, the more quotes we can compare for you.</p>
+      <p class="section-subtitle broker-intro">Palmsure Insurance Brokers is an authorised financial services provider (FSP {{ fsp }}) for short-term insurance. We are not an insurance company. We work with several insurers, so once we understand what you need, we can look for cover that suits you.</p>
       <ol class="steps-grid">
         <li class="step-card">
           <span class="step-number" aria-hidden="true">1</span>
           <app-icon name="chats-circle" class="step-icon" />
           <h3>We Listen</h3>
-          <p>You tell us what you want to cover and what you want to achieve.</p>
+          <p>You tell us what you want to cover, how you use it and what you can afford.</p>
         </li>
         <li class="step-card">
           <span class="step-number" aria-hidden="true">2</span>
           <app-icon name="sliders-horizontal" class="step-icon" />
-          <h3>We Compare</h3>
-          <p>We get quotes from the insurers on our panel.</p>
+          <h3>We Understand Your Needs</h3>
+          <p>We look at your needs and budget and get quotes from the insurers we work with.</p>
         </li>
         <li class="step-card">
           <span class="step-number" aria-hidden="true">3</span>
           <app-icon name="handshake" class="step-icon" />
           <h3>We Recommend</h3>
-          <p>We recommend the cover that suits your needs and your budget, and we stay with you when you claim.</p>
+          <p>We explain your options and recommend the cover that suits you. You decide. After that, we're here for changes and claims.</p>
         </li>
       </ol>
     </div>
@@ -140,7 +140,7 @@
   <!-- [DRAFT] pillars shortened and regrouped (28 Dec plan); the detail now lives in the FAQ. Ronnie to approve. -->
   <section class="how-section section-padding" aria-labelledby="how-title">
     <div class="container">
-      <h2 id="how-title" class="section-title">We Work for You—Not the Insurance Company.</h2>
+      <h2 id="how-title" class="section-title">On Your Side, Every Step</h2>
       <ol class="pillars-grid">
         <li class="pillar-card brand-card">
           <app-icon name="magnifying-glass" class="feature-icon icon-tile" />
@@ -149,18 +149,18 @@
         </li>
         <li class="pillar-card brand-card">
           <app-icon name="van" class="feature-icon icon-tile" />
-          <h3>Taxi &amp; E-Hailing Specialists</h3>
-          <p>Transport insurance has been our core since 2016: single taxis, fleets, associations and e-hailing drivers.</p>
+          <h3>Taxi Insurance Since 2016</h3>
+          <p>Single taxis, fleets and associations have been our core since 2016. We now also help e-hailing drivers.</p>
         </li>
         <li class="pillar-card brand-card">
           <app-icon name="headset" class="feature-icon icon-tile" />
-          <h3>We Manage Your Policy</h3>
-          <p>Add a vehicle, update a driver or review your insured value: you speak directly to a registered representative in Cape Town or Mthatha.</p>
+          <h3>Help With Changes</h3>
+          <p>Adding a vehicle, changing a driver or cancelling cover? Tell us and we pass your instruction to your insurer. You speak to one of our representatives in Cape Town or Mthatha.</p>
         </li>
         <li class="pillar-card brand-card">
           <app-icon name="shield-check" class="feature-icon icon-tile" />
           <h3>We Help You Claim</h3>
-          <p>Call us. We let the insurer know, help with the claim form and keep you updated.</p>
+          <p>Call or WhatsApp us. We let your insurer know, help with the claim form and keep you updated.</p>
         </li>
       </ol>
     </div>
@@ -191,9 +191,15 @@
     <img class="brand-mark brand-mark--left" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
     <img class="brand-mark brand-mark--right" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
     <div class="container cta-container">
-      <h2 id="cta-title">Ready to Get Covered?</h2>
-      <p>Chat with one of our insurance specialists today to find cover that suits your needs.</p>
-      <a routerLink="/quote" class="btn btn-primary btn-large">Request a Quote</a>
+      <h2 id="cta-title">Ready to get covered?</h2>
+      <p>Chat with one of our representatives today. We'll help you find cover that suits your needs and budget.</p>
+      <div class="cta-buttons">
+        <a routerLink="/quote" class="btn btn-primary btn-large">Get a quote</a>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-large">
+          <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+          WhatsApp us
+        </a>
+      </div>
     </div>
   </section>
 

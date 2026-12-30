@@ -618,3 +618,28 @@ html.motion-off .brand-icon-panel .panel-icon { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .brand-icon-panel .panel-icon { transition: none; }
 }
+
+// --- Button rows (30 Dec 2026): "Get a quote" + "WhatsApp us" in the CTA
+// bands, and the specific quote buttons on the product pages.
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3, 0.75rem);
+}
+.cta-buttons .btn,
+.quote-buttons .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.cta-buttons .wa-icon { flex-shrink: 0; }
+.quote-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 0.75rem);
+}
+@media (max-width: 479.98px) {
+  .cta-buttons .btn, .quote-buttons .btn { flex: 1 1 100%; }
+}
+.features-note {
+  margin: 0 0 var(--space-5, 1.5rem);
+  font-size: var(--text-sm);
+  color: var(--text-color-light);
+}
