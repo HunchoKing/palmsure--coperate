@@ -1,6 +1,7 @@
 import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Icon } from '../icon/icon';
+import { motionOff } from '../../core/motion';
 
 @Component({
   selector: 'app-back-to-top',
@@ -26,7 +27,7 @@ export class BackToTop {
     if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: motionOff() ? 'auto' : 'smooth'
       });
     }
   }

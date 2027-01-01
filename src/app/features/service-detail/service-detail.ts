@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
-import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { runMotion, revealOnScroll, parallax, wallParallax } from '../../core/motion';
 import { Icon } from '../../shared/icon/icon';
 import { WHATSAPP_URL } from '../../core/site';
 
@@ -146,9 +146,9 @@ export class ServiceDetail implements OnInit, OnDestroy {
   private initMotion(): void {
     // The H1 is the LCP element: it is never hidden or delayed.
     this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
-      parallax('.service-hero .brand-wall-pattern', '.service-hero', reduced, 18);
+      wallParallax('.service-hero .brand-wall-pattern', '.service-hero', reduced);
       revealOnScroll('.feature-item', '.features', reduced);
-      parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
+      wallParallax('.cta-section .brand-wall-pattern', '.cta-section', reduced);
       parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
       parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
     });

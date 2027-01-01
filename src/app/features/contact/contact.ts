@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, C
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Title, Meta } from '@angular/platform-browser';
-import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { runMotion, revealOnScroll, wallParallax } from '../../core/motion';
 import { EmailService } from '../../core/services/email.service';
 import { Icon } from '../../shared/icon/icon';
 
@@ -44,7 +44,7 @@ export class Contact implements OnInit, AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
     // H1 is never hidden. Panels fade up once; nothing moves under reduced motion.
     this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
-      parallax('.hero-sunrise .brand-wall-pattern', '.hero-sunrise', reduced, 18);
+      wallParallax('.hero-sunrise .brand-wall-pattern', '.hero-sunrise', reduced);
       revealOnScroll('.info-panel, .form-panel', '.main-content-section', reduced, 'top 90%');
       revealOnScroll('.map-section', '.map-section', reduced);
     });

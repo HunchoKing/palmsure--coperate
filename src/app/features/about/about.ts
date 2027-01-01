@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, C
 import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
-import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { runMotion, revealOnScroll, wallParallax } from '../../core/motion';
 import { Icon } from '../../shared/icon/icon';
 
 @Component({
@@ -30,7 +30,7 @@ export class About implements OnInit, AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
     const root = this.el.nativeElement as HTMLElement;
     this.cleanup = runMotion(root, (reduced) => {
-      parallax('.hero-sunrise .brand-wall-pattern', '.hero-sunrise', reduced, 18);
+      wallParallax('.hero-sunrise .brand-wall-pattern', '.hero-sunrise', reduced);
       // The H1 (LCP) is never hidden; only the subtitle eases in.
       revealOnScroll('.hero-content .subtitle', '.hero-section', reduced, 'top bottom');
       revealOnScroll('.vision-card', '.mission-vision-section', reduced);

@@ -65,7 +65,14 @@ export function runMotion(scope: Element, build: (reduced: boolean) => void): ()
   // Measure again once the page is really painted, and once more when late
   // images/fonts have settled.
   let alive = true;
-  const remeasure = () => { if (alive) ScrollTrigger.refresh(); };
+  // ScrollTrigger.refresh() can put back an old scroll position; keep where
+  // the visitor really is (the router has just moved them to the top).
+  const remeasure = () => {
+    if (!alive) return;
+    const y = window.scrollY;
+    ScrollTrigger.refresh();
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  };
   const raf = requestAnimationFrame(() => requestAnimationFrame(remeasure));
   const late = window.setTimeout(remeasure, 600);
   return () => {
@@ -123,6 +130,20 @@ export function revealOnScroll(targets: string, trigger: string, reduced: boolea
     ease: MOTION.ease,
     scrollTrigger: { trigger, start, once: true },
     onComplete: () => { gsap.set(targets, { clearProps: 'transition' }); },
+  });
+}
+
+/**
+ * Parallax for the brand wallpaper pattern. It moves the same distance up
+ * and down (-6% to +6% of its height) so it always stays inside the extra
+ * 25% it has above and below the section: the pattern never runs out.
+ */
+export function wallParallax(target: string, trigger: string, reduced: boolean): void {
+  if (reduced) return;
+  gsap.fromTo(target, { yPercent: -6 }, {
+    yPercent: 6,
+    ease: 'none',
+    scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
   });
 }
 

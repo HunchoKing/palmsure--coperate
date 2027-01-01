@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { Testimonials } from './components/testimonials/testimonials';
-import { runMotion, revealOnScroll, parallax, motionOff, MOTION_EVENT } from '../../core/motion';
+import { runMotion, revealOnScroll, parallax, wallParallax, motionOff, MOTION_EVENT } from '../../core/motion';
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, FSP_NUMBER, INSURER_LOGOS_APPROVED } from '../../core/site';
 import { Icon } from '../../shared/icon/icon';
 import { LINES, solutionsFor } from '../../core/solutions';
@@ -82,11 +82,11 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
         });
       }
       parallax('.hero-animation', '.hero-section', reduced, 10);
-      parallax('.hero-section .brand-wall-pattern', '.hero-section', reduced, 18);
+      wallParallax('.hero-section .brand-wall-pattern', '.hero-section', reduced);
       revealOnScroll('.step-card', '.broker-section', reduced);
       revealOnScroll('.pillar-card', '.how-section', reduced);
       revealOnScroll('.solution-image-card', '.solutions-section', reduced);
-      parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
+      wallParallax('.cta-section .brand-wall-pattern', '.cta-section', reduced);
       parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
       parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
     });

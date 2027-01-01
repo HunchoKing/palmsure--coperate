@@ -78,7 +78,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  // No global smooth scrolling (1 Jan 2027): it turned the router's jump to
+  // the top of a new page into a slow glide, and the page then landed
+  // half-way down. The back-to-top button asks for smooth scrolling itself.
   scroll-padding-top: calc(var(--header-h) + 1rem); // anchors aren't hidden under the sticky header
   -webkit-text-size-adjust: 100%;
 }
@@ -591,7 +593,9 @@ html.motion-off {
   width: 100%;
   background-color: var(--sky);
 
-  .brand-wall-pattern { inset: 0; opacity: 0.22; }
+  // 200px extra on the right for the slow sideways drift, so the pattern
+  // never runs out and shows an empty strip.
+  .brand-wall-pattern { inset: 0 -200px 0 0; opacity: 0.22; }
 
   .panel-icon {
     position: relative;

@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, ElementRef, PLATFORM_ID, OnInit, C
 import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
-import { runMotion, revealOnScroll, parallax } from '../../core/motion';
+import { runMotion, revealOnScroll, parallax, wallParallax } from '../../core/motion';
 import { Icon } from '../../shared/icon/icon';
 import { LINES, solutionsFor } from '../../core/solutions';
 import { WHATSAPP_URL } from '../../core/site';
@@ -36,10 +36,10 @@ export class Services implements OnInit, AfterViewInit, OnDestroy {
     this.cleanup = runMotion(this.el.nativeElement, (reduced) => {
       revealOnScroll('.service-image-card', '.core-services-section', reduced, 'top 90%');
       revealOnScroll('.offering-item', '.core-offerings-section', reduced);
-      parallax('.cta-section .brand-wall-pattern', '.cta-section', reduced, 14);
+      wallParallax('.cta-section .brand-wall-pattern', '.cta-section', reduced);
       parallax('.cta-section .brand-mark--left', '.cta-section', reduced, -18);
       parallax('.cta-section .brand-mark--right', '.cta-section', reduced, 22);
-      parallax('.hero-sunrise .brand-wall-pattern', '.hero-sunrise', reduced, 18);
+      wallParallax('.hero-sunrise .brand-wall-pattern', '.hero-sunrise', reduced);
     });
   }
 
