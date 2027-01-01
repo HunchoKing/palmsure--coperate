@@ -3,11 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "node scripts/blog-build.mjs && ng serve",
+    "build": "node scripts/blog-build.mjs && ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:palmsure-corp-v2": "node dist/palmsure-corp-v2/server/server.mjs"
+    "serve:ssr:palmsure-corp-v2": "node dist/palmsure-corp-v2/server/server.mjs",
+    "blog:sync": "node scripts/blog-sync.mjs",
+    "blog:build": "node scripts/blog-build.mjs"
   },
   "prettier": {
     "printWidth": 100,

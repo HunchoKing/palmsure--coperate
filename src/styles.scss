@@ -647,3 +647,18 @@ html.motion-off .brand-icon-panel .panel-icon { transition: none; }
   font-size: var(--text-sm);
   color: var(--text-color-light);
 }
+
+// --- Blog post body (1 Jan 2027). Global because the post HTML comes in
+// through [innerHTML] (see features/blog/blog.scss).
+.post-body {
+  padding: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0;
+  font-size: var(--text-lg); line-height: 1.75; color: var(--text-color);
+  :where(p, ul, ol, blockquote) { margin: 0 0 1.25rem; }
+  :where(h2) { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); color: var(--navy); font-weight: 800; margin: 2.25rem 0 0.75rem; line-height: 1.25; }
+  :where(h3) { font-size: 1.25rem; color: var(--navy); font-weight: 700; margin: 1.75rem 0 0.5rem; }
+  :where(ul, ol) { padding-left: 1.5rem; }
+  :where(li) { margin-bottom: 0.4rem; }
+  :where(a) { color: var(--ocean, #1E6FB8); font-weight: 600; }
+  :where(blockquote) { border-left: 4px solid var(--sun); padding: 0.25rem 0 0.25rem 1rem; }
+  :where(hr) { border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0; }
+}

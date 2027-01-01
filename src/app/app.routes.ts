@@ -34,6 +34,15 @@ export const routes: Routes = [
     title: 'Contact Us | Palmsure',
     loadComponent: () => import('./features/contact/contact').then(c => c.Contact)
   },
+  // Blog (1 Jan 2027): built from content/blog at build time. The live site never calls Notion.
+  {
+    path: 'blog',
+    loadComponent: () => import('./features/blog/blog-list').then(c => c.BlogList)
+  },
+  {
+    path: 'blog/:slug',
+    loadComponent: () => import('./features/blog/blog-post').then(c => c.BlogPostPage)
+  },
   // Resources is hidden (28 Dec 2026): the articles were American, not ours.
   // The component stays in features/resources-hub for our own SA articles later.
   { path: 'resources', redirectTo: '', pathMatch: 'full' },

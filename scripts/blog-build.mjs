@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+// Runs before every `build` (and at the end of blog:sync). No network, no secrets.
+// Reads content/blog/*.md and writes:
+//   - src/app/features/blog/posts.generated.ts  (the posts the site is built from)
+//   - the blog entries in public/sitemap.xml    (between the blog markers)
+// Markdown supported (what blog:sync writes): ## / ### headings, paragraphs,
+// - and 1. lists (nested), **bold**, *italic*, `code`, [links](url), > quotes, ---.
+
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = join(ROOT, 'content', 'blog');
+const OUT = join(ROOT, 'src', 'app', 'features', 'blog', 'posts.generated.ts');
+const SITEMAP = join(ROOT, 'public', 'sitemap.xml');
+const SITE = 'https://www.palmsure.co.za';
+
+// The page adds this note once, under every post; drop it if the post repeats it.
+const NOTE_RE = /this is general information,? not advice for your situation/i;
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function safeHref(url) {
+  const u = url.trim();
+  if (/^(https?:|mailto:|tel:)/i.test(u) || u.startsWith('/') || u.startsWith('#')) return u;
+  return null; // no javascript: or other schemes
+}
+
+function inline(md) {
+  // protect escaped characters and code first
+  const slots = [];
+  const keep = (html) => `\u0000${slots.push(html) - 1}\u0000`;
+  let s = md.replace(/\\([\\*_`\[\]])/g, (_, c) => keep(esc(c)));
+  s = s.replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`));
+  s = esc(s);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) => {
+    const href = safeHref(url.replace(/&amp;/g, '&'));
+    if (!href) return text;
+    const ext = /^https?:/i.test(href) && !href.startsWith(SITE);
+    return `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
+  });
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => slots[+i]);
+}
+
+export function markdownToHtml(md) {
+  const lines = md.replace(/\r/g, '').split('\n');
+  const out = [];
+  const stack = []; // open lists: { type: 'ul'|'ol', indent }
+  let para = [];
+  const flushPara = () => {
+    if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+  };
+  const closeLists = (indent = -1) => {
+    while (stack.length && stack[stack.length - 1].indent > indent) out.push(`</li></${stack.pop().type}>`);
+  };
+  for (const raw of lines) {
+    const line = raw.replace(/\s+$/, '');
+    const li = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+    if (li) {
+      flushPara();
+      const indent = li[1].length, type = /\d/.test(li[2]) ? 'ol' : 'ul';
+      closeLists(indent);
+      const top = stack[stack.length - 1];
+      if (top && top.indent === indent && top.type === type) out.push('</li><li>');
+      else {
+        if (top && top.indent === indent) out.push(`</li></${stack.pop().type}>`);
+        out.push(`<${type}><li>`); stack.push({ type, indent });
+      }
+      out.push(inline(li[3]));
+      continue;
+    }
+    if (!line.trim()) { flushPara(); continue; }
+    closeLists();
+    let m;
+    if ((m = line.match(/^(#{2,3})\s+(.*)$/))) { flushPara(); const h = m[1].length; out.push(`<h${h}>${inline(m[2])}</h${h}>`); }
+    else if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); out.push(`<blockquote><p>${inline(m[1])}</p></blockquote>`); }
+    else if (/^-{3,}$/.test(line)) { flushPara(); out.push('<hr>'); }
+    else para.push(line.trim());
+  }
+  flushPara(); closeLists();
+  return out.join('\n');
+}
+
+function parse(file) {
+  const text = readFileSync(file, 'utf8').replace(/\r/g, '');
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: no front matter`);
+  const meta = {};
+  for (const l of m[1].split('\n')) {
+    const kv = l.match(/^(\w+):\s*(.*)$/);
+    if (!kv) continue;
+    const v = kv[2].trim();
+    meta[kv[1]] = /^["\[]/.test(v) ? JSON.parse(v) : v;
+  }
+  for (const k of ['title', 'date', 'slug']) if (!meta[k]) throw new Error(`${file}: "${k}" is missing`);
+  // drop paragraphs that repeat the general-information note (the page shows it once)
+  const body = m[2].split(/\n{2,}/).filter((p) => !NOTE_RE.test(p)).join('\n\n');
+  return {
+    slug: meta.slug, title: meta.title, date: meta.date, description: meta.description || '',
+    author: meta.author || 'Palmsure Insurance Brokers', stage: meta.stage || '', tags: meta.tags || [],
+    html: markdownToHtml(body),
+  };
+}
+
+const files = existsSync(SRC) ? readdirSync(SRC).filter((f) => f.endsWith('.md')) : [];
+const posts = files.map((f) => parse(join(SRC, f))).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+
+writeFileSync(OUT, `// GENERATED by scripts/blog-build.mjs from content/blog/*.md. Do not edit by hand.
+// To change a post: edit it in Notion, then run \`npm run blog:sync\`.
+import type { BlogPost } from './blog-post.model';
+
+export const POSTS: BlogPost[] = ${JSON.stringify(posts, null, 2)};
+`);
+
+const START = '  <!-- blog:start (generated by scripts/blog-build.mjs) -->';
+const END = '  <!-- blog:end -->';
+let sm = readFileSync(SITEMAP, 'utf8');
+const entries = posts.map((p) => `  <url>
+    <loc>${SITE}/blog/${p.slug}</loc>
+    <lastmod>${p.date}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>`).join('\n');
+const block = [START, entries, END].filter(Boolean).join('\n');
+if (sm.includes(START)) sm = sm.replace(new RegExp(`${START.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?${END}`), block);
+else sm = sm.replace('</urlset>', block + '\n</urlset>');
+writeFileSync(SITEMAP, sm);
+
+console.log(`Blog build: ${posts.length} post(s) in content/blog -> site data and sitemap updated.`);

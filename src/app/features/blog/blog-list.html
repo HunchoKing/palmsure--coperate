@@ -1,0 +1,32 @@
+<main id="main-content" class="blog-page">
+  <section class="hero-section hero-sunrise brand-wall">
+    <span class="brand-wall-pattern" aria-hidden="true"></span>
+    <img class="brand-mark" src="assets/brand/palm-mark.svg" alt="" width="186" height="222" aria-hidden="true">
+    <div class="content-wrapper hero-container">
+      <div class="hero-content">
+        <h1>Learn About Insurance</h1>
+        <p class="subtitle">Plain-English guides from our representatives: what a broker does, how cover works, and what to do when you need to claim.</p>
+      </div>
+    </div>
+    <svg class="hero-sea" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" style="--wave-bg: var(--white)"><path class="sea-fill" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12V40H0Z"/><path class="wave-line" pathLength="1" d="M0 22c120 10 240 16 360 14s240-18 360-20 240 14 360 16 240-4 360-12" fill="none" stroke="#3FB5D6" stroke-width="2"/></svg>
+  </section>
+
+  <section class="posts-section section-padding" aria-label="Guides">
+    <div class="content-wrapper">
+      @if (posts.length) {
+        <ul class="post-list" role="list">
+          @for (post of posts; track post.slug) {
+            <li class="post-card brand-card">
+              <p class="post-meta"><time [attr.datetime]="post.date">{{ formatDate(post.date) }}</time>@if (post.tags.length) { · {{ post.tags.join(', ') }} }</p>
+              <h2><a [routerLink]="['/blog', post.slug]">{{ post.title }}</a></h2>
+              @if (post.description) { <p class="post-desc">{{ post.description }}</p> }
+              <span class="read-more" aria-hidden="true">Read the guide →</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="coming-soon">New guides coming soon.</p>
+      }
+    </div>
+  </section>
+</main>

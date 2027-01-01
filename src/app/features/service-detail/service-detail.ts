@@ -10,7 +10,7 @@ import { WHATSAPP_URL } from '../../core/site';
 interface KeyFeature {
   text: string;
   icon: string;
-  /** small label after the name, e.g. "Commercial Lines" */
+  /** small label after the name, e.g. "Commercial insurance" */
   tag?: string;
   /** one plain-language line under the name */
   detail?: string;
@@ -63,9 +63,9 @@ export class ServiceDetail implements OnInit, OnDestroy {
       headline: 'Taxi & E-Hailing Insurance',
       description: "Whether you own one taxi, run a fleet or drive for Uber, Bolt or inDrive, you earn your living on the road. We've arranged taxi insurance since 2016. We find out what you need and recommend cover from the insurers we work with.",
       keyFeatures: [
-        { text: 'Minibus Taxis & Taxi Fleets', tag: 'Commercial Lines', icon: 'van',
+        { text: 'Minibus Taxis & Taxi Fleets', tag: 'Commercial insurance', icon: 'van',
           detail: 'Our core specialty since 2016. Comprehensive cover, passenger liability and loss of income/downtime options, for single taxis, whole fleets or associations. Options depend on the insurer.' },
-        { text: 'E-Hailing – Uber, Bolt & inDrive', tag: 'Commercial Lines', icon: 'device-mobile',
+        { text: 'E-Hailing – Uber, Bolt & inDrive', tag: 'Commercial insurance', icon: 'device-mobile',
           detail: "Cover for driving paying passengers, from insurers we work with that offer it. A normal private car policy usually doesn't cover e-hailing trips." }
       ],
       icon: 'van',
